@@ -244,8 +244,7 @@ func escalationPathNodeDataSourceSchema() schema.NestedAttributeObject {
 			"delay":           escalationPathDelayAttributeDataSource(),
 			"escalation_path": escalationPathEscalationPathAttributeDataSource(),
 			"branch": escalationPathBranchAttributeDataSource(
-				"Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead. "+
-					"Alert priority ids, met when the escalation came in at one of them. Set only for an escalation path that still branches on priority.",
+				priorityOneOfDescription,
 				"Escalation urgency ids, met when the escalation came in at one of them.",
 			),
 			"loop": schema.SingleNestedAttribute{
@@ -321,9 +320,8 @@ func escalationPathTargetsAttributeDataSource(docType string) schema.ListNestedA
 					MarkdownDescription: EnumValuesDescription("EscalationPathTargetV2", "type"),
 				},
 				"urgency": schema.StringAttribute{
-					Computed: true,
-					MarkdownDescription: "Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead. " +
-						EnumValuesDescription("EscalationPathTargetV2", "urgency"),
+					Computed:            true,
+					MarkdownDescription: targetUrgencyDescription,
 				},
 				"interruption_level": schema.StringAttribute{
 					Computed:            true,

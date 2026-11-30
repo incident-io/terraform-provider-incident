@@ -73,11 +73,10 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 				Optional:            true,
 			},
 			"priority_one_of": schema.SetAttribute{
-				MarkdownDescription: "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead. " +
-					"Alert priority ids, met when the escalation came in at one of them.",
-				DeprecationMessage: priorityOneOfDeprecation,
-				Optional:           true,
-				ElementType:        types.StringType,
+				MarkdownDescription: priorityOneOfDescription,
+				DeprecationMessage:  priorityOneOfDeprecation,
+				Optional:            true,
+				ElementType:         types.StringType,
 			},
 			"urgency_one_of": schema.SetAttribute{
 				MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
@@ -105,6 +104,10 @@ func escalationPathTemplateBranchIfAttribute() schema.SingleNestedAttribute {
 	}
 	return attribute
 }
+
+// priorityOneOfDescription documents the deprecated priority_one_of on an escalation path,
+// wherever it appears. Templates aren't deprecated, so they describe it themselves.
+const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."
 
 // priorityOneOfDeprecation is the warning a config still branching on priority gets.
 const priorityOneOfDeprecation = "Priority on escalations has been replaced with escalation urgency. " +
