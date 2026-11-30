@@ -17,14 +17,14 @@ import (
 	"github.com/incident-io/terraform-provider-incident/v7/internal/provider/models"
 )
 
-// A branch tests one thing: the escalation's priority or urgency, or whether one of the
-// path's working hours is active. Those are all an escalation knows about itself, and the
-// API takes exactly one condition on a branch, so this resource takes one attribute per test
-// and builds the condition from whichever the author set.
+// A branch tests one thing: the escalation's urgency, or whether one of the path's working
+// hours is active. Those are all an escalation knows about itself, and the API takes
+// exactly one condition on a branch, so this resource takes one attribute per test and
+// builds the condition from whichever the author set.
 //
-// V2 branches on priority and V3 on urgency, and neither accepts the other's. Both
-// conditions are built and read the same way, so this file handles both, and
-// escalationPathAPIVersion decides which API a path uses.
+// The provider is backwards compatible to escalation paths which branch on priority
+// instead of escalation urgency. In this case, the v2 public API is used and all branches
+// must use priority and not urgency.
 
 const (
 	// The references the escalation scope holds, which is what a condition's subject names.
