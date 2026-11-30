@@ -8,6 +8,7 @@ import (
 	_ "embed"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/list"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -16,7 +17,10 @@ import (
 	"github.com/incident-io/terraform-provider-incident/v7/internal/client"
 )
 
-var _ provider.Provider = &IncidentProvider{}
+var (
+	_ provider.Provider                  = &IncidentProvider{}
+	_ provider.ProviderWithListResources = &IncidentProvider{}
+)
 
 type IncidentProvider struct {
 	version string
@@ -139,16 +143,14 @@ func (p *IncidentProvider) Configure(ctx context.Context, req provider.Configure
 		return
 	}
 
-	resp.DataSourceData = &IncidentProviderData{
+	providerData := &IncidentProviderData{
 		Client:                c,
 		TerraformVersion:      req.TerraformVersion,
 		MarkImportedAsManaged: markImportedAsManaged,
 	}
-	resp.ResourceData = &IncidentProviderData{
-		Client:                c,
-		TerraformVersion:      req.TerraformVersion,
-		MarkImportedAsManaged: markImportedAsManaged,
-	}
+	resp.DataSourceData = providerData
+	resp.ResourceData = providerData
+	resp.ListResourceData = providerData
 }
 
 func (p *IncidentProvider) Resources(ctx context.Context) []func() resource.Resource {
@@ -199,6 +201,13 @@ func (p *IncidentProvider) Resources(ctx context.Context) []func() resource.Reso
 		NewIncidentEscalationPathBetaResource,
 		NewIncidentScheduleBetaResource,
 		NewIncidentScheduleRotationBetaResource,
+	}
+}
+
+func (p *IncidentProvider) ListResources(ctx context.Context) []func() list.ListResource {
+	return []func() list.ListResource{
+		NewIncidentAlertGroupingPreferenceListResource,
+		NewIncidentAlertRulesListResource,
 	}
 }
 
