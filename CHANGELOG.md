@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Deprecate escalation priority and notification urgency on `incident_escalation_path`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged.
+- Deprecate escalation priority and notification urgency on `incident_escalation_path`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path). (#712)
   - Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created before the switch to escalation urgency will have a corresponding urgency with the same ID.
   - Replace (notification) `urgency` on targets with `interruption_level`. It accepts the same `high` / `low` values.
   - The above changes must be applied to each escalation path or template all at once, a path or template which mixes them will be rejected.
