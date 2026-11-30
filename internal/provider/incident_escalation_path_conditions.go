@@ -92,10 +92,10 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 const branchIfDescription = "The condition this branch tests."
 
 // workingHoursActiveDescription documents working_hours_active, wherever it appears.
-const workingHoursActiveDescription = "Branch on working hours. This condition will be true when the working hours this ID refers to are active."
+const workingHoursActiveDescription = "Branch on working hours. This condition will be met when the working hours this ID refers to are active."
 
 // urgencyOneOfDescription documents urgency_one_of, wherever it appears.
-const urgencyOneOfDescription = "Branch on escalation urgency. This condition will be true for escalations whose urgency ID is in this set."
+const urgencyOneOfDescription = "Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set."
 
 // priorityOneOfDescription documents the deprecated priority_one_of, wherever it appears.
 const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."

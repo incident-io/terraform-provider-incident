@@ -381,8 +381,8 @@ Read-Only:
 Read-Only:
 
 - `priority_one_of` (Set of String) Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
-- `urgency_one_of` (Set of String) Branch on escalation urgency. This condition will be true for escalations whose urgency ID is in this set.
-- `working_hours_active` (String) Branch on working hours. This condition will be true when the working hours this ID refers to are active.
+- `urgency_one_of` (Set of String) Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+- `working_hours_active` (String) Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 
 
 
