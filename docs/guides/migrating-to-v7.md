@@ -282,11 +282,7 @@ limit on branching is gone. A path too deep to write before can be written now.
 - An `if_else` node becomes a `branch`, with `then_path` and `else_path`
   becoming sequences of their own that `then` and `else` name.
 - `if_else.conditions`, which was a raw engine condition, becomes `branch.if`:
-  one attribute per thing an escalation can be tested on. A condition on
-  working hours becomes `working_hours_active`. A condition on the escalation's
-  priority becomes `urgency_one_of`, which takes the same IDs.
-- A target's `urgency` becomes `interruption_level`. It takes the same `high`
-  and `low` values.
+  one attribute per thing an escalation can be tested on.
 - A `repeat` node becomes a `loop`, which names the node to go `back_to`.
 - `working_hours`, `repeat_config` and `team_ids` are unchanged.
 
@@ -693,7 +689,6 @@ following https://registry.terraform.io/providers/incident-io/incident/latest/do
   attributes, with IDs taken from the existing state.
 - Write out ack_mode on every escalation path level, keeping the behaviour the
   v6 default gave it.
-- Write each escalation path target's urgency as interruption_level.
 - Do not remove or reword anything else, and do not run terraform apply.
 ```
 
