@@ -16,7 +16,7 @@ func TestAccEscalationPathTemplate(t *testing.T) {
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccEscalationPathTemplateConfig(300),
+				Config: testAccEscalationPathTemplateConfig(),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PostApplyPostRefresh: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
 				},
@@ -106,7 +106,7 @@ resource "incident_escalation_path_template" "test" {
 }
 `
 
-func testAccEscalationPathTemplateConfig(timeToAck int) string {
+func testAccEscalationPathTemplateConfig() string {
 	return testRunTemplate("escalation_path_template_acc", escalationPathTemplateAcceptanceSchedules+`
 resource "incident_escalation_path" "templated" {
   name        = {{ stableSuffix "acc-templated-path" | quote }}
@@ -118,7 +118,7 @@ resource "incident_escalation_path" "templated" {
     primary_schedule = { value_literal = incident_schedule.first.id }
   }
 }
-`, map[string]any{"TimeToAck": timeToAck})
+`, map[string]any{"TimeToAck": 300})
 }
 
 func testAccEscalationPathTemplateConfigRebound(timeToAck int) string {

@@ -118,7 +118,7 @@ func TestValidateEscalationPathVersion(t *testing.T) {
 		})
 
 		var diags diag.Diagnostics
-		validateEscalationPathVersion(ctx, data, &diags)
+		escalationPathVersionedOf(data).validateVersion(ctx, &diags)
 		if diags.ErrorsCount() != 1 {
 			t.Fatalf("got %d errors, want 1: %+v", diags.ErrorsCount(), diags)
 		}
@@ -154,7 +154,7 @@ Current (interruption_level, urgency_one_of):
 			}},
 		} {
 			var diags diag.Diagnostics
-			validateEscalationPathVersion(ctx, betaModel(t, "main", sequences), &diags)
+			escalationPathVersionedOf(betaModel(t, "main", sequences)).validateVersion(ctx, &diags)
 			if diags.HasError() {
 				t.Errorf("%s: unexpected errors: %+v", name, diags)
 			}
@@ -167,7 +167,7 @@ Current (interruption_level, urgency_one_of):
 			{"main": {levelNodeV3(t), branchWith(urgencyIf(t, "01HIGH"))}, "urgent": {levelNodeV3(t)}},
 		} {
 			var diags diag.Diagnostics
-			validateEscalationPathVersion(ctx, betaModel(t, "main", sequences), &diags)
+			escalationPathVersionedOf(betaModel(t, "main", sequences)).validateVersion(ctx, &diags)
 			if diags.HasError() {
 				t.Errorf("unexpected errors: %+v", diags)
 			}
@@ -189,9 +189,9 @@ func TestValidateEscalationPathTargetInterruptionLevels(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			var diags diag.Diagnostics
-			validateEscalationPathTargetInterruptionLevels(ctx, betaModel(t, "main", map[string][]escalationPathNode{
+			escalationPathVersionedOf(betaModel(t, "main", map[string][]escalationPathNode{
 				"main": {tc.other, levelNodeNoSetting(t)},
-			}), &diags)
+			})).validateInterruptionLevels(ctx, &diags)
 
 			if diags.ErrorsCount() != 1 {
 				t.Fatalf("got %d errors, want 1: %+v", diags.ErrorsCount(), diags)
@@ -273,38 +273,6 @@ func apiNodesV3(payload []client.EscalationPathNodePayloadV3) []client.Escalatio
 		out = append(out, converted)
 	}
 	return out
-}
-
-func TestValidateEscalationPathTemplateBranches(t *testing.T) {
-	ctx := context.Background()
-
-	t.Run("rejects urgency_one_of", func(t *testing.T) {
-		data := betaModel(t, "main", map[string][]escalationPathNode{
-			"main":   {levelNode(t, ""), branchWith(urgencyIf(t, "01HIGH"))},
-			"urgent": {levelNode(t, "")},
-		})
-
-		var diags diag.Diagnostics
-		validateEscalationPathTemplateBranches(ctx, data.Sequences, &diags)
-		if diags.ErrorsCount() != 1 || diags.Errors()[0].Summary() != "Templates can't branch on urgency" {
-			t.Errorf("got %+v, want one error refusing urgency_one_of", diags)
-		}
-	})
-
-	t.Run("waits for an urgency_one_of another resource computes", func(t *testing.T) {
-		branchIf := priorityIf(t, "01P1")
-		branchIf.UrgencyOneOf = types.SetUnknown(types.StringType)
-		data := betaModel(t, "main", map[string][]escalationPathNode{
-			"main":   {levelNode(t, ""), branchWith(branchIf)},
-			"urgent": {levelNode(t, "")},
-		})
-
-		var diags diag.Diagnostics
-		validateEscalationPathTemplateBranches(ctx, data.Sequences, &diags)
-		if diags.HasError() {
-			t.Errorf("unexpected errors: %+v", diags)
-		}
-	})
 }
 
 // TestValidateSequenceConditionsSuggestsOneOf checks a branch testing nothing is pointed at

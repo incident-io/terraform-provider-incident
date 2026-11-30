@@ -6,6 +6,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/samber/lo"
 
 	"github.com/incident-io/terraform-provider-incident/v7/internal/apischema"
@@ -141,12 +143,6 @@ func escalationPathTemplateNodeDataSourceSchema() schema.NestedAttributeObject {
 	notifyChannel.Attributes["targets"] = escalationPathTemplateTargetsAttributeDataSource("EscalationPathNodeNotifyChannelWithBindingV2")
 	node.Attributes["notify_channel"] = notifyChannel
 
-	// Templates are read through V2 only, so they branch on priority, never on urgency.
-	node.Attributes["branch"] = escalationPathBranchAttributeDataSource(
-		"Alert priority ids, met when the escalation came in at one of them.",
-		"Always unset: a template branches on `priority_one_of`.",
-	)
-
 	return node
 }
 
@@ -165,7 +161,11 @@ func escalationPathTemplateTargetsAttributeDataSource(docType string) schema.Lis
 					Computed:            true,
 				},
 				"urgency": schema.StringAttribute{
-					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV2", "urgency"),
+					MarkdownDescription: targetUrgencyDescription,
+					Computed:            true,
+				},
+				"interruption_level": schema.StringAttribute{
+					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV3", "interruption_level"),
 					Computed:            true,
 				},
 				"schedule_mode": schema.StringAttribute{
@@ -203,27 +203,28 @@ func (d *IncidentEscalationPathTemplateDataSource) Read(ctx context.Context, req
 		return
 	}
 
-	var template *client.EscalationPathTemplateV2
-	if !data.ID.IsNull() {
-		result, err := d.client.EscalationPathTemplatesV2ShowWithResponse(ctx, data.ID.ValueString())
-		if err == nil && result.JSON200 == nil {
-			err = fmt.Errorf("unexpected response from API (status %s)", result.Status())
-		}
-		if err != nil {
-			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read escalation path template, got error: %s", err))
-			return
-		}
-		template = &result.JSON200.EscalationPathTemplate
-	} else {
+	id := data.ID.ValueString()
+	if data.ID.IsNull() {
 		found, err := d.findByName(ctx, data.Name.ValueString())
 		if err != nil {
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read escalation path template by name, got error: %s", err))
 			return
 		}
-		template = found
+		id = found
 	}
 
-	model := (&escalationPathTemplateResource{}).buildModel(ctx, *template, nil, &resp.Diagnostics)
+	// V2 first, so a template branching on priority reads as before.
+	// showEscalationPathTemplate falls back to V3 for a template branching on urgency.
+	model, err := showEscalationPathTemplate(ctx, d.client, id, escalationPathAPIV2, nil, &resp.Diagnostics)
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read escalation path template, got error: %s", err))
+		return
+	}
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	setBothTemplateInterruptionLevelNames(ctx, model, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -234,31 +235,34 @@ func (d *IncidentEscalationPathTemplateDataSource) Read(ctx context.Context, req
 // escalationPathTemplateListPageSize is the largest page the list endpoint accepts.
 const escalationPathTemplateListPageSize = 25
 
-// findByName looks for an exact name match, and requires exactly one. The list endpoint's
-// search narrows the pages to walk but matches more loosely than an exact name, so each
-// page is still filtered, and the walk continues until the cursor runs out. Nothing stops
-// two templates sharing a name, so more than one match is reported rather than resolved
-// arbitrarily.
-func (d *IncidentEscalationPathTemplateDataSource) findByName(ctx context.Context, name string) (*client.EscalationPathTemplateV2, error) {
+// findByName looks for an exact name match, requires exactly one, and returns its id. The
+// list endpoint's search narrows the pages to walk but matches more loosely than an exact
+// name, so each page is still filtered, and the walk continues until the cursor runs out.
+// Nothing stops two templates sharing a name, so more than one match is reported rather
+// than resolved arbitrarily.
+//
+// It lists through V3, which can read every template: V2 refuses one that branches on
+// urgency, which would fail the whole page.
+func (d *IncidentEscalationPathTemplateDataSource) findByName(ctx context.Context, name string) (string, error) {
 	var (
 		after   *string
-		matches []client.EscalationPathTemplateV2
+		matches []client.EscalationPathTemplateV3
 	)
 
 	for {
-		result, err := d.client.EscalationPathTemplatesV2ListWithResponse(ctx, &client.EscalationPathTemplatesV2ListParams{
+		result, err := d.client.EscalationPathTemplatesV3ListWithResponse(ctx, &client.EscalationPathTemplatesV3ListParams{
 			PageSize: lo.ToPtr(int64(escalationPathTemplateListPageSize)),
 			After:    after,
 			Search:   lo.ToPtr(name),
 		})
 		if err != nil {
-			return nil, err
+			return "", err
 		}
 		if result.JSON200 == nil {
-			return nil, fmt.Errorf("unexpected response listing escalation path templates: %s", result.Status())
+			return "", fmt.Errorf("unexpected response listing escalation path templates: %s", result.Status())
 		}
 
-		matches = append(matches, lo.Filter(result.JSON200.EscalationPathTemplates, func(template client.EscalationPathTemplateV2, _ int) bool {
+		matches = append(matches, lo.Filter(result.JSON200.EscalationPathTemplates, func(template client.EscalationPathTemplateV3, _ int) bool {
 			return template.Name == name
 		})...)
 
@@ -270,10 +274,46 @@ func (d *IncidentEscalationPathTemplateDataSource) findByName(ctx context.Contex
 
 	switch len(matches) {
 	case 0:
-		return nil, fmt.Errorf("no escalation path template found with name %q", name)
+		return "", fmt.Errorf("no escalation path template found with name %q", name)
 	case 1:
-		return &matches[0], nil
+		return matches[0].Id, nil
 	default:
-		return nil, fmt.Errorf("found %d escalation path templates named %q; look it up by id instead", len(matches), name)
+		return "", fmt.Errorf("found %d escalation path templates named %q; look it up by id instead", len(matches), name)
 	}
+}
+
+// setBothTemplateInterruptionLevelNames is setBothInterruptionLevelNames for a template's
+// targets.
+func setBothTemplateInterruptionLevelNames(ctx context.Context, model *escalationPathTemplateModel, diags *diag.Diagnostics) {
+	sequences := decodeSequences(ctx, model.Sequences, diags)
+	if sequences == nil || diags.HasError() {
+		return
+	}
+
+	for _, nodes := range sequences {
+		for _, node := range nodes {
+			for _, holder := range escalationPathNodeTargets(node) {
+				targets := decodeTemplateTargets(ctx, holder.targets, diags)
+				for index := range targets {
+					if targets[index].InterruptionLevel.IsNull() {
+						targets[index].InterruptionLevel = targets[index].Urgency
+					}
+					if targets[index].Urgency.IsNull() {
+						targets[index].Urgency = targets[index].InterruptionLevel
+					}
+				}
+
+				list, d := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: escalationPathTemplateTargetAttrTypes()}, targets)
+				diags.Append(d...)
+				switch holder.block {
+				case "level":
+					node.Level.Targets = list
+				case "notify_channel":
+					node.NotifyChannel.Targets = list
+				}
+			}
+		}
+	}
+
+	model.Sequences = sequencesToMap(ctx, escalationPathTemplateNodeAttrTypes(), sequences, diags)
 }

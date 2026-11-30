@@ -5,6 +5,16 @@ subcategory: ""
 description: |-
   Create and manage escalation path templates: an escalation path with parameters, from which many escalation paths can be built.
   A template is written the same way as incident_escalation_path, as a flat map of named node sequences, with two additions. It declares params, and a level or notify_channel target may carry a binding to one of them instead of naming an id. An incident_escalation_path built from the template sets kind = "templated" and template_id, and binds each parameter in param_bindings, and the template's nodes, working hours and repeat config apply to every path built from it.
+  Deprecation of escalation priority and notification urgency
+  Priority on escalations has been replaced with escalation urgency, and notification urgency
+  has been renamed to interruption level. Accordingly, priority_one_of on branches and
+  (notification) urgency on targets have been deprecated.
+  Replace priority_one_of with urgency_one_of on branches. Any priorities created
+  before the switch to escalation urgency will have a corresponding urgency with the same ID.
+  Replace (notification) urgency on targets with interruption_level. It accepts the
+  same high / low values.
+  The above changes must be applied to each escalation path or template all at once, a path or
+  template which mixes them will be rejected.
   Beta, and what happens next
   This resource is new in this version, so its schema may still change in ways that are not backwards compatible. Pin the provider version if that matters to you.
 ---
@@ -14,6 +24,21 @@ description: |-
 Create and manage escalation path templates: an escalation path with parameters, from which many escalation paths can be built.
 
 A template is written the same way as `incident_escalation_path`, as a flat map of named node sequences, with two additions. It declares `params`, and a level or notify_channel target may carry a `binding` to one of them instead of naming an `id`. An `incident_escalation_path` built from the template sets `kind = "templated"` and `template_id`, and binds each parameter in `param_bindings`, and the template's nodes, working hours and repeat config apply to every path built from it.
+
+## Deprecation of escalation priority and notification urgency
+
+Priority on escalations has been replaced with escalation urgency, and notification urgency
+has been renamed to interruption level. Accordingly, `priority_one_of` on branches and
+(notification) `urgency` on targets have been deprecated.
+
+Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created
+before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+Replace (notification) `urgency` on targets with `interruption_level`. It accepts the
+same `high` / `low` values.
+
+The above changes must be applied to each escalation path or template all at once, a path or
+template which mixes them will be rejected.
 
 ## Beta, and what happens next
 
@@ -48,8 +73,8 @@ resource "incident_escalation_path_template" "team_oncall" {
         {
           level = {
             targets = [{
-              type    = "schedule"
-              urgency = "high"
+              type               = "schedule"
+              interruption_level = "high"
               # Bound per templated path, from the param of that name.
               binding = { value_reference = "primary_schedule" }
             }]
@@ -59,9 +84,9 @@ resource "incident_escalation_path_template" "team_oncall" {
         {
           level = {
             targets = [{
-              type    = "user"
-              urgency = "high"
-              binding = { value_reference = "backup" }
+              type               = "user"
+              interruption_level = "high"
+              binding            = { value_reference = "backup" }
             }]
             time_to_ack_seconds = 600
           }
@@ -139,10 +164,10 @@ resource "incident_escalation_path_template" "primary_rotation" {
         {
           level = {
             targets = [{
-              type          = "schedule"
-              urgency       = "high"
-              schedule_mode = "currently_on_call_for_rota"
-              binding       = { expression_ref = "primary_rotation" }
+              type               = "schedule"
+              interruption_level = "high"
+              schedule_mode      = "currently_on_call_for_rota"
+              binding            = { expression_ref = "primary_rotation" }
             }]
             time_to_ack_seconds = 300
           }
@@ -212,8 +237,8 @@ Optional:
 
 Optional:
 
-- `priority_one_of` (Set of String) Alert priority ids, met when the escalation came in at one of them.
-- `urgency_one_of` (Set of String) Not supported on templates, which branch on `priority_one_of`.
+- `priority_one_of` (Set of String, Deprecated) Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+- `urgency_one_of` (Set of String) Escalation urgency ids, met when the escalation came in at one of them.
 - `working_hours_active` (String) The `id` of one of this escalation path's `working_hours`, met while those hours are active.
 
 
@@ -258,14 +283,15 @@ Optional:
 Required:
 
 - `type` (String) Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-- `urgency` (String) The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
 
 Optional:
 
 - `binding` (Attributes) Who this target resolves to, decided per templated path. `value_reference` names one of the template's `params`, and `expression_ref` one of its `expressions`. Set exactly one of `id` and `binding`. (see [below for nested schema](#nestedatt--sequences--nodes--level--targets--binding))
 - `id` (String) Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
+- `interruption_level` (String) How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
 - `schedule_mode` (String) Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
 - `selected_rota_id` (String) For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
+- `urgency` (String, Deprecated) Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
 
 <a id="nestedatt--sequences--nodes--level--targets--binding"></a>
 ### Nested Schema for `sequences.nodes.level.targets.binding`
@@ -349,14 +375,15 @@ Optional:
 Required:
 
 - `type` (String) Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-- `urgency` (String) The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
 
 Optional:
 
 - `binding` (Attributes) Who this target resolves to, decided per templated path. `value_reference` names one of the template's `params`, and `expression_ref` one of its `expressions`. Set exactly one of `id` and `binding`. (see [below for nested schema](#nestedatt--sequences--nodes--notify_channel--targets--binding))
 - `id` (String) Uniquely identifies a concrete target. Omitted when binding is set. Set exactly one of `id` and `binding`.
+- `interruption_level` (String) How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`. Required.
 - `schedule_mode` (String) Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
 - `selected_rota_id` (String) For a schedule target with a rota-scoped `schedule_mode`, the rota to page. A bound target can leave this unset and bind to an expression that navigates the schedule's `rotations` and filters them by name instead.
+- `urgency` (String, Deprecated) Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
 
 <a id="nestedatt--sequences--nodes--notify_channel--targets--binding"></a>
 ### Nested Schema for `sequences.nodes.notify_channel.targets.binding`

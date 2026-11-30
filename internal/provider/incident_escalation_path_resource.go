@@ -32,6 +32,24 @@ var (
 	_ resource.ResourceWithMoveState      = &escalationPathResource{}
 )
 
+// escalationPathDeprecationDocs is the section of the incident_escalation_path and
+// incident_escalation_path_template docs that explains their deprecated attributes. The two
+// deprecate the same attributes in the same way, so they share it.
+const escalationPathDeprecationDocs = `## Deprecation of escalation priority and notification urgency
+
+Priority on escalations has been replaced with escalation urgency, and notification urgency
+has been renamed to interruption level. Accordingly, ` + "`priority_one_of`" + ` on branches and
+(notification) ` + "`urgency`" + ` on targets have been deprecated.
+
+Replace ` + "`priority_one_of`" + ` with ` + "`urgency_one_of`" + ` on branches. Any priorities created
+before the switch to escalation urgency will have a corresponding urgency with the same ID.
+
+Replace (notification) ` + "`urgency`" + ` on targets with ` + "`interruption_level`" + `. It accepts the
+same ` + "`high`" + ` / ` + "`low`" + ` values.
+
+The above changes must be applied to each escalation path or template all at once, a path or
+template which mixes them will be rejected.`
+
 func NewIncidentEscalationPathResource() resource.Resource {
 	return &escalationPathResource{}
 }
@@ -129,20 +147,7 @@ Each sequence runs its nodes in order and either ends with a ` + "`branch`" + `,
 
 We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
 
-## Deprecation of escalation priority and notification urgency
-
-Priority on escalations has been replaced with escalation urgency, and notification urgency
-has been renamed to interruption level. Accordingly, ` + "`priority_one_of`" + ` on branches and
-(notification) ` + "`urgency`" + ` on targets have been deprecated.
-
-Replace ` + "`priority_one_of`" + ` with ` + "`urgency_one_of`" + ` on branches. Any priorities created
-before the switch to escalation urgency will have a corresponding urgency with the same ID.
-
-Replace (notification) ` + "`urgency`" + ` on targets with ` + "`interruption_level`" + `. It accepts the
-same ` + "`high`" + ` / ` + "`low`" + ` values.
-
-The above changes must be applied to each escalation path or template all at once, a path or
-template which mixes them will be rejected.
+` + escalationPathDeprecationDocs + `
 
 ## Upgrading from v6
 
@@ -329,16 +334,13 @@ func (r *escalationPathResource) ValidateConfig(ctx context.Context, req resourc
 		return
 	}
 
+	versioned := escalationPathVersionedOf(data)
 	validateEscalationPathKind(data, &resp.Diagnostics)
 	validateSequences(ctx, data, &resp.Diagnostics)
-	oneOf := "urgency_one_of"
-	if escalationPathVersionOf(ctx, data, &resp.Diagnostics) == escalationPathAPIV2 {
-		oneOf = "priority_one_of"
-	}
-	validateSequenceConditions(ctx, data, oneOf, &resp.Diagnostics)
+	validateSequenceConditions(ctx, data, versioned.oneOf(ctx, &resp.Diagnostics), &resp.Diagnostics)
 	validateEscalationPathTargets(ctx, data, &resp.Diagnostics)
-	validateEscalationPathTargetInterruptionLevels(ctx, data, &resp.Diagnostics)
-	validateEscalationPathVersion(ctx, data, &resp.Diagnostics)
+	versioned.validateInterruptionLevels(ctx, &resp.Diagnostics)
+	versioned.validateVersion(ctx, &resp.Diagnostics)
 }
 
 // validateEscalationPathTargets applies the same target checks as
@@ -680,7 +682,7 @@ func (r *escalationPathResource) Update(ctx context.Context, req resource.Update
 			ParamBindings: payload.ParamBindings,
 		})
 		if isConflict(err) {
-			resp.Diagnostics.AddError("Escalation path branches on urgency", escalationPathBranchesOnUrgencyDetail(err))
+			resp.Diagnostics.AddError("Escalation path branches on urgency", escalationPathBranchesOnUrgencyDetail("escalation path", err))
 			return
 		}
 		if err != nil {
