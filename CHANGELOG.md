@@ -5,6 +5,9 @@
   - Replace (notification) `urgency` on targets with `interruption_level`. It accepts the same `high` / `low` values.
   - The above changes must be applied to each escalation path or template all at once, a path or template which mixes them will be rejected.
   - The `incident_escalation_path` and `incident_escalation_path_template` data sources set `urgency_one_of` for a path or template that branches on urgency, and set `interruption_level` on every target.
+- Fix the `incident_schedule_rotation` data source example, which used the removed `path` attribute on `incident_escalation_path`. (#724)
+- Fix the `incident_catalog_entries` example, which keyed entries on `uid` rather than `metadata.uid`. (#724)
+- Internal: Validate every example in CI, under Terraform and OpenTofu. (#724)
 
 ## v7.13.0
 
