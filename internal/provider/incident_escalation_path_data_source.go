@@ -271,7 +271,7 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 		Attributes: map[string]schema.Attribute{
 			"if": schema.SingleNestedAttribute{
 				Computed:            true,
-				MarkdownDescription: branchIfDescription + " Exactly one of these is set.",
+				MarkdownDescription: "What the branch tests. Set exactly one of these: a branch tests one thing, so combining them means nesting a second branch inside the first.",
 				Attributes: map[string]schema.Attribute{
 					"working_hours_active": schema.StringAttribute{
 						Computed:            true,
@@ -291,11 +291,11 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 			},
 			"then": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is met. A sequence with no nodes ends the escalation path.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is met. Name a sequence with no nodes to end the escalation path instead.",
 			},
 			"else": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is not met. Unset when the escalation path ends if the condition is not met.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is not met.",
 			},
 		},
 	}

@@ -65,7 +65,7 @@ func escalationPathBranchIfAttrTypes() map[string]attr.Type {
 // escalationPathBranchIfAttribute returns the if attribute's schema.
 func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 	return schema.SingleNestedAttribute{
-		MarkdownDescription: branchIfDescription + " Set exactly one of these. To test more than one thing, nest a second branch inside the first.",
+		MarkdownDescription: "What the branch tests. Set exactly one of these: a branch tests one thing, so combining them means nesting a second branch inside the first.",
 		Required:            true,
 		Attributes: map[string]schema.Attribute{
 			"working_hours_active": schema.StringAttribute{
@@ -86,10 +86,6 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 		},
 	}
 }
-
-// branchIfDescription opens the description of a branch's if, in the resource and the
-// data source.
-const branchIfDescription = "The condition this branch tests."
 
 // workingHoursActiveDescription documents working_hours_active, wherever it appears.
 const workingHoursActiveDescription = "Branch on working hours. This condition will be met when the working hours this ID refers to are active."
