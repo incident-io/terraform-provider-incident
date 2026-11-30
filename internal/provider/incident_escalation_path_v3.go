@@ -111,10 +111,10 @@ func showEscalationPath(ctx context.Context, apiClient *client.ClientWithRespons
 	return (&escalationPathResource{}).buildModelV3(ctx, result.JSON200.EscalationPath, prior, diags), nil
 }
 
-// escalationPathBranchesOnUrgencyDetail explains a V2 update refused because the path now
-// branches on urgency, which V2 can't write.
-func escalationPathBranchesOnUrgencyDetail(err error) string {
-	return "This escalation path now branches on escalation urgency, probably because someone " +
+// escalationPathBranchesOnUrgencyDetail explains a V2 update refused because the path or
+// template, as noun names it, now branches on urgency, which V2 can't write.
+func escalationPathBranchesOnUrgencyDetail(noun string, err error) string {
+	return fmt.Sprintf("This %s now branches on escalation urgency, probably because someone ", noun) +
 		"saved it in the dashboard, so it can't be updated with the deprecated urgency and " +
 		"priority_one_of attributes. Replace urgency with interruption_level on every target, " +
 		"and priority_one_of with urgency_one_of on every branch.\n\n" + err.Error()

@@ -87,26 +87,7 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 	}
 }
 
-// escalationPathTemplateBranchIfAttribute is the if attribute for templates, which go
-// through V2 only, so priority_one_of isn't deprecated there. urgency_one_of stays in the
-// schema because templates share escalationPathBranchIf with paths.
-func escalationPathTemplateBranchIfAttribute() schema.SingleNestedAttribute {
-	attribute := escalationPathBranchIfAttribute()
-	attribute.Attributes["priority_one_of"] = schema.SetAttribute{
-		MarkdownDescription: "Alert priority ids, met when the escalation came in at one of them.",
-		Optional:            true,
-		ElementType:         types.StringType,
-	}
-	attribute.Attributes["urgency_one_of"] = schema.SetAttribute{
-		MarkdownDescription: "Not supported on templates, which branch on `priority_one_of`.",
-		Optional:            true,
-		ElementType:         types.StringType,
-	}
-	return attribute
-}
-
-// priorityOneOfDescription documents the deprecated priority_one_of on an escalation path,
-// wherever it appears. Templates aren't deprecated, so they describe it themselves.
+// priorityOneOfDescription documents the deprecated priority_one_of, wherever it appears.
 const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."
 
 // priorityOneOfDeprecation is the warning a config still branching on priority gets.

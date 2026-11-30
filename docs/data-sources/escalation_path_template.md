@@ -380,8 +380,8 @@ Read-Only:
 
 Read-Only:
 
-- `priority_one_of` (Set of String) Alert priority ids, met when the escalation came in at one of them.
-- `urgency_one_of` (Set of String) Always unset: a template branches on `priority_one_of`.
+- `priority_one_of` (Set of String) Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
+- `urgency_one_of` (Set of String) Escalation urgency ids, met when the escalation came in at one of them.
 - `working_hours_active` (String) The `id` of one of this escalation path's `working_hours`, met while those hours are active.
 
 
@@ -442,10 +442,11 @@ Read-Only:
 
 - `binding` (Attributes) Who this target resolves to, decided per templated path. Its `value.reference` names one of the template's `params`, or one of its `expressions`. (see [below for nested schema](#nestedatt--sequences--nodes--level--targets--binding))
 - `id` (String) Uniquely identifies a concrete target. Omitted when binding is set.
+- `interruption_level` (String) How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
 - `schedule_mode` (String) Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
 - `selected_rota_id` (String) For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
 - `type` (String) Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-- `urgency` (String) The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+- `urgency` (String) Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
 
 <a id="nestedatt--sequences--nodes--level--targets--binding"></a>
 ### Nested Schema for `sequences.nodes.level.targets.binding`
@@ -506,10 +507,11 @@ Read-Only:
 
 - `binding` (Attributes) Who this target resolves to, decided per templated path. Its `value.reference` names one of the template's `params`, or one of its `expressions`. (see [below for nested schema](#nestedatt--sequences--nodes--notify_channel--targets--binding))
 - `id` (String) Uniquely identifies a concrete target. Omitted when binding is set.
+- `interruption_level` (String) How we interrupt this target when we notify them: high or low. Possible values are: `high`, `low`.
 - `schedule_mode` (String) Only set for schedule targets, this specifies which users to fetch from the schedule. Possible values are: `currently_on_call`, `all_users_for_rota`, `all_users`, `currently_on_call_for_rota`, `next_on_call_for_rota`, `next_on_call`.
 - `selected_rota_id` (String) For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
 - `type` (String) Controls what type of entity this target identifies, such as EscalationPolicy or User. Possible values are: `schedule`, `user`, `slack_channel`, `msteams_channel`.
-- `urgency` (String) The interruption level we notify this target at: high or low. Possible values are: `high`, `low`.
+- `urgency` (String) Deprecated: notification urgency has been renamed to interruption level. Use `interruption_level` instead.
 
 <a id="nestedatt--sequences--nodes--notify_channel--targets--binding"></a>
 ### Nested Schema for `sequences.nodes.notify_channel.targets.binding`

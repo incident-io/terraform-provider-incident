@@ -14,8 +14,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-// fakeEscalationPathsAPI is an in-memory stand-in for the V2 and V3 escalation path
-// endpoints, enforcing the rules that make the provider pick between them:
+// fakeEscalationPathsAPI is an in-memory stand-in for the V2 and V3 escalation path or
+// escalation path template endpoints, enforcing the rules that make the provider pick
+// between them:
 //
 //   - V2 refuses a write branching on escalation.urgency, and V3 one branching on
 //     escalation.priority, with a 422;
@@ -29,6 +30,11 @@ import (
 type fakeEscalationPathsAPI struct {
 	t *testing.T
 
+	// collection is the endpoints' path segment, and key the response's wrapping key:
+	// escalation_paths and escalation_path, or the template equivalents.
+	collection string
+	key        string
+
 	mu     sync.Mutex
 	paths  map[string]map[string]any
 	nextID int
@@ -39,15 +45,24 @@ type fakeEscalationPathsAPI struct {
 var fakePriorityUrgencies = map[string]string{"01P1": "01HIGH", "01P2": "01LOW"}
 
 func newFakeEscalationPathsAPI(t *testing.T) *fakeEscalationPathsAPI {
-	fake := &fakeEscalationPathsAPI{t: t, paths: map[string]map[string]any{}}
+	return newFakeEscalationAPI(t, "escalation_paths", "escalation_path")
+}
+
+func newFakeVersionedEscalationPathTemplatesAPI(t *testing.T) *fakeEscalationPathsAPI {
+	return newFakeEscalationAPI(t, "escalation_path_templates", "escalation_path_template")
+}
+
+func newFakeEscalationAPI(t *testing.T, collection, key string) *fakeEscalationPathsAPI {
+	fake := &fakeEscalationPathsAPI{t: t, collection: collection, key: key, paths: map[string]map[string]any{}}
 
 	mux := http.NewServeMux()
 	for _, version := range []string{"v2", "v3"} {
-		mux.HandleFunc("POST /"+version+"/escalation_paths", fake.handle(version, fake.create))
-		mux.HandleFunc("GET /"+version+"/escalation_paths/{id}", fake.handle(version, fake.show))
-		mux.HandleFunc("PUT /"+version+"/escalation_paths/{id}", fake.handle(version, fake.update))
-		mux.HandleFunc("DELETE /"+version+"/escalation_paths/{id}", fake.handle(version, fake.destroy))
-		mux.HandleFunc("POST /"+version+"/escalation_paths/actions/validate", fake.handle(version, fake.validate))
+		base := "/" + version + "/" + collection
+		mux.HandleFunc("POST "+base, fake.handle(version, fake.create))
+		mux.HandleFunc("GET "+base+"/{id}", fake.handle(version, fake.show))
+		mux.HandleFunc("PUT "+base+"/{id}", fake.handle(version, fake.update))
+		mux.HandleFunc("DELETE "+base+"/{id}", fake.handle(version, fake.destroy))
+		mux.HandleFunc("POST "+base+"/actions/validate", fake.handle(version, fake.validate))
 	}
 	mux.HandleFunc("POST /v2/managed_resources", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusOK)
@@ -69,7 +84,7 @@ func (f *fakeEscalationPathsAPI) handle(version string, handler fakeEscalationPa
 		f.mu.Lock()
 		defer f.mu.Unlock()
 
-		call := r.Method + " /" + version + "/escalation_paths"
+		call := r.Method + " /" + version + "/" + f.collection
 		switch {
 		case strings.HasSuffix(r.URL.Path, "/actions/validate"):
 			call += "/actions/validate"
@@ -175,7 +190,8 @@ func (f *fakeEscalationPathsAPI) validate(w http.ResponseWriter, r *http.Request
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	_, _ = w.Write([]byte(`{"warnings":[]}`))
+	// Paths answer with warnings, and templates with the checks on the paths built from them.
+	_, _ = w.Write([]byte(`{"warnings":[],"results":[],"checked_count":0,"total_count":0}`))
 }
 
 // readPath decodes a write, refusing what the version refuses, and stores each target's
@@ -255,13 +271,13 @@ func (f *fakeEscalationPathsAPI) writePath(w http.ResponseWriter, status int, ve
 		}
 	})
 
-	if _, ok := path["kind"]; !ok {
+	if _, ok := path["kind"]; !ok && f.collection == "escalation_paths" {
 		path["kind"] = "standalone"
 	}
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(map[string]any{"escalation_path": path})
+	_ = json.NewEncoder(w).Encode(map[string]any{f.key: path})
 }
 
 func writeFakeError(w http.ResponseWriter, status int, code, message string) {

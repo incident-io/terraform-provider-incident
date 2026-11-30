@@ -89,6 +89,8 @@ func (r *escalationPathTemplateResource) Schema(_ context.Context, _ resource.Sc
 
 A template is written the same way as ` + "`incident_escalation_path`" + `, as a flat map of named node sequences, with two additions. It declares ` + "`params`" + `, and a level or notify_channel target may carry a ` + "`binding`" + ` to one of them instead of naming an ` + "`id`" + `. An ` + "`incident_escalation_path`" + ` built from the template sets ` + "`kind = \"templated\"`" + ` and ` + "`template_id`" + `, and binds each parameter in ` + "`param_bindings`" + `, and the template's nodes, working hours and repeat config apply to every path built from it.
 
+` + escalationPathDeprecationDocs + `
+
 ## Beta, and what happens next
 
 This resource is new in this version, so its schema may still change in ways that are not backwards compatible. Pin the provider version if that matters to you.`,
@@ -206,10 +208,12 @@ func (r *escalationPathTemplateResource) ValidateConfig(ctx context.Context, req
 
 	// The sequence checks read the model through the path resource's type, which shares
 	// every field they look at.
+	versioned := escalationPathTemplateVersionedOf(data)
 	validateSequences(ctx, &escalationPathModel{Start: data.Start, Sequences: data.Sequences}, &resp.Diagnostics)
-	validateSequenceConditions(ctx, &escalationPathModel{Sequences: data.Sequences, WorkingHours: data.WorkingHours}, "priority_one_of", &resp.Diagnostics)
+	validateSequenceConditions(ctx, &escalationPathModel{Sequences: data.Sequences, WorkingHours: data.WorkingHours}, versioned.oneOf(ctx, &resp.Diagnostics), &resp.Diagnostics)
 	validateEscalationPathTemplateTargets(ctx, data.Sequences, &resp.Diagnostics)
-	validateEscalationPathTemplateBranches(ctx, data.Sequences, &resp.Diagnostics)
+	versioned.validateInterruptionLevels(ctx, &resp.Diagnostics)
+	versioned.validateVersion(ctx, &resp.Diagnostics)
 
 	// The API refuses a template with no parameters: a template that binds nothing is just
 	// an escalation path. Say so at plan time rather than part way through an apply.
@@ -263,7 +267,10 @@ func (r *escalationPathTemplateResource) ModifyPlan(ctx context.Context, req res
 		return
 	}
 
-	payload := r.toPayload(ctx, &data, &resp.Diagnostics)
+	// A template mixing V2 and V3 fields has already failed ValidateConfig, which sends it
+	// to neither API.
+	version := escalationPathTemplateVersionOf(ctx, &data, &resp.Diagnostics)
+	payload := r.toPayload(ctx, &data, version, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -271,18 +278,42 @@ func (r *escalationPathTemplateResource) ModifyPlan(ctx context.Context, req res
 	ctx, cancel := context.WithTimeout(ctx, escalationPathValidateTimeout)
 	defer cancel()
 
-	result, err := r.client.EscalationPathTemplatesV2ValidateWithResponse(ctx, client.EscalationPathTemplatesV2ValidateJSONRequestBody{
-		Id:           templateID,
-		Name:         data.Name.ValueString(),
-		Description:  data.Description.ValueStringPointer(),
-		Params:       payload.Params,
-		Expressions:  payload.Expressions,
-		Path:         payload.Path,
-		WorkingHours: payload.WorkingHours,
-		RepeatConfig: payload.RepeatConfig,
-	})
+	var checks *client.EscalationPathTemplatesValidateResultV2
+	var err error
+	switch version {
+	case escalationPathAPIV3:
+		var result *client.EscalationPathTemplatesV3ValidateResponse
+		result, err = r.client.EscalationPathTemplatesV3ValidateWithResponse(ctx, client.EscalationPathTemplatesV3ValidateJSONRequestBody{
+			Id:           templateID,
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.paramsV3(),
+			Expressions:  payload.expressionsV3(),
+			Path:         payload.PathV3,
+			WorkingHours: payload.workingHoursV3(),
+			RepeatConfig: payload.repeatConfigV3(),
+		})
+		if result != nil && result.JSON200 != nil {
+			checks = lo.ToPtr(models.ConvertAPIType[client.EscalationPathTemplatesValidateResultV2](*result.JSON200))
+		}
+	default:
+		var result *client.EscalationPathTemplatesV2ValidateResponse
+		result, err = r.client.EscalationPathTemplatesV2ValidateWithResponse(ctx, client.EscalationPathTemplatesV2ValidateJSONRequestBody{
+			Id:           templateID,
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.Params,
+			Expressions:  payload.Expressions,
+			Path:         payload.Path,
+			WorkingHours: payload.WorkingHours,
+			RepeatConfig: payload.RepeatConfig,
+		})
+		if result != nil {
+			checks = result.JSON200
+		}
+	}
 	if err == nil {
-		addEscalationPathTemplateValidateWarnings(result, &resp.Diagnostics)
+		addEscalationPathTemplateValidateWarnings(checks, &resp.Diagnostics)
 		return
 	}
 
@@ -302,14 +333,15 @@ func (r *escalationPathTemplateResource) ModifyPlan(ctx context.Context, req res
 }
 
 // addEscalationPathTemplateValidateWarnings reports each escalation path the edit would
-// leave degraded or broken. A path that stays healthy is not worth a line.
-func addEscalationPathTemplateValidateWarnings(result *client.EscalationPathTemplatesV2ValidateResponse, diags *diag.Diagnostics) {
-	if result == nil || result.JSON200 == nil {
+// leave degraded or broken. A path that stays healthy is not worth a line. Either
+// version's result is read in its V2 shape, which V3 shares.
+func addEscalationPathTemplateValidateWarnings(result *client.EscalationPathTemplatesValidateResultV2, diags *diag.Diagnostics) {
+	if result == nil {
 		return
 	}
 
-	for _, check := range result.JSON200.Results {
-		if check.Verdict == client.Healthy {
+	for _, check := range result.Results {
+		if check.Verdict == client.EscalationPathTemplateLinkedPathCheckV2VerdictHealthy {
 			continue
 		}
 
@@ -324,11 +356,11 @@ func addEscalationPathTemplateValidateWarnings(result *client.EscalationPathTemp
 
 	// A template with more paths than the API checked leaves the rest unreported, so say so
 	// rather than implying the checked ones are all of them.
-	if unchecked := result.JSON200.TotalCount - result.JSON200.CheckedCount; unchecked > 0 {
+	if unchecked := result.TotalCount - result.CheckedCount; unchecked > 0 {
 		diags.AddWarning(
 			"Some escalation paths were not checked",
 			fmt.Sprintf("%d of the %d escalation paths using this template were not checked, and may also be affected.",
-				unchecked, result.JSON200.TotalCount),
+				unchecked, result.TotalCount),
 		)
 	}
 }
@@ -340,39 +372,67 @@ func (r *escalationPathTemplateResource) Create(ctx context.Context, req resourc
 		return
 	}
 
-	payload := r.toPayload(ctx, data, &resp.Diagnostics)
+	version := escalationPathTemplateVersionOf(ctx, data, &resp.Diagnostics)
+	payload := r.toPayload(ctx, data, version, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	result, err := r.client.EscalationPathTemplatesV2CreateWithResponse(ctx, client.EscalationPathTemplatesV2CreateJSONRequestBody{
-		Name:         data.Name.ValueString(),
-		Description:  data.Description.ValueStringPointer(),
-		Params:       payload.Params,
-		Expressions:  payload.Expressions,
-		Path:         payload.Path,
-		WorkingHours: payload.WorkingHours,
-		RepeatConfig: payload.RepeatConfig,
-	})
-	if err != nil {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to create escalation path template, got error: %s", err))
-		return
-	}
-	if result.JSON201 == nil {
-		resp.Diagnostics.AddError(
-			"Client Error",
-			fmt.Sprintf("Unable to create escalation path template: unexpected response from API (status %s)", result.Status()),
-		)
-		return
+	var model *escalationPathTemplateModel
+	switch version {
+	case escalationPathAPIV3:
+		result, err := r.client.EscalationPathTemplatesV3CreateWithResponse(ctx, client.EscalationPathTemplatesV3CreateJSONRequestBody{
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.paramsV3(),
+			Expressions:  payload.expressionsV3(),
+			Path:         payload.PathV3,
+			WorkingHours: payload.workingHoursV3(),
+			RepeatConfig: payload.repeatConfigV3(),
+		})
+		if err != nil {
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to create escalation path template, got error: %s", err))
+			return
+		}
+		if result.JSON201 == nil {
+			resp.Diagnostics.AddError(
+				"Client Error",
+				fmt.Sprintf("Unable to create escalation path template: unexpected response from API (status %s)", result.Status()),
+			)
+			return
+		}
+		model = r.buildModelV3(ctx, result.JSON201.EscalationPathTemplate, data, &resp.Diagnostics)
+
+	default:
+		result, err := r.client.EscalationPathTemplatesV2CreateWithResponse(ctx, client.EscalationPathTemplatesV2CreateJSONRequestBody{
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.Params,
+			Expressions:  payload.Expressions,
+			Path:         payload.Path,
+			WorkingHours: payload.WorkingHours,
+			RepeatConfig: payload.RepeatConfig,
+		})
+		if err != nil {
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to create escalation path template, got error: %s", err))
+			return
+		}
+		if result.JSON201 == nil {
+			resp.Diagnostics.AddError(
+				"Client Error",
+				fmt.Sprintf("Unable to create escalation path template: unexpected response from API (status %s)", result.Status()),
+			)
+			return
+		}
+		model = r.buildModel(ctx, result.JSON201.EscalationPathTemplate, data, &resp.Diagnostics)
 	}
 
 	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, result.JSON201.EscalationPathTemplate.Id, &resp.Diagnostics,
+		claimResource(ctx, r.client, model.ID.ValueString(), &resp.Diagnostics,
 			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate, r.terraformVersion)
 	}
 
-	tflog.Trace(ctx, fmt.Sprintf("created an escalation path template resource with id=%s", result.JSON201.EscalationPathTemplate.Id))
-	model := r.buildModel(ctx, result.JSON201.EscalationPathTemplate, data, &resp.Diagnostics)
+	tflog.Trace(ctx, fmt.Sprintf("created an escalation path template resource with id=%s through %s", model.ID.ValueString(), version))
 	resp.Diagnostics.Append(resp.State.Set(ctx, &model)...)
 }
 
@@ -383,7 +443,11 @@ func (r *escalationPathTemplateResource) Read(ctx context.Context, req resource.
 		return
 	}
 
-	result, err := r.client.EscalationPathTemplatesV2ShowWithResponse(ctx, data.ID.ValueString())
+	// Read through the version the state was written with, so state keeps matching the
+	// config. An import's state has only the id, so it reads through V3, which can read
+	// every template.
+	version := escalationPathTemplateVersionOf(ctx, data, &resp.Diagnostics)
+	model, err := showEscalationPathTemplate(ctx, r.client, data.ID.ValueString(), version, data, &resp.Diagnostics)
 	if isNotFound(err) {
 		tflog.Warn(ctx, fmt.Sprintf("Escalation path template with ID %s not found: removing from state.", data.ID.ValueString()))
 		resp.State.RemoveResource(ctx)
@@ -393,15 +457,10 @@ func (r *escalationPathTemplateResource) Read(ctx context.Context, req resource.
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read escalation path template, got error: %s", err))
 		return
 	}
-	if result.JSON200 == nil {
-		resp.Diagnostics.AddError(
-			"Client Error",
-			fmt.Sprintf("Unable to read escalation path template: unexpected response from API (status %s)", result.Status()),
-		)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	model := r.buildModel(ctx, result.JSON200.EscalationPathTemplate, data, &resp.Diagnostics)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &model)...)
 }
 
@@ -412,40 +471,74 @@ func (r *escalationPathTemplateResource) Update(ctx context.Context, req resourc
 		return
 	}
 
-	payload := r.toPayload(ctx, data, &resp.Diagnostics)
+	// The plan's version, not the state's: moving a template to V3 is a config change from
+	// the V2 fields to the V3 ones, applied as an update through V3.
+	version := escalationPathTemplateVersionOf(ctx, data, &resp.Diagnostics)
+	payload := r.toPayload(ctx, data, version, &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	result, err := r.client.EscalationPathTemplatesV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathTemplatesV2UpdateJSONRequestBody{
-		Name:         data.Name.ValueString(),
-		Description:  data.Description.ValueStringPointer(),
-		Params:       payload.Params,
-		Expressions:  payload.Expressions,
-		Path:         payload.Path,
-		WorkingHours: payload.WorkingHours,
-		RepeatConfig: payload.RepeatConfig,
-	})
-	if err != nil {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to update escalation path template, got error: %s", err))
-		return
-	}
-	if result.JSON200 == nil {
-		resp.Diagnostics.AddError(
-			"Client Error",
-			fmt.Sprintf("Unable to update escalation path template: unexpected response from API (status %s)", result.Status()),
-		)
-		return
+	var model *escalationPathTemplateModel
+	switch version {
+	case escalationPathAPIV3:
+		result, err := r.client.EscalationPathTemplatesV3UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathTemplatesV3UpdateJSONRequestBody{
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.paramsV3(),
+			Expressions:  payload.expressionsV3(),
+			Path:         payload.PathV3,
+			WorkingHours: payload.workingHoursV3(),
+			RepeatConfig: payload.repeatConfigV3(),
+		})
+		if err != nil {
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to update escalation path template, got error: %s", err))
+			return
+		}
+		if result.JSON200 == nil {
+			resp.Diagnostics.AddError(
+				"Client Error",
+				fmt.Sprintf("Unable to update escalation path template: unexpected response from API (status %s)", result.Status()),
+			)
+			return
+		}
+		model = r.buildModelV3(ctx, result.JSON200.EscalationPathTemplate, data, &resp.Diagnostics)
+
+	default:
+		result, err := r.client.EscalationPathTemplatesV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathTemplatesV2UpdateJSONRequestBody{
+			Name:         data.Name.ValueString(),
+			Description:  data.Description.ValueStringPointer(),
+			Params:       payload.Params,
+			Expressions:  payload.Expressions,
+			Path:         payload.Path,
+			WorkingHours: payload.WorkingHours,
+			RepeatConfig: payload.RepeatConfig,
+		})
+		if isConflict(err) {
+			resp.Diagnostics.AddError("Escalation path template branches on urgency", escalationPathBranchesOnUrgencyDetail("escalation path template", err))
+			return
+		}
+		if err != nil {
+			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to update escalation path template, got error: %s", err))
+			return
+		}
+		if result.JSON200 == nil {
+			resp.Diagnostics.AddError(
+				"Client Error",
+				fmt.Sprintf("Unable to update escalation path template: unexpected response from API (status %s)", result.Status()),
+			)
+			return
+		}
+		model = r.buildModel(ctx, result.JSON200.EscalationPathTemplate, data, &resp.Diagnostics)
 	}
 
 	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, result.JSON200.EscalationPathTemplate.Id, &resp.Diagnostics,
+		claimResource(ctx, r.client, model.ID.ValueString(), &resp.Diagnostics,
 			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate, r.terraformVersion)
 	} else {
-		unclaimResource(ctx, r.client, result.JSON200.EscalationPathTemplate.Id, &resp.Diagnostics, client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate)
+		unclaimResource(ctx, r.client, model.ID.ValueString(), &resp.Diagnostics, client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeEscalationPathTemplate)
 	}
 
-	model := r.buildModel(ctx, result.JSON200.EscalationPathTemplate, data, &resp.Diagnostics)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &model)...)
 }
 
@@ -456,7 +549,13 @@ func (r *escalationPathTemplateResource) Delete(ctx context.Context, req resourc
 		return
 	}
 
-	_, err := r.client.EscalationPathTemplatesV2DestroyWithResponse(ctx, data.ID.ValueString())
+	var err error
+	switch escalationPathTemplateVersionOf(ctx, data, &resp.Diagnostics) {
+	case escalationPathAPIV3:
+		_, err = r.client.EscalationPathTemplatesV3DestroyWithResponse(ctx, data.ID.ValueString())
+	default:
+		_, err = r.client.EscalationPathTemplatesV2DestroyWithResponse(ctx, data.ID.ValueString())
+	}
 	if err == nil || isNotFound(err) {
 		return
 	}
@@ -481,24 +580,52 @@ func (r *escalationPathTemplateResource) ImportState(ctx context.Context, req re
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
 }
 
+// escalationPathTemplatePayload is the part of a create, update or validate body that this
+// resource builds the same way for all three.
+//
+// Path holds the nodes for a V2 request and PathV3 for a V3 one, and only the one for the
+// version asked for is built. The rest is built in its V2 shape, which V3 shares, and the
+// V3 accessors below bridge it across.
 type escalationPathTemplatePayload struct {
 	Params       *[]client.EngineParamV2
 	Expressions  *[]client.ExpressionPayloadV2
 	Path         []client.EscalationPathTemplateNodePayloadV2
+	PathV3       []client.EscalationPathTemplateNodePayloadV3
 	WorkingHours *[]client.WeekdayIntervalConfigV2
 	RepeatConfig *client.EscalationPathRepeatConfigV2
 }
 
-func (r *escalationPathTemplateResource) toPayload(ctx context.Context, data *escalationPathTemplateModel, diags *diag.Diagnostics) escalationPathTemplatePayload {
+func (p escalationPathTemplatePayload) paramsV3() *[]client.EngineParamV3 {
+	return models.ConvertAPIType[*[]client.EngineParamV3](p.Params)
+}
+
+func (p escalationPathTemplatePayload) expressionsV3() *[]client.ExpressionPayloadV3 {
+	return models.ConvertAPIType[*[]client.ExpressionPayloadV3](p.Expressions)
+}
+
+func (p escalationPathTemplatePayload) workingHoursV3() *[]client.WeekdayIntervalConfigV3 {
+	return models.ConvertAPIType[*[]client.WeekdayIntervalConfigV3](p.WorkingHours)
+}
+
+func (p escalationPathTemplatePayload) repeatConfigV3() *client.EscalationPathRepeatConfigV3 {
+	return models.ConvertAPIType[*client.EscalationPathRepeatConfigV3](p.RepeatConfig)
+}
+
+func (r *escalationPathTemplateResource) toPayload(ctx context.Context, data *escalationPathTemplateModel, version escalationPathAPIVersion, diags *diag.Diagnostics) escalationPathTemplatePayload {
 	sequences := decodeSequences(ctx, data.Sequences, diags)
 	if diags.HasError() {
 		return escalationPathTemplatePayload{}
 	}
 
 	payload := escalationPathTemplatePayload{
-		Path:         unflattenSequencesWith(ctx, templateSequenceCodec{}, data.Start.ValueString(), sequences, diags),
 		WorkingHours: escalationPathWorkingHoursToPayload(ctx, data.WorkingHours, diags),
 		RepeatConfig: escalationPathRepeatConfigToPayload(ctx, data.RepeatConfig, diags),
+	}
+	switch version {
+	case escalationPathAPIV3:
+		payload.PathV3 = unflattenSequencesWith(ctx, templateSequenceCodecV3{}, data.Start.ValueString(), sequences, diags)
+	default:
+		payload.Path = unflattenSequencesWith(ctx, templateSequenceCodec{}, data.Start.ValueString(), sequences, diags)
 	}
 
 	// The API treats an absent params or expressions the same as an empty list, so always
@@ -541,6 +668,24 @@ func decodeTemplateParams(ctx context.Context, params types.Map, diags *diag.Dia
 // spellings are ours rather than the API's, so prior is where both come from: the plan on a
 // create or update, and the state on a read.
 func (r *escalationPathTemplateResource) buildModel(ctx context.Context, template client.EscalationPathTemplateV2, prior *escalationPathTemplateModel, diags *diag.Diagnostics) *escalationPathTemplateModel {
+	return buildEscalationPathTemplateModel(ctx, template, func(priorNames escalationPathPriorNames) (string, map[string][]escalationPathNode) {
+		return flattenSequencesWith(ctx, templateSequenceCodec{}, template.Path, priorNames, diags)
+	}, prior, diags)
+}
+
+// buildModelV3 is buildModel for a template read through V3.
+func (r *escalationPathTemplateResource) buildModelV3(ctx context.Context, template client.EscalationPathTemplateV3, prior *escalationPathTemplateModel, diags *diag.Diagnostics) *escalationPathTemplateModel {
+	// Everything but the nodes has the same shape in both versions. The nodes are read
+	// through the V3 codec, so the bridged V2 copy of them is never looked at.
+	return buildEscalationPathTemplateModel(ctx, models.ConvertAPIType[client.EscalationPathTemplateV2](template), func(priorNames escalationPathPriorNames) (string, map[string][]escalationPathNode) {
+		return flattenSequencesWith(ctx, templateSequenceCodecV3{}, template.Path, priorNames, diags)
+	}, prior, diags)
+}
+
+// buildEscalationPathTemplateModel builds state from a template read through either
+// version. template holds everything but the nodes in their V2 shape, and flatten reads
+// the nodes through the codec for the version they came from.
+func buildEscalationPathTemplateModel(ctx context.Context, template client.EscalationPathTemplateV2, flatten func(escalationPathPriorNames) (string, map[string][]escalationPathNode), prior *escalationPathTemplateModel, diags *diag.Diagnostics) *escalationPathTemplateModel {
 	priorNames := escalationPathPriorNames{}
 	var priorExpressions models.IncidentEngineExpressions
 	// unlock_in_dashboard is config the API can't answer for, so it carries over. Nil
@@ -552,7 +697,7 @@ func (r *escalationPathTemplateResource) buildModel(ctx context.Context, templat
 		unlockInDashboard = prior.UnlockInDashboard
 	}
 
-	start, sequences := flattenSequencesWith(ctx, templateSequenceCodec{}, template.Path, priorNames, diags)
+	start, sequences := flatten(priorNames)
 	reconcileTemplateBindingSpelling(ctx, sequences, priorNames.sequences, diags)
 
 	// A template param carries no default value: core treats them as pure holes each

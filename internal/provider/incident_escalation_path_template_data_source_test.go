@@ -19,7 +19,7 @@ import (
 )
 
 // fakeEscalationPathTemplatesAPI is an in-memory stand-in for the two read endpoints the
-// data source uses. It seeds templates directly, serves the list newest first with a
+// data source uses: the V3 list and the V2 show. It seeds templates directly, serves the list newest first with a
 // cursor as the real endpoint does, and matches search as a case-insensitive substring,
 // so a search for a name also returns the names it is a prefix of.
 type fakeEscalationPathTemplatesAPI struct {
@@ -41,7 +41,9 @@ func startFakeEscalationPathTemplatesAPI(t *testing.T) (*fakeEscalationPathTempl
 	fake := &fakeEscalationPathTemplatesAPI{t: t, pageSize: escalationPathTemplateListPageSize}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /v2/escalation_path_templates", fake.list)
+	// The data source finds a template by name through V3, which lists every template, and
+	// then shows it through V2.
+	mux.HandleFunc("GET /v3/escalation_path_templates", fake.list)
 	mux.HandleFunc("GET /v2/escalation_path_templates/{id}", fake.show)
 
 	server := httptest.NewServer(mux)

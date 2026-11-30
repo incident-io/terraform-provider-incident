@@ -5720,19 +5720,40 @@ func (e EmbeddedIncidentRoleV2RoleType) Valid() bool {
 
 // Defines values for EngineParamV2AllowedValueTypes.
 const (
-	Expression EngineParamV2AllowedValueTypes = "expression"
-	Literal    EngineParamV2AllowedValueTypes = "literal"
-	Reference  EngineParamV2AllowedValueTypes = "reference"
+	EngineParamV2AllowedValueTypesExpression EngineParamV2AllowedValueTypes = "expression"
+	EngineParamV2AllowedValueTypesLiteral    EngineParamV2AllowedValueTypes = "literal"
+	EngineParamV2AllowedValueTypesReference  EngineParamV2AllowedValueTypes = "reference"
 )
 
 // Valid indicates whether the value is a known member of the EngineParamV2AllowedValueTypes enum.
 func (e EngineParamV2AllowedValueTypes) Valid() bool {
 	switch e {
-	case Expression:
+	case EngineParamV2AllowedValueTypesExpression:
 		return true
-	case Literal:
+	case EngineParamV2AllowedValueTypesLiteral:
 		return true
-	case Reference:
+	case EngineParamV2AllowedValueTypesReference:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EngineParamV3AllowedValueTypes.
+const (
+	EngineParamV3AllowedValueTypesExpression EngineParamV3AllowedValueTypes = "expression"
+	EngineParamV3AllowedValueTypesLiteral    EngineParamV3AllowedValueTypes = "literal"
+	EngineParamV3AllowedValueTypesReference  EngineParamV3AllowedValueTypes = "reference"
+)
+
+// Valid indicates whether the value is a known member of the EngineParamV3AllowedValueTypes enum.
+func (e EngineParamV3AllowedValueTypes) Valid() bool {
+	switch e {
+	case EngineParamV3AllowedValueTypesExpression:
+		return true
+	case EngineParamV3AllowedValueTypesLiteral:
+		return true
+	case EngineParamV3AllowedValueTypesReference:
 		return true
 	default:
 		return false
@@ -6048,6 +6069,42 @@ func (e EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalCondition) V
 	}
 }
 
+// Defines values for EscalationPathNodeLevelWithBindingPayloadV3AckMode.
+const (
+	EscalationPathNodeLevelWithBindingPayloadV3AckModeAll   EscalationPathNodeLevelWithBindingPayloadV3AckMode = "all"
+	EscalationPathNodeLevelWithBindingPayloadV3AckModeFirst EscalationPathNodeLevelWithBindingPayloadV3AckMode = "first"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingPayloadV3AckMode enum.
+func (e EscalationPathNodeLevelWithBindingPayloadV3AckMode) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingPayloadV3AckModeAll:
+		return true
+	case EscalationPathNodeLevelWithBindingPayloadV3AckModeFirst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionActive   EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionInactive EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeLevelWithBindingV2AckMode.
 const (
 	EscalationPathNodeLevelWithBindingV2AckModeAll   EscalationPathNodeLevelWithBindingV2AckMode = "all"
@@ -6078,6 +6135,42 @@ func (e EscalationPathNodeLevelWithBindingV2TimeToAckIntervalCondition) Valid() 
 	case EscalationPathNodeLevelWithBindingV2TimeToAckIntervalConditionActive:
 		return true
 	case EscalationPathNodeLevelWithBindingV2TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingV3AckMode.
+const (
+	EscalationPathNodeLevelWithBindingV3AckModeAll   EscalationPathNodeLevelWithBindingV3AckMode = "all"
+	EscalationPathNodeLevelWithBindingV3AckModeFirst EscalationPathNodeLevelWithBindingV3AckMode = "first"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingV3AckMode enum.
+func (e EscalationPathNodeLevelWithBindingV3AckMode) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingV3AckModeAll:
+		return true
+	case EscalationPathNodeLevelWithBindingV3AckModeFirst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionActive   EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionInactive EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeLevelWithBindingV3TimeToAckIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -6138,6 +6231,24 @@ func (e EscalationPathNodeNotifyChannelWithBindingPayloadV2TimeToAckIntervalCond
 	}
 }
 
+// Defines values for EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionInactive EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition.
 const (
 	EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition = "active"
@@ -6150,6 +6261,24 @@ func (e EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition) 
 	case EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionActive:
 		return true
 	case EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalConditionInactive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition.
+const (
+	EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionActive   EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition = "active"
+	EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionInactive EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition = "inactive"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition enum.
+func (e EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition) Valid() bool {
+	switch e {
+	case EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionActive:
+		return true
+	case EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalConditionInactive:
 		return true
 	default:
 		return false
@@ -6513,6 +6642,81 @@ func (e EscalationPathTargetWithBindingPayloadV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTargetWithBindingPayloadV3InterruptionLevel.
+const (
+	EscalationPathTargetWithBindingPayloadV3InterruptionLevelHigh EscalationPathTargetWithBindingPayloadV3InterruptionLevel = "high"
+	EscalationPathTargetWithBindingPayloadV3InterruptionLevelLow  EscalationPathTargetWithBindingPayloadV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3InterruptionLevel enum.
+func (e EscalationPathTargetWithBindingPayloadV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3InterruptionLevelHigh:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingPayloadV3ScheduleMode.
+const (
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsers               EscalationPathTargetWithBindingPayloadV3ScheduleMode = "all_users"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsersForRota        EscalationPathTargetWithBindingPayloadV3ScheduleMode = "all_users_for_rota"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCall        EscalationPathTargetWithBindingPayloadV3ScheduleMode = "currently_on_call"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCallForRota EscalationPathTargetWithBindingPayloadV3ScheduleMode = "currently_on_call_for_rota"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeEmpty                  EscalationPathTargetWithBindingPayloadV3ScheduleMode = ""
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCall             EscalationPathTargetWithBindingPayloadV3ScheduleMode = "next_on_call"
+	EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCallForRota      EscalationPathTargetWithBindingPayloadV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3ScheduleMode enum.
+func (e EscalationPathTargetWithBindingPayloadV3ScheduleMode) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsers:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeAllUsersForRota:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCall:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeEmpty:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCall:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingPayloadV3Type.
+const (
+	EscalationPathTargetWithBindingPayloadV3TypeMsteamsChannel EscalationPathTargetWithBindingPayloadV3Type = "msteams_channel"
+	EscalationPathTargetWithBindingPayloadV3TypeSchedule       EscalationPathTargetWithBindingPayloadV3Type = "schedule"
+	EscalationPathTargetWithBindingPayloadV3TypeSlackChannel   EscalationPathTargetWithBindingPayloadV3Type = "slack_channel"
+	EscalationPathTargetWithBindingPayloadV3TypeUser           EscalationPathTargetWithBindingPayloadV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingPayloadV3Type enum.
+func (e EscalationPathTargetWithBindingPayloadV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingPayloadV3TypeMsteamsChannel:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeSchedule:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeSlackChannel:
+		return true
+	case EscalationPathTargetWithBindingPayloadV3TypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathTargetWithBindingV2ScheduleMode.
 const (
 	EscalationPathTargetWithBindingV2ScheduleModeAllUsers               EscalationPathTargetWithBindingV2ScheduleMode = "all_users"
@@ -6588,21 +6792,117 @@ func (e EscalationPathTargetWithBindingV2Urgency) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTargetWithBindingV3InterruptionLevel.
+const (
+	EscalationPathTargetWithBindingV3InterruptionLevelHigh EscalationPathTargetWithBindingV3InterruptionLevel = "high"
+	EscalationPathTargetWithBindingV3InterruptionLevelLow  EscalationPathTargetWithBindingV3InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3InterruptionLevel enum.
+func (e EscalationPathTargetWithBindingV3InterruptionLevel) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3InterruptionLevelHigh:
+		return true
+	case EscalationPathTargetWithBindingV3InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingV3ScheduleMode.
+const (
+	EscalationPathTargetWithBindingV3ScheduleModeAllUsers               EscalationPathTargetWithBindingV3ScheduleMode = "all_users"
+	EscalationPathTargetWithBindingV3ScheduleModeAllUsersForRota        EscalationPathTargetWithBindingV3ScheduleMode = "all_users_for_rota"
+	EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCall        EscalationPathTargetWithBindingV3ScheduleMode = "currently_on_call"
+	EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCallForRota EscalationPathTargetWithBindingV3ScheduleMode = "currently_on_call_for_rota"
+	EscalationPathTargetWithBindingV3ScheduleModeEmpty                  EscalationPathTargetWithBindingV3ScheduleMode = ""
+	EscalationPathTargetWithBindingV3ScheduleModeNextOnCall             EscalationPathTargetWithBindingV3ScheduleMode = "next_on_call"
+	EscalationPathTargetWithBindingV3ScheduleModeNextOnCallForRota      EscalationPathTargetWithBindingV3ScheduleMode = "next_on_call_for_rota"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3ScheduleMode enum.
+func (e EscalationPathTargetWithBindingV3ScheduleMode) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3ScheduleModeAllUsers:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeAllUsersForRota:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCall:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeCurrentlyOnCallForRota:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeEmpty:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeNextOnCall:
+		return true
+	case EscalationPathTargetWithBindingV3ScheduleModeNextOnCallForRota:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTargetWithBindingV3Type.
+const (
+	EscalationPathTargetWithBindingV3TypeMsteamsChannel EscalationPathTargetWithBindingV3Type = "msteams_channel"
+	EscalationPathTargetWithBindingV3TypeSchedule       EscalationPathTargetWithBindingV3Type = "schedule"
+	EscalationPathTargetWithBindingV3TypeSlackChannel   EscalationPathTargetWithBindingV3Type = "slack_channel"
+	EscalationPathTargetWithBindingV3TypeUser           EscalationPathTargetWithBindingV3Type = "user"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTargetWithBindingV3Type enum.
+func (e EscalationPathTargetWithBindingV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTargetWithBindingV3TypeMsteamsChannel:
+		return true
+	case EscalationPathTargetWithBindingV3TypeSchedule:
+		return true
+	case EscalationPathTargetWithBindingV3TypeSlackChannel:
+		return true
+	case EscalationPathTargetWithBindingV3TypeUser:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathTemplateLinkedPathCheckV2Verdict.
 const (
-	Broken   EscalationPathTemplateLinkedPathCheckV2Verdict = "broken"
-	Degraded EscalationPathTemplateLinkedPathCheckV2Verdict = "degraded"
-	Healthy  EscalationPathTemplateLinkedPathCheckV2Verdict = "healthy"
+	EscalationPathTemplateLinkedPathCheckV2VerdictBroken   EscalationPathTemplateLinkedPathCheckV2Verdict = "broken"
+	EscalationPathTemplateLinkedPathCheckV2VerdictDegraded EscalationPathTemplateLinkedPathCheckV2Verdict = "degraded"
+	EscalationPathTemplateLinkedPathCheckV2VerdictHealthy  EscalationPathTemplateLinkedPathCheckV2Verdict = "healthy"
 )
 
 // Valid indicates whether the value is a known member of the EscalationPathTemplateLinkedPathCheckV2Verdict enum.
 func (e EscalationPathTemplateLinkedPathCheckV2Verdict) Valid() bool {
 	switch e {
-	case Broken:
+	case EscalationPathTemplateLinkedPathCheckV2VerdictBroken:
 		return true
-	case Degraded:
+	case EscalationPathTemplateLinkedPathCheckV2VerdictDegraded:
 		return true
-	case Healthy:
+	case EscalationPathTemplateLinkedPathCheckV2VerdictHealthy:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTemplateLinkedPathCheckV3Verdict.
+const (
+	EscalationPathTemplateLinkedPathCheckV3VerdictBroken   EscalationPathTemplateLinkedPathCheckV3Verdict = "broken"
+	EscalationPathTemplateLinkedPathCheckV3VerdictDegraded EscalationPathTemplateLinkedPathCheckV3Verdict = "degraded"
+	EscalationPathTemplateLinkedPathCheckV3VerdictHealthy  EscalationPathTemplateLinkedPathCheckV3Verdict = "healthy"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTemplateLinkedPathCheckV3Verdict enum.
+func (e EscalationPathTemplateLinkedPathCheckV3Verdict) Valid() bool {
+	switch e {
+	case EscalationPathTemplateLinkedPathCheckV3VerdictBroken:
+		return true
+	case EscalationPathTemplateLinkedPathCheckV3VerdictDegraded:
+		return true
+	case EscalationPathTemplateLinkedPathCheckV3VerdictHealthy:
 		return true
 	default:
 		return false
@@ -6642,6 +6942,39 @@ func (e EscalationPathTemplateNodePayloadV2Type) Valid() bool {
 	}
 }
 
+// Defines values for EscalationPathTemplateNodePayloadV3Type.
+const (
+	EscalationPathTemplateNodePayloadV3TypeDelay          EscalationPathTemplateNodePayloadV3Type = "delay"
+	EscalationPathTemplateNodePayloadV3TypeEscalationPath EscalationPathTemplateNodePayloadV3Type = "escalation_path"
+	EscalationPathTemplateNodePayloadV3TypeIfElse         EscalationPathTemplateNodePayloadV3Type = "if_else"
+	EscalationPathTemplateNodePayloadV3TypeLevel          EscalationPathTemplateNodePayloadV3Type = "level"
+	EscalationPathTemplateNodePayloadV3TypeNotifyChannel  EscalationPathTemplateNodePayloadV3Type = "notify_channel"
+	EscalationPathTemplateNodePayloadV3TypeRepeat         EscalationPathTemplateNodePayloadV3Type = "repeat"
+	EscalationPathTemplateNodePayloadV3TypeVoicemail      EscalationPathTemplateNodePayloadV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTemplateNodePayloadV3Type enum.
+func (e EscalationPathTemplateNodePayloadV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTemplateNodePayloadV3TypeDelay:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeEscalationPath:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeIfElse:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeLevel:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeNotifyChannel:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeRepeat:
+		return true
+	case EscalationPathTemplateNodePayloadV3TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EscalationPathTemplateNodeV2Type.
 const (
 	EscalationPathTemplateNodeV2TypeDelay          EscalationPathTemplateNodeV2Type = "delay"
@@ -6669,6 +7002,39 @@ func (e EscalationPathTemplateNodeV2Type) Valid() bool {
 	case EscalationPathTemplateNodeV2TypeRepeat:
 		return true
 	case EscalationPathTemplateNodeV2TypeVoicemail:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EscalationPathTemplateNodeV3Type.
+const (
+	EscalationPathTemplateNodeV3TypeDelay          EscalationPathTemplateNodeV3Type = "delay"
+	EscalationPathTemplateNodeV3TypeEscalationPath EscalationPathTemplateNodeV3Type = "escalation_path"
+	EscalationPathTemplateNodeV3TypeIfElse         EscalationPathTemplateNodeV3Type = "if_else"
+	EscalationPathTemplateNodeV3TypeLevel          EscalationPathTemplateNodeV3Type = "level"
+	EscalationPathTemplateNodeV3TypeNotifyChannel  EscalationPathTemplateNodeV3Type = "notify_channel"
+	EscalationPathTemplateNodeV3TypeRepeat         EscalationPathTemplateNodeV3Type = "repeat"
+	EscalationPathTemplateNodeV3TypeVoicemail      EscalationPathTemplateNodeV3Type = "voicemail"
+)
+
+// Valid indicates whether the value is a known member of the EscalationPathTemplateNodeV3Type enum.
+func (e EscalationPathTemplateNodeV3Type) Valid() bool {
+	switch e {
+	case EscalationPathTemplateNodeV3TypeDelay:
+		return true
+	case EscalationPathTemplateNodeV3TypeEscalationPath:
+		return true
+	case EscalationPathTemplateNodeV3TypeIfElse:
+		return true
+	case EscalationPathTemplateNodeV3TypeLevel:
+		return true
+	case EscalationPathTemplateNodeV3TypeNotifyChannel:
+		return true
+	case EscalationPathTemplateNodeV3TypeRepeat:
+		return true
+	case EscalationPathTemplateNodeV3TypeVoicemail:
 		return true
 	default:
 		return false
@@ -9285,6 +9651,24 @@ func (e OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality) Val
 	}
 }
 
+// Defines values for OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel.
+const (
+	OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevelHigh OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel = "high"
+	OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevelLow  OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel enum.
+func (e OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel) Valid() bool {
+	switch e {
+	case OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevelHigh:
+		return true
+	case OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevelLow:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnCallNotificationRuleCreatePayloadPublicV2MethodType.
 const (
 	OnCallNotificationRuleCreatePayloadPublicV2MethodTypeApp             OnCallNotificationRuleCreatePayloadPublicV2MethodType = "app"
@@ -9363,6 +9747,24 @@ func (e OnCallNotificationRulePhoneDetailsPublicV2Channel) Valid() bool {
 	case OnCallNotificationRulePhoneDetailsPublicV2ChannelSms:
 		return true
 	case OnCallNotificationRulePhoneDetailsPublicV2ChannelVoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnCallNotificationRulePublicV2InterruptionLevel.
+const (
+	OnCallNotificationRulePublicV2InterruptionLevelHigh OnCallNotificationRulePublicV2InterruptionLevel = "high"
+	OnCallNotificationRulePublicV2InterruptionLevelLow  OnCallNotificationRulePublicV2InterruptionLevel = "low"
+)
+
+// Valid indicates whether the value is a known member of the OnCallNotificationRulePublicV2InterruptionLevel enum.
+func (e OnCallNotificationRulePublicV2InterruptionLevel) Valid() bool {
+	switch e {
+	case OnCallNotificationRulePublicV2InterruptionLevelHigh:
+		return true
+	case OnCallNotificationRulePublicV2InterruptionLevelLow:
 		return true
 	default:
 		return false
@@ -10080,18 +10482,36 @@ func (e PolicyFindingV2State) Valid() bool {
 	}
 }
 
+// Defines values for PolicyOnCallReadinessPayloadV2Enforcement.
+const (
+	PolicyOnCallReadinessPayloadV2EnforcementAdvisory PolicyOnCallReadinessPayloadV2Enforcement = "advisory"
+	PolicyOnCallReadinessPayloadV2EnforcementBlocking PolicyOnCallReadinessPayloadV2Enforcement = "blocking"
+)
+
+// Valid indicates whether the value is a known member of the PolicyOnCallReadinessPayloadV2Enforcement enum.
+func (e PolicyOnCallReadinessPayloadV2Enforcement) Valid() bool {
+	switch e {
+	case PolicyOnCallReadinessPayloadV2EnforcementAdvisory:
+		return true
+	case PolicyOnCallReadinessPayloadV2EnforcementBlocking:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PolicyOnCallReadinessV2Enforcement.
 const (
-	Advisory PolicyOnCallReadinessV2Enforcement = "advisory"
-	Blocking PolicyOnCallReadinessV2Enforcement = "blocking"
+	PolicyOnCallReadinessV2EnforcementAdvisory PolicyOnCallReadinessV2Enforcement = "advisory"
+	PolicyOnCallReadinessV2EnforcementBlocking PolicyOnCallReadinessV2Enforcement = "blocking"
 )
 
 // Valid indicates whether the value is a known member of the PolicyOnCallReadinessV2Enforcement enum.
 func (e PolicyOnCallReadinessV2Enforcement) Valid() bool {
 	switch e {
-	case Advisory:
+	case PolicyOnCallReadinessV2EnforcementAdvisory:
 		return true
-	case Blocking:
+	case PolicyOnCallReadinessV2EnforcementBlocking:
 		return true
 	default:
 		return false
@@ -21779,6 +22199,50 @@ type EngineParamV2 struct {
 // EngineParamV2AllowedValueTypes Example: literal
 type EngineParamV2AllowedValueTypes string
 
+// EngineParamV3 Example: {"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}
+type EngineParamV3 struct {
+	// AllowedValueTypes Which kinds of binding the dashboard should offer for this parameter. When empty, all types are allowed.
+	//
+	// Example: ["literal"]
+	AllowedValueTypes *[]EngineParamV3AllowedValueTypes `json:"allowed_value_types,omitempty"`
+
+	// Array Whether this parameter is an array
+	//
+	// Example: true
+	Array bool `json:"array"`
+
+	// DefaultValue Example: {"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}
+	DefaultValue *EngineParamBindingV3 `json:"default_value,omitempty"`
+
+	// Description A string describing the param
+	//
+	// Example: What slack channel should we send the message to?
+	Description string `json:"description"`
+
+	// Label Human readable label for this parameter
+	//
+	// Example: To date
+	Label string `json:"label"`
+
+	// Name The unique identifier for the parameter
+	//
+	// Example: severity
+	Name string `json:"name"`
+
+	// Optional Whether this parameter is optional
+	//
+	// Example: true
+	Optional bool `json:"optional"`
+
+	// Type The type of the parameter
+	//
+	// Example: IncidentSeverity
+	Type string `json:"type"`
+}
+
+// EngineParamV3AllowedValueTypes Example: literal
+type EngineParamV3AllowedValueTypes string
+
 // EngineReferenceV2 Example: {"array":false,"key":"incident.custom_field[\"01FCNDV6P870EA6S7TK1DSYDG0\"]","label":"Incident -\u003e Affected Team","type":"IncidentSeverity"}
 type EngineReferenceV2 struct {
 	// Array If true, the reference can refer to 0 to many items
@@ -22008,6 +22472,44 @@ type EscalationEventV3InterruptionLevel string
 
 // EscalationPathBrokenReasonV2 Example: {"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}
 type EscalationPathBrokenReasonV2 struct {
+	// Detail A longer user-facing description that can be used to fix the issue.
+	//
+	// Example: This escalation path doesn't set a value for "Primary schedule", so the levels using it are skipped.
+	Detail string `json:"detail"`
+
+	// Kind This identifies the category of issue affecting the escalation path
+	//
+	// Example: param_unbound
+	Kind string `json:"kind"`
+
+	// NodeId The path node to highlight, when the problem relates to a specific node.
+	//
+	// Example: level-1
+	NodeId *string `json:"node_id,omitempty"`
+
+	// ParamName If the problem relates to a specific variable, we show it here.
+	//
+	// Example: primary_schedule
+	ParamName *string `json:"param_name,omitempty"`
+
+	// Summary A user-facing summary of the issue
+	//
+	// Example: Variable has no value
+	Summary string `json:"summary"`
+
+	// TargetIndex A node may have multiple targets, so we highlight which of the targets has an issue.
+	//
+	// Example: 1
+	TargetIndex *int64 `json:"target_index,omitempty"`
+
+	// ValueIndex If the value holds an array, and the problem exists at a specific index, it's highlighted here.
+	//
+	// Example: 1
+	ValueIndex *int64 `json:"value_index,omitempty"`
+}
+
+// EscalationPathBrokenReasonV3 Example: {"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}
+type EscalationPathBrokenReasonV3 struct {
 	// Detail A longer user-facing description that can be used to fix the issue.
 	//
 	// Example: This escalation path doesn't set a value for "Primary schedule", so the levels using it are skipped.
@@ -22310,6 +22812,50 @@ type EscalationPathNodeLevelWithBindingPayloadV2AckMode string
 // Example: active
 type EscalationPathNodeLevelWithBindingPayloadV2TimeToAckIntervalCondition string
 
+// EscalationPathNodeLevelWithBindingPayloadV3 Example: {"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+type EscalationPathNodeLevelWithBindingPayloadV3 struct {
+	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+	//
+	// Example: all
+	AckMode *EscalationPathNodeLevelWithBindingPayloadV3AckMode `json:"ack_mode,omitempty"`
+
+	// RetryConfig Example: {"attempts":3,"interval_seconds":300}
+	RetryConfig *EscalationPathRetryConfigV3 `json:"retry_config,omitempty"`
+
+	// RoundRobinConfig Example: {"enabled":false,"rotate_after_seconds":120}
+	RoundRobinConfig *EscalationPathRoundRobinConfigV3 `json:"round_robin_config,omitempty"`
+
+	// Targets The targets (users or schedules), each concrete or a parameter binding.
+	//
+	// Example: [{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}]
+	Targets []EscalationPathTargetWithBindingPayloadV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	//
+	// Example: active
+	TimeToAckIntervalCondition *EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before proceeding to the next node in the path?
+	//
+	// Example: 1800
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeLevelWithBindingPayloadV3AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+//
+// Example: all
+type EscalationPathNodeLevelWithBindingPayloadV3AckMode string
+
+// EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+//
+// Example: active
+type EscalationPathNodeLevelWithBindingPayloadV3TimeToAckIntervalCondition string
+
 // EscalationPathNodeLevelWithBindingV2 Example: {"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
 type EscalationPathNodeLevelWithBindingV2 struct {
 	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
@@ -22353,6 +22899,50 @@ type EscalationPathNodeLevelWithBindingV2AckMode string
 //
 // Example: active
 type EscalationPathNodeLevelWithBindingV2TimeToAckIntervalCondition string
+
+// EscalationPathNodeLevelWithBindingV3 Example: {"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+type EscalationPathNodeLevelWithBindingV3 struct {
+	// AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+	//
+	// Example: all
+	AckMode *EscalationPathNodeLevelWithBindingV3AckMode `json:"ack_mode,omitempty"`
+
+	// RetryConfig Example: {"attempts":3,"interval_seconds":300}
+	RetryConfig *EscalationPathRetryConfigV3 `json:"retry_config,omitempty"`
+
+	// RoundRobinConfig Example: {"enabled":false,"rotate_after_seconds":120}
+	RoundRobinConfig *EscalationPathRoundRobinConfigV3 `json:"round_robin_config,omitempty"`
+
+	// Targets The targets (users or schedules), each concrete or a parameter binding.
+	//
+	// Example: [{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}]
+	Targets []EscalationPathTargetWithBindingV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	//
+	// Example: active
+	TimeToAckIntervalCondition *EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before proceeding to the next node in the path?
+	//
+	// Example: 1800
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeLevelWithBindingV3AckMode Controls the behaviour of acknowledgements for this level, with 'first' cancelling all other escalations on the same level when someone acks
+//
+// Example: all
+type EscalationPathNodeLevelWithBindingV3AckMode string
+
+// EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+//
+// Example: active
+type EscalationPathNodeLevelWithBindingV3TimeToAckIntervalCondition string
 
 // EscalationPathNodeNotifyChannelV2 Example: {"targets":[{"id":"lawrencejones","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
 type EscalationPathNodeNotifyChannelV2 struct {
@@ -22438,6 +23028,34 @@ type EscalationPathNodeNotifyChannelWithBindingPayloadV2 struct {
 // Example: active
 type EscalationPathNodeNotifyChannelWithBindingPayloadV2TimeToAckIntervalCondition string
 
+// EscalationPathNodeNotifyChannelWithBindingPayloadV3 Example: {"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+type EscalationPathNodeNotifyChannelWithBindingPayloadV3 struct {
+	// Targets The channels to notify, each concrete or a parameter binding.
+	//
+	// Example: [{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}]
+	Targets []EscalationPathTargetWithBindingPayloadV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	//
+	// Example: active
+	TimeToAckIntervalCondition *EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before moving on to the next node in the path?
+	//
+	// Example: 1800
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+//
+// Example: active
+type EscalationPathNodeNotifyChannelWithBindingPayloadV3TimeToAckIntervalCondition string
+
 // EscalationPathNodeNotifyChannelWithBindingV2 Example: {"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
 type EscalationPathNodeNotifyChannelWithBindingV2 struct {
 	// Targets The channels to notify, each concrete or a parameter binding.
@@ -22465,6 +23083,34 @@ type EscalationPathNodeNotifyChannelWithBindingV2 struct {
 //
 // Example: active
 type EscalationPathNodeNotifyChannelWithBindingV2TimeToAckIntervalCondition string
+
+// EscalationPathNodeNotifyChannelWithBindingV3 Example: {"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+type EscalationPathNodeNotifyChannelWithBindingV3 struct {
+	// Targets The channels to notify, each concrete or a parameter binding.
+	//
+	// Example: [{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}]
+	Targets []EscalationPathTargetWithBindingV3 `json:"targets"`
+
+	// TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+	//
+	// Example: active
+	TimeToAckIntervalCondition *EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition `json:"time_to_ack_interval_condition,omitempty"`
+
+	// TimeToAckSeconds How long should we wait for this level to acknowledge before moving on to the next node in the path?
+	//
+	// Example: 1800
+	TimeToAckSeconds *int64 `json:"time_to_ack_seconds,omitempty"`
+
+	// TimeToAckWeekdayIntervalConfigId If the time to ack is relative to a time window, this identifies which window it is relative to
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	TimeToAckWeekdayIntervalConfigId *string `json:"time_to_ack_weekday_interval_config_id,omitempty"`
+}
+
+// EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition If the time to ack is relative to a time window, this defines whether we move when the window is active or inactive
+//
+// Example: active
+type EscalationPathNodeNotifyChannelWithBindingV3TimeToAckIntervalCondition string
 
 // EscalationPathNodePayloadV2 Example: {"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"id":"lawrencejones","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"id":"lawrencejones","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}
 type EscalationPathNodePayloadV2 struct {
@@ -22910,6 +23556,52 @@ type EscalationPathTargetWithBindingPayloadV2Type string
 // Example: high
 type EscalationPathTargetWithBindingPayloadV2Urgency string
 
+// EscalationPathTargetWithBindingPayloadV3 Example: {"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}
+type EscalationPathTargetWithBindingPayloadV3 struct {
+	// Binding Example: {"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}
+	Binding *EngineParamBindingPayloadV3 `json:"binding,omitempty"`
+
+	// Id Uniquely identifies a concrete target. Omitted when binding is set.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id *string `json:"id,omitempty"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	//
+	// Example: high
+	InterruptionLevel EscalationPathTargetWithBindingPayloadV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+	//
+	// Example: currently_on_call
+	ScheduleMode *EscalationPathTargetWithBindingPayloadV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+	//
+	// Example: schedule
+	Type EscalationPathTargetWithBindingPayloadV3Type `json:"type"`
+}
+
+// EscalationPathTargetWithBindingPayloadV3InterruptionLevel How we interrupt this target when we notify them: high or low
+//
+// Example: high
+type EscalationPathTargetWithBindingPayloadV3InterruptionLevel string
+
+// EscalationPathTargetWithBindingPayloadV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+//
+// Example: currently_on_call
+type EscalationPathTargetWithBindingPayloadV3ScheduleMode string
+
+// EscalationPathTargetWithBindingPayloadV3Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+//
+// Example: schedule
+type EscalationPathTargetWithBindingPayloadV3Type string
+
 // EscalationPathTargetWithBindingV2 Example: {"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}
 type EscalationPathTargetWithBindingV2 struct {
 	// Binding Example: {"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}
@@ -22956,6 +23648,52 @@ type EscalationPathTargetWithBindingV2Type string
 // Example: high
 type EscalationPathTargetWithBindingV2Urgency string
 
+// EscalationPathTargetWithBindingV3 Example: {"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}
+type EscalationPathTargetWithBindingV3 struct {
+	// Binding Example: {"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}
+	Binding *EngineParamBindingV3 `json:"binding,omitempty"`
+
+	// Id Uniquely identifies a concrete target. Omitted when binding is set.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id *string `json:"id,omitempty"`
+
+	// InterruptionLevel How we interrupt this target when we notify them: high or low
+	//
+	// Example: high
+	InterruptionLevel EscalationPathTargetWithBindingV3InterruptionLevel `json:"interruption_level"`
+
+	// ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+	//
+	// Example: currently_on_call
+	ScheduleMode *EscalationPathTargetWithBindingV3ScheduleMode `json:"schedule_mode,omitempty"`
+
+	// SelectedRotaId For schedule targets, identifies which rota on the schedule the schedule_mode applies to.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	SelectedRotaId *string `json:"selected_rota_id,omitempty"`
+
+	// Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+	//
+	// Example: schedule
+	Type EscalationPathTargetWithBindingV3Type `json:"type"`
+}
+
+// EscalationPathTargetWithBindingV3InterruptionLevel How we interrupt this target when we notify them: high or low
+//
+// Example: high
+type EscalationPathTargetWithBindingV3InterruptionLevel string
+
+// EscalationPathTargetWithBindingV3ScheduleMode Only set for schedule targets, this specifies which users to fetch from the schedule.
+//
+// Example: currently_on_call
+type EscalationPathTargetWithBindingV3ScheduleMode string
+
+// EscalationPathTargetWithBindingV3Type Controls what type of entity this target identifies, such as EscalationPolicy or User
+//
+// Example: schedule
+type EscalationPathTargetWithBindingV3Type string
+
 // EscalationPathTemplateLinkedPathCheckV2 Example: {"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}
 type EscalationPathTemplateLinkedPathCheckV2 struct {
 	// EscalationPath Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"}
@@ -22977,8 +23715,42 @@ type EscalationPathTemplateLinkedPathCheckV2 struct {
 // Example: degraded
 type EscalationPathTemplateLinkedPathCheckV2Verdict string
 
+// EscalationPathTemplateLinkedPathCheckV3 Example: {"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}
+type EscalationPathTemplateLinkedPathCheckV3 struct {
+	// EscalationPath Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"}
+	EscalationPath EscalationPathTemplateLinkedPathV3 `json:"escalation_path"`
+
+	// Reasons Problems the path would have if this template were saved. Empty when the path would stay healthy.
+	//
+	// Example: [{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}]
+	Reasons []EscalationPathBrokenReasonV3 `json:"reasons"`
+
+	// Verdict How much of this path would still page if the edit were saved.
+	//
+	// Example: degraded
+	Verdict EscalationPathTemplateLinkedPathCheckV3Verdict `json:"verdict"`
+}
+
+// EscalationPathTemplateLinkedPathCheckV3Verdict How much of this path would still page if the edit were saved.
+//
+// Example: degraded
+type EscalationPathTemplateLinkedPathCheckV3Verdict string
+
 // EscalationPathTemplateLinkedPathV2 Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"}
 type EscalationPathTemplateLinkedPathV2 struct {
+	// Id Unique identifier for the escalation path.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id string `json:"id"`
+
+	// Name The name of the escalation path.
+	//
+	// Example: Payments on-call
+	Name string `json:"name"`
+}
+
+// EscalationPathTemplateLinkedPathV3 Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"}
+type EscalationPathTemplateLinkedPathV3 struct {
 	// Id Unique identifier for the escalation path.
 	//
 	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
@@ -23008,6 +23780,24 @@ type EscalationPathTemplateNodeIfElsePayloadV2 struct {
 	ThenPath []EscalationPathTemplateNodePayloadV2 `json:"then_path"`
 }
 
+// EscalationPathTemplateNodeIfElsePayloadV3 Example: {"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"then_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]}
+type EscalationPathTemplateNodeIfElsePayloadV3 struct {
+	// Conditions Conditions on escalation.urgency that decide which branch to take
+	//
+	// Example: [{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]
+	Conditions *[]ConditionPayloadV3 `json:"conditions,omitempty"`
+
+	// ElsePath The nodes taken if the condition is not met
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	ElsePath []EscalationPathTemplateNodePayloadV3 `json:"else_path"`
+
+	// ThenPath The nodes taken if the condition is met
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	ThenPath []EscalationPathTemplateNodePayloadV3 `json:"then_path"`
+}
+
 // EscalationPathTemplateNodeIfElseV2 Example: {"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"then_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]}
 type EscalationPathTemplateNodeIfElseV2 struct {
 	// Conditions The condition that defines which branch to take
@@ -23024,6 +23814,24 @@ type EscalationPathTemplateNodeIfElseV2 struct {
 	//
 	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
 	ThenPath []EscalationPathTemplateNodeV2 `json:"then_path"`
+}
+
+// EscalationPathTemplateNodeIfElseV3 Example: {"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"then_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]}
+type EscalationPathTemplateNodeIfElseV3 struct {
+	// Conditions The conditions on the escalation's urgency that decide which branch to take
+	//
+	// Example: [{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]
+	Conditions []ConditionV3 `json:"conditions"`
+
+	// ElsePath The nodes taken if the condition is not met
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	ElsePath []EscalationPathTemplateNodeV3 `json:"else_path"`
+
+	// ThenPath The nodes taken if the condition is met
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	ThenPath []EscalationPathTemplateNodeV3 `json:"then_path"`
 }
 
 // EscalationPathTemplateNodePayloadV2 Example: {"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}
@@ -23078,6 +23886,58 @@ type EscalationPathTemplateNodePayloadV2 struct {
 // Example: if_else
 type EscalationPathTemplateNodePayloadV2Type string
 
+// EscalationPathTemplateNodePayloadV3 Example: {"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}
+type EscalationPathTemplateNodePayloadV3 struct {
+	// Delay Example: {"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Delay *EscalationPathNodeDelayV3 `json:"delay,omitempty"`
+
+	// EscalationPath Example: {"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id string `json:"id"`
+
+	// IfElse Example: {"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"then_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]}
+	IfElse *EscalationPathTemplateNodeIfElsePayloadV3 `json:"if_else,omitempty"`
+
+	// Level Example: {"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Level *EscalationPathNodeLevelWithBindingPayloadV3 `json:"level,omitempty"`
+
+	// NotifyChannel Example: {"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	NotifyChannel *EscalationPathNodeNotifyChannelWithBindingPayloadV3 `json:"notify_channel,omitempty"`
+
+	// Repeat Example: {"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Repeat *EscalationPathNodeRepeatV3 `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	//
+	// Example: if_else
+	Type EscalationPathTemplateNodePayloadV3Type `json:"type"`
+}
+
+// EscalationPathTemplateNodePayloadV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+//
+// Example: if_else
+type EscalationPathTemplateNodePayloadV3Type string
+
 // EscalationPathTemplateNodeV2 Example: {"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}
 type EscalationPathTemplateNodeV2 struct {
 	// Delay Example: {"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
@@ -23130,6 +23990,58 @@ type EscalationPathTemplateNodeV2 struct {
 // Example: if_else
 type EscalationPathTemplateNodeV2Type string
 
+// EscalationPathTemplateNodeV3 Example: {"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}
+type EscalationPathTemplateNodeV3 struct {
+	// Delay Example: {"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Delay *EscalationPathNodeDelayV3 `json:"delay,omitempty"`
+
+	// EscalationPath Example: {"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	EscalationPath *EscalationPathNodeEscalationPathV3 `json:"escalation_path,omitempty"`
+
+	// Id An ID for this node, unique within the escalation path.
+	//
+	// This allows you to reference the node in other nodes, such as when configuring a 'repeat' node.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id string `json:"id"`
+
+	// IfElse Example: {"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"then_path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]}
+	IfElse *EscalationPathTemplateNodeIfElseV3 `json:"if_else,omitempty"`
+
+	// Level Example: {"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Level *EscalationPathNodeLevelWithBindingV3 `json:"level,omitempty"`
+
+	// NotifyChannel Example: {"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	NotifyChannel *EscalationPathNodeNotifyChannelWithBindingV3 `json:"notify_channel,omitempty"`
+
+	// Repeat Example: {"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	Repeat *EscalationPathNodeRepeatV3 `json:"repeat,omitempty"`
+
+	// Type The type of this node. Available types are:
+	// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+	// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+	// * if_else: Branch the escalation based on a set of conditions.
+	// * repeat: Go back to a previous node and repeat the logic from there.
+	// * delay: Pause the escalation for a configured duration before advancing to the next node.
+	// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+	// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+	//
+	// Example: if_else
+	Type EscalationPathTemplateNodeV3Type `json:"type"`
+}
+
+// EscalationPathTemplateNodeV3Type The type of this node. Available types are:
+// * level: A set of targets (users or schedules) that should be paged, either all at once, or with a round-robin configuration.
+// * notify_channel: Send the escalation to a Slack channel, where it can be acked by anyone in the channel.
+// * if_else: Branch the escalation based on a set of conditions.
+// * repeat: Go back to a previous node and repeat the logic from there.
+// * delay: Pause the escalation for a configured duration before advancing to the next node.
+// * escalation_path: Reassign the escalation to another escalation path, continuing from that path's first node.
+// * voicemail: Send an inbound caller to voicemail. Only valid inside a call route's path.
+//
+// Example: if_else
+type EscalationPathTemplateNodeV3Type string
+
 // EscalationPathTemplateV2 Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
 type EscalationPathTemplateV2 struct {
 	// Description A description of what this template is for.
@@ -23176,6 +24088,52 @@ type EscalationPathTemplateV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplateV3 Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+type EscalationPathTemplateV3 struct {
+	// Description A description of what this template is for.
+	//
+	// Example: abc123
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	//
+	// Example: [{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}]
+	Expressions []ExpressionV3 `json:"expressions"`
+
+	// HasHistoricalEscalationPathVersions Whether a previous escalation path version uses this template. You cannot restore those versions after the template is archived.
+	//
+	// Example: false
+	HasHistoricalEscalationPathVersions bool `json:"has_historical_escalation_path_versions"`
+
+	// Id Unique identifier for this template.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id string `json:"id"`
+
+	// Name The name of this template.
+	//
+	// Example: Team on-call
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template.
+	//
+	// Example: [{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}]
+	Params []EngineParamV3 `json:"params"`
+
+	// Path The nodes that form the levels and branches of this template.
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	Path []EscalationPathTemplateNodeV3 `json:"path"`
+
+	// RepeatConfig Example: {"delay_repeat_on_activity":false,"repeat_after_seconds":1800}
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	//
+	// Example: [{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesCreatePayloadV2 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
 type EscalationPathTemplatesCreatePayloadV2 struct {
 	// Description A description of what this template is for.
@@ -23212,10 +24170,52 @@ type EscalationPathTemplatesCreatePayloadV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplatesCreatePayloadV3 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+type EscalationPathTemplatesCreatePayloadV3 struct {
+	// Description A description of what this template is for.
+	//
+	// Example: Pages the team on-call, then a fallback user
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	//
+	// Example: [{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}]
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Name The name of this template, for the user's reference.
+	//
+	// Example: Team on-call
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template, bound per templated path.
+	//
+	// Example: [{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}]
+	Params *[]EngineParamV3 `json:"params,omitempty"`
+
+	// Path The nodes that form the levels and branches of this template.
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	Path []EscalationPathTemplateNodePayloadV3 `json:"path"`
+
+	// RepeatConfig Example: {"delay_repeat_on_activity":false,"repeat_after_seconds":1800}
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	//
+	// Example: [{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesCreateResultV2 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
 type EscalationPathTemplatesCreateResultV2 struct {
 	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesCreateResultV3 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
+type EscalationPathTemplatesCreateResultV3 struct {
+	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathTemplatesListResultV2 Example: {"escalation_path_templates":[{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
@@ -23227,10 +24227,25 @@ type EscalationPathTemplatesListResultV2 struct {
 	PaginationMeta PaginationMetaResultV2 `json:"pagination_meta"`
 }
 
+// EscalationPathTemplatesListResultV3 Example: {"escalation_path_templates":[{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
+type EscalationPathTemplatesListResultV3 struct {
+	// EscalationPathTemplates Example: [{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}]
+	EscalationPathTemplates []EscalationPathTemplateV3 `json:"escalation_path_templates"`
+
+	// PaginationMeta Example: {"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}
+	PaginationMeta PaginationMetaResultV3 `json:"pagination_meta"`
+}
+
 // EscalationPathTemplatesShowResultV2 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
 type EscalationPathTemplatesShowResultV2 struct {
 	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesShowResultV3 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
+type EscalationPathTemplatesShowResultV3 struct {
+	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathTemplatesUpdatePayloadV2 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
@@ -23269,10 +24284,52 @@ type EscalationPathTemplatesUpdatePayloadV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplatesUpdatePayloadV3 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+type EscalationPathTemplatesUpdatePayloadV3 struct {
+	// Description A description of what this template is for.
+	//
+	// Example: Pages the team on-call, then a fallback user
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	//
+	// Example: [{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}]
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Name The name of this template, for the user's reference.
+	//
+	// Example: Team on-call
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template, bound per templated path.
+	//
+	// Example: [{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}]
+	Params *[]EngineParamV3 `json:"params,omitempty"`
+
+	// Path The nodes that form the levels and branches of this template.
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	Path []EscalationPathTemplateNodePayloadV3 `json:"path"`
+
+	// RepeatConfig Example: {"delay_repeat_on_activity":false,"repeat_after_seconds":1800}
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	//
+	// Example: [{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesUpdateResultV2 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
 type EscalationPathTemplatesUpdateResultV2 struct {
 	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
 	EscalationPathTemplate EscalationPathTemplateV2 `json:"escalation_path_template"`
+}
+
+// EscalationPathTemplatesUpdateResultV3 Example: {"escalation_path_template":{"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}}
+type EscalationPathTemplatesUpdateResultV3 struct {
+	// EscalationPathTemplate Example: {"description":"abc123","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"has_historical_escalation_path_versions":false,"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Priority","reference":"alert.priority"}}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+	EscalationPathTemplate EscalationPathTemplateV3 `json:"escalation_path_template"`
 }
 
 // EscalationPathTemplatesValidatePayloadV2 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule","urgency":"high"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
@@ -23316,6 +24373,47 @@ type EscalationPathTemplatesValidatePayloadV2 struct {
 	WorkingHours *[]WeekdayIntervalConfigV2 `json:"working_hours,omitempty"`
 }
 
+// EscalationPathTemplatesValidatePayloadV3 Example: {"description":"Pages the team on-call, then a fallback user","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Team on-call","params":[{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}],"path":[{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}],"repeat_config":{"delay_repeat_on_activity":false,"repeat_after_seconds":1800},"working_hours":[{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]}
+type EscalationPathTemplatesValidatePayloadV3 struct {
+	// Description A description of what this template is for.
+	//
+	// Example: Pages the team on-call, then a fallback user
+	Description *string `json:"description,omitempty"`
+
+	// Expressions Expressions backing the template's binding targets.
+	//
+	// Example: [{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}]
+	Expressions *[]ExpressionPayloadV3 `json:"expressions,omitempty"`
+
+	// Id Unique identifier for the template being edited.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id string `json:"id"`
+
+	// Name The name of this template, for the user's reference.
+	//
+	// Example: Team on-call
+	Name string `json:"name"`
+
+	// Params The parameters declared by this template, bound per templated path.
+	//
+	// Example: [{"allowed_value_types":["literal"],"array":true,"default_value":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"description":"What slack channel should we send the message to?","label":"To date","name":"severity","optional":true,"type":"IncidentSeverity"}]
+	Params *[]EngineParamV3 `json:"params,omitempty"`
+
+	// Path The nodes that form the levels and branches of this template.
+	//
+	// Example: [{"delay":{"delay_interval_condition":"active","delay_seconds":300,"delay_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"escalation_path":{"escalation_path_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01FCNDV6P870EA6S7TK1DSYDG0","if_else":{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"alert.priority"}],"else_path":[{}],"then_path":[{}]},"level":{"ack_mode":"all","retry_config":{"attempts":3,"interval_seconds":300},"round_robin_config":{"enabled":false,"rotate_after_seconds":120},"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"notify_channel":{"targets":[{"binding":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","schedule_mode":"currently_on_call","selected_rota_id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"schedule"}],"time_to_ack_interval_condition":"active","time_to_ack_seconds":1800,"time_to_ack_weekday_interval_config_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"repeat":{"repeat_times":3,"to_node":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"if_else"}]
+	Path []EscalationPathTemplateNodePayloadV3 `json:"path"`
+
+	// RepeatConfig Example: {"delay_repeat_on_activity":false,"repeat_after_seconds":1800}
+	RepeatConfig *EscalationPathRepeatConfigV3 `json:"repeat_config,omitempty"`
+
+	// WorkingHours The working hours for this template.
+	//
+	// Example: [{"id":"abc123","name":"abc123","timezone":"abc123","weekday_intervals":[{"end_time":"17:00","start_time":"09:00","weekday":"monday"}]}]
+	WorkingHours *[]WeekdayIntervalConfigV3 `json:"working_hours,omitempty"`
+}
+
 // EscalationPathTemplatesValidateResultV2 Example: {"checked_count":1,"results":[{"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}],"total_count":1}
 type EscalationPathTemplatesValidateResultV2 struct {
 	// CheckedCount How many escalation paths were checked.
@@ -23327,6 +24425,24 @@ type EscalationPathTemplatesValidateResultV2 struct {
 	//
 	// Example: [{"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}]
 	Results []EscalationPathTemplateLinkedPathCheckV2 `json:"results"`
+
+	// TotalCount How many escalation paths use this template. Higher than checked_count when there were more than we check in one go.
+	//
+	// Example: 1
+	TotalCount int64 `json:"total_count"`
+}
+
+// EscalationPathTemplatesValidateResultV3 Example: {"checked_count":1,"results":[{"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}],"total_count":1}
+type EscalationPathTemplatesValidateResultV3 struct {
+	// CheckedCount How many escalation paths were checked.
+	//
+	// Example: 1
+	CheckedCount int64 `json:"checked_count"`
+
+	// Results One entry per escalation path checked against the proposed template.
+	//
+	// Example: [{"escalation_path":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Payments on-call"},"reasons":[{"detail":"This escalation path doesn't set a value for \"Primary schedule\", so the levels using it are skipped.","kind":"param_unbound","node_id":"level-1","param_name":"primary_schedule","summary":"Variable has no value","target_index":1,"value_index":1}],"verdict":"degraded"}]
+	Results []EscalationPathTemplateLinkedPathCheckV3 `json:"results"`
 
 	// TotalCount How many escalation paths use this template. Higher than checked_count when there were more than we check in one go.
 	//
@@ -29121,7 +30237,7 @@ type OnCallNotificationRuleAppDetailsPublicV2 struct {
 // Example: critical
 type OnCallNotificationRuleAppDetailsPublicV2PushNotificationCriticality string
 
-// OnCallNotificationRuleCreatePayloadPublicV2 Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
+// OnCallNotificationRuleCreatePayloadPublicV2 Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
 type OnCallNotificationRuleCreatePayloadPublicV2 struct {
 	// App Example: {"push_notification_criticality":"critical"}
 	App *OnCallNotificationRuleAppDetailsPublicV2 `json:"app,omitempty"`
@@ -29130,6 +30246,11 @@ type OnCallNotificationRuleCreatePayloadPublicV2 struct {
 	//
 	// Example: 0
 	DelaySeconds int64 `json:"delay_seconds"`
+
+	// InterruptionLevel The interruption level of the pages this rule applies to: high or low. Set this or rule_type. If you set both, they must match.
+	//
+	// Example: high
+	InterruptionLevel *OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel `json:"interruption_level,omitempty"`
 
 	// MethodTarget Example: {"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"}
 	MethodTarget OnCallNotificationRuleMethodTargetPublicV2 `json:"method_target"`
@@ -29142,18 +30263,23 @@ type OnCallNotificationRuleCreatePayloadPublicV2 struct {
 	// Phone Example: {"channel":"voice"}
 	Phone *OnCallNotificationRulePhoneDetailsPublicV2 `json:"phone,omitempty"`
 
-	// RuleType The urgency level this rule applies to
+	// RuleType Deprecated: use interruption_level, which always has the same value.
 	//
 	// Example: low_urgency
-	RuleType OnCallNotificationRuleCreatePayloadPublicV2RuleType `json:"rule_type"`
+	RuleType *OnCallNotificationRuleCreatePayloadPublicV2RuleType `json:"rule_type,omitempty"`
 }
+
+// OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel The interruption level of the pages this rule applies to: high or low. Set this or rule_type. If you set both, they must match.
+//
+// Example: high
+type OnCallNotificationRuleCreatePayloadPublicV2InterruptionLevel string
 
 // OnCallNotificationRuleCreatePayloadPublicV2MethodType The high-level type of notification method. Phone rules include phone details that distinguish SMS from voice calls.
 //
 // Example: app
 type OnCallNotificationRuleCreatePayloadPublicV2MethodType string
 
-// OnCallNotificationRuleCreatePayloadPublicV2RuleType The urgency level this rule applies to
+// OnCallNotificationRuleCreatePayloadPublicV2RuleType Deprecated: use interruption_level, which always has the same value.
 //
 // Example: low_urgency
 type OnCallNotificationRuleCreatePayloadPublicV2RuleType string
@@ -29201,7 +30327,7 @@ type OnCallNotificationRulePhoneDetailsPublicV2 struct {
 // Example: voice
 type OnCallNotificationRulePhoneDetailsPublicV2Channel string
 
-// OnCallNotificationRulePublicV2 Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
+// OnCallNotificationRulePublicV2 Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
 type OnCallNotificationRulePublicV2 struct {
 	// App Example: {"push_notification_criticality":"critical"}
 	App *OnCallNotificationRuleAppDetailsPublicV2 `json:"app,omitempty"`
@@ -29216,6 +30342,11 @@ type OnCallNotificationRulePublicV2 struct {
 	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
 	Id string `json:"id"`
 
+	// InterruptionLevel The interruption level of the pages this rule applies to: high or low.
+	//
+	// Example: high
+	InterruptionLevel OnCallNotificationRulePublicV2InterruptionLevel `json:"interruption_level"`
+
 	// MethodTarget Example: {"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"}
 	MethodTarget OnCallNotificationRuleMethodTargetPublicV2 `json:"method_target"`
 
@@ -29227,18 +30358,23 @@ type OnCallNotificationRulePublicV2 struct {
 	// Phone Example: {"channel":"voice"}
 	Phone *OnCallNotificationRulePhoneDetailsPublicV2 `json:"phone,omitempty"`
 
-	// RuleType The urgency level this rule applies to
+	// RuleType Deprecated: use interruption_level, which always has the same value.
 	//
 	// Example: low_urgency
 	RuleType OnCallNotificationRulePublicV2RuleType `json:"rule_type"`
 }
+
+// OnCallNotificationRulePublicV2InterruptionLevel The interruption level of the pages this rule applies to: high or low.
+//
+// Example: high
+type OnCallNotificationRulePublicV2InterruptionLevel string
 
 // OnCallNotificationRulePublicV2MethodType The high-level type of notification method. Phone rules include phone details that distinguish SMS from voice calls.
 //
 // Example: app
 type OnCallNotificationRulePublicV2MethodType string
 
-// OnCallNotificationRulePublicV2RuleType The urgency level this rule applies to
+// OnCallNotificationRulePublicV2RuleType Deprecated: use interruption_level, which always has the same value.
 //
 // Example: low_urgency
 type OnCallNotificationRulePublicV2RuleType string
@@ -30165,7 +31301,7 @@ type PayReportsUnpublishResultV2 struct {
 	PayReport PayReportV2 `json:"pay_report"`
 }
 
-// PoliciesCreatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
+// PoliciesCreatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
 type PoliciesCreatePayloadV2 struct {
 	// AssignmentRules Example: {"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]}
 	AssignmentRules *PolicyAssignmentRulesPayloadV2 `json:"assignment_rules,omitempty"`
@@ -30202,8 +31338,8 @@ type PoliciesCreatePayloadV2 struct {
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 	//
-	// Example: {"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
-	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
+	// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+	OnCallReadiness *PolicyOnCallReadinessPayloadV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to. Cannot be changed after the policy is created.
 	//
@@ -30236,28 +31372,28 @@ type PoliciesCreatePayloadV2PolicyType string
 // Example: enabled
 type PoliciesCreatePayloadV2Status string
 
-// PoliciesCreateResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
+// PoliciesCreateResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
 type PoliciesCreateResultV2 struct {
-	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
+	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
 	Policy PolicyV2 `json:"policy"`
 }
 
-// PoliciesListResultV2 Example: {"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25},"policies":[{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}]}
+// PoliciesListResultV2 Example: {"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25},"policies":[{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}]}
 type PoliciesListResultV2 struct {
 	// PaginationMeta Example: {"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}
 	PaginationMeta PaginationMetaResultV2 `json:"pagination_meta"`
 
-	// Policies Example: [{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}]
+	// Policies Example: [{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}]
 	Policies []PolicyV2 `json:"policies"`
 }
 
-// PoliciesShowResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
+// PoliciesShowResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
 type PoliciesShowResultV2 struct {
-	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
+	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
 	Policy PolicyV2 `json:"policy"`
 }
 
-// PoliciesUpdatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
+// PoliciesUpdatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
 type PoliciesUpdatePayloadV2 struct {
 	// AssignmentRules Example: {"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]}
 	AssignmentRules *PolicyAssignmentRulesPayloadV2 `json:"assignment_rules,omitempty"`
@@ -30294,8 +31430,8 @@ type PoliciesUpdatePayloadV2 struct {
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 	//
-	// Example: {"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
-	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
+	// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+	OnCallReadiness *PolicyOnCallReadinessPayloadV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to. Cannot be changed after the policy is created.
 	//
@@ -30328,13 +31464,13 @@ type PoliciesUpdatePayloadV2PolicyType string
 // Example: enabled
 type PoliciesUpdatePayloadV2Status string
 
-// PoliciesUpdateResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
+// PoliciesUpdateResultV2 Example: {"policy":{"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}}
 type PoliciesUpdateResultV2 struct {
-	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
+	// Policy Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
 	Policy PolicyV2 `json:"policy"`
 }
 
-// PoliciesValidatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
+// PoliciesValidatePayloadV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"result":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"filter":{"condition_groups":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}]},"navigate":{"reference":"catalog_attribute[\"01FCNDV6P870EA6S7TK1DSYD5H\"]"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"}}],"reference":"abc123","root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":"one_of","param_bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"subject":"incident.severity"}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled"}
 type PoliciesValidatePayloadV2 struct {
 	// AssignmentRules Example: {"bindings":[{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]}
 	AssignmentRules *PolicyAssignmentRulesPayloadV2 `json:"assignment_rules,omitempty"`
@@ -30376,8 +31512,8 @@ type PoliciesValidatePayloadV2 struct {
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 	//
-	// Example: {"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
-	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
+	// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+	OnCallReadiness *PolicyOnCallReadinessPayloadV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to. Cannot be changed after the policy is created.
 	//
@@ -30605,14 +31741,24 @@ type PolicyFindingFollowUpV2 struct {
 
 // PolicyFindingOnCallReadinessV2 Set when policy_type is on_call_readiness. The user is always the one the finding is about.
 //
-// Example: {"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+// Example: {"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
 type PolicyFindingOnCallReadinessV2 struct {
-	// HighUrgency The high urgency rules the policy requires, and whether each was met
+	// HighInterruptionLevel The high interruption level rules the policy requires, and whether each was met.
+	//
+	// Example: [{"max_delay_seconds":300,"met":false,"method_types":["slack"]}]
+	HighInterruptionLevel []PolicyFindingReadinessRuleV2 `json:"high_interruption_level"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
 	//
 	// Example: [{"max_delay_seconds":300,"met":false,"method_types":["slack"]}]
 	HighUrgency []PolicyFindingReadinessRuleV2 `json:"high_urgency"`
 
-	// LowUrgency The low urgency rules the policy requires, and whether each was met
+	// LowInterruptionLevel The low interruption level rules the policy requires, and whether each was met.
+	//
+	// Example: [{"max_delay_seconds":300,"met":false,"method_types":["slack"]}]
+	LowInterruptionLevel []PolicyFindingReadinessRuleV2 `json:"low_interruption_level"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
 	//
 	// Example: [{"max_delay_seconds":300,"met":false,"method_types":["slack"]}]
 	LowUrgency []PolicyFindingReadinessRuleV2 `json:"low_urgency"`
@@ -30769,7 +31915,7 @@ type PolicyFindingShiftConflictV2 struct {
 	UserId string `json:"user_id"`
 }
 
-// PolicyFindingV2 Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
+// PolicyFindingV2 Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
 type PolicyFindingV2 struct {
 	// CreatedAt Example: 2021-08-17T13:28:57.801578Z
 	CreatedAt time.Time `json:"created_at"`
@@ -30809,7 +31955,7 @@ type PolicyFindingV2 struct {
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The user is always the one the finding is about.
 	//
-	// Example: {"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
+	// Example: {"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}
 	OnCallReadiness *PolicyFindingOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyId The policy this finding was raised against
@@ -30909,30 +32055,30 @@ type PolicyFindingsDismissPayloadV2 struct {
 	Reason string `json:"reason"`
 }
 
-// PolicyFindingsDismissResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
+// PolicyFindingsDismissResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
 type PolicyFindingsDismissResultV2 struct {
-	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
+	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
 	PolicyFinding PolicyFindingV2 `json:"policy_finding"`
 }
 
-// PolicyFindingsListResultV2 Example: {"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25},"policy_findings":[{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}]}
+// PolicyFindingsListResultV2 Example: {"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25},"policy_findings":[{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}]}
 type PolicyFindingsListResultV2 struct {
 	// PaginationMeta Example: {"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}
 	PaginationMeta PaginationMetaResultV2 `json:"pagination_meta"`
 
-	// PolicyFindings Example: [{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}]
+	// PolicyFindings Example: [{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}]
 	PolicyFindings []PolicyFindingV2 `json:"policy_findings"`
 }
 
-// PolicyFindingsRestoreResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
+// PolicyFindingsRestoreResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
 type PolicyFindingsRestoreResultV2 struct {
-	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
+	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
 	PolicyFinding PolicyFindingV2 `json:"policy_finding"`
 }
 
-// PolicyFindingsShowResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
+// PolicyFindingsShowResultV2 Example: {"policy_finding":{"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}}
 type PolicyFindingsShowResultV2 struct {
-	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
+	// PolicyFinding Example: {"created_at":"2021-08-17T13:28:57.801578Z","days":3,"debrief":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"dismissal":{"dismissed_at":"2021-08-17T13:28:57.801578Z","dismissed_by":{"alert":{"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"},"api_key":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My test API key"},"user":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"},"workflow":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"My little workflow"}},"reason":"This incident is special."},"due_at":"2025-10-14T00:00:00.000000Z","follow_up":{"follow_up_id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","last_checked_at":"2021-08-17T13:28:57.801578Z","on_call_readiness":{"high_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"met":false,"method_types":["slack"]}],"user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"policy_id":"01G0J1EXE7AXZ2C93K61WBPYEH","policy_type":"follow_up","post_mortem":{"incident_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"responsible_users":[{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"owner","slack_user_id":"U02AYNF2XJM"}],"schedule":{"cause":"nobody_scheduled","end_at":"2021-08-17T13:28:57.801578Z","has_unscheduled_time":true,"impacted_users":[{"cause":"no_on_call_seat","name":"Alice Green","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}],"rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"},"shift_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","shifts":[{"end_at":"2021-08-17T13:28:57.801578Z","layer_id":"01FCNDV6P870EA6S7TK1DSYDG0","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z"}],"start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"state":"active","updated_at":"2021-08-17T13:28:57.801578Z","vacation_conflict":{"end_at":"2021-08-17T13:28:57.801578Z","holiday_name":"Joe Bloggs - Holiday","rotation_id":"01FCNDV6P870EA6S7TK1DSYDG0","schedule_id":"01FCNDV6P870EA6S7TK1DSYDG0","start_at":"2021-08-17T13:28:57.801578Z","user_id":"01FCNDV6P870EA6S7TK1DSYDG0"}}
 	PolicyFinding PolicyFindingV2 `json:"policy_finding"`
 }
 
@@ -30972,19 +32118,68 @@ type PolicyFollowUpV2 struct {
 	RunOnPrivateIncidents *bool `json:"run_on_private_incidents,omitempty"`
 }
 
+// PolicyOnCallReadinessPayloadV2 Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
+//
+// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+type PolicyOnCallReadinessPayloadV2 struct {
+	// Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
+	//
+	// Example: advisory
+	Enforcement *PolicyOnCallReadinessPayloadV2Enforcement `json:"enforcement,omitempty"`
+
+	// HighInterruptionLevel The high interruption level rules the policy requires.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	HighInterruptionLevel *[]PolicyReadinessRuleV2 `json:"high_interruption_level,omitempty"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	HighUrgency *[]PolicyReadinessRuleV2 `json:"high_urgency,omitempty"`
+
+	// LowInterruptionLevel The low interruption level rules the policy requires.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	LowInterruptionLevel *[]PolicyReadinessRuleV2 `json:"low_interruption_level,omitempty"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	LowUrgency *[]PolicyReadinessRuleV2 `json:"low_urgency,omitempty"`
+}
+
+// PolicyOnCallReadinessPayloadV2Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
+//
+// Example: advisory
+type PolicyOnCallReadinessPayloadV2Enforcement string
+
 // PolicyOnCallReadinessV2 Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 //
-// Example: {"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
 type PolicyOnCallReadinessV2 struct {
 	// Enforcement advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory.
 	//
 	// Example: advisory
 	Enforcement *PolicyOnCallReadinessV2Enforcement `json:"enforcement,omitempty"`
 
-	// HighUrgency Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	// HighInterruptionLevel The high interruption level rules the policy requires.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	HighInterruptionLevel []PolicyReadinessRuleV2 `json:"high_interruption_level"`
+
+	// HighUrgency Deprecated: use high_interruption_level, which always has the same value.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
 	HighUrgency *[]PolicyReadinessRuleV2 `json:"high_urgency,omitempty"`
 
-	// LowUrgency Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	// LowInterruptionLevel The low interruption level rules the policy requires.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
+	LowInterruptionLevel []PolicyReadinessRuleV2 `json:"low_interruption_level"`
+
+	// LowUrgency Deprecated: use low_interruption_level, which always has the same value.
+	//
+	// Example: [{"max_delay_seconds":300,"method_types":["slack"]}]
 	LowUrgency *[]PolicyReadinessRuleV2 `json:"low_urgency,omitempty"`
 }
 
@@ -31079,7 +32274,7 @@ type PolicyScheduleV2EvaluationLevel string
 // PolicyScheduleV2RequirementType Example: contiguous
 type PolicyScheduleV2RequirementType string
 
-// PolicyV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
+// PolicyV2 Example: {"assignment_rules":{"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]},"conditions":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"created_at":"2021-08-17T13:28:57.801578Z","debrief":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"description":"All critical incidents must export follow-ups to an external issue tracker before 7 days has passed since closure.","expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"follow_up":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"id":"01G0J1EXE7AXZ2C93K61WBPYEH","name":"Critical incidents must export follow-ups","on_call_readiness":{"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]},"policy_type":"follow_up","post_mortem":{"due_date_config":{"applies_from":"2021-08-17T13:28:57.801578Z","calculation_timezone":"Europe/London","calculation_type":"weekdays","days":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}},"incident_timestamp_id":"01FCNDV6P870EA6S7TK1DSYDG0"},"requirements":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"run_on_private_incidents":false},"schedule":{"evaluation_level":"schedule","requirement_type":"contiguous"},"status":"enabled","updated_at":"2021-08-17T13:28:57.801578Z"}
 type PolicyV2 struct {
 	// AssignmentRules Example: {"bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"reminder_cadence_after":{"interval":"daily"},"reminder_cadence_before":{"interval":"daily"},"reminder_detected_date_offset_hours":[0,48],"reminder_due_date_offset_hours":[-24,0,24]}
 	AssignmentRules *PolicyAssignmentRulesV2 `json:"assignment_rules,omitempty"`
@@ -31124,7 +32319,7 @@ type PolicyV2 struct {
 
 	// OnCallReadiness Set when policy_type is on_call_readiness. The assignee is always the user the finding is about and cannot be configured.
 	//
-	// Example: {"enforcement":"advisory","high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
+	// Example: {"enforcement":"advisory","high_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"high_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_interruption_level":[{"max_delay_seconds":300,"method_types":["slack"]}],"low_urgency":[{"max_delay_seconds":300,"method_types":["slack"]}]}
 	OnCallReadiness *PolicyOnCallReadinessV2 `json:"on_call_readiness,omitempty"`
 
 	// PolicyType Type of the policy, specifying what this applies to
@@ -35070,15 +36265,15 @@ type UsersCreateNotificationMethodResultV2 struct {
 	NotificationMethod OnCallNotificationMethodPublicV2 `json:"notification_method"`
 }
 
-// UsersCreateNotificationRulePayloadV2 Example: {"notification_rule":{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}}
+// UsersCreateNotificationRulePayloadV2 Example: {"notification_rule":{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}}
 type UsersCreateNotificationRulePayloadV2 struct {
-	// NotificationRule Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
+	// NotificationRule Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
 	NotificationRule OnCallNotificationRuleCreatePayloadPublicV2 `json:"notification_rule"`
 }
 
-// UsersCreateNotificationRuleResultV2 Example: {"notification_rule":{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}}
+// UsersCreateNotificationRuleResultV2 Example: {"notification_rule":{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}}
 type UsersCreateNotificationRuleResultV2 struct {
-	// NotificationRule Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
+	// NotificationRule Example: {"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}
 	NotificationRule OnCallNotificationRulePublicV2 `json:"notification_rule"`
 }
 
@@ -35088,9 +36283,9 @@ type UsersListNotificationMethodsResultV2 struct {
 	NotificationMethods []OnCallNotificationMethodPublicV2 `json:"notification_methods"`
 }
 
-// UsersListNotificationRulesResultV2 Example: {"notification_rules":[{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}]}
+// UsersListNotificationRulesResultV2 Example: {"notification_rules":[{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}]}
 type UsersListNotificationRulesResultV2 struct {
-	// NotificationRules Example: [{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}]
+	// NotificationRules Example: [{"app":{"push_notification_criticality":"critical"},"delay_seconds":0,"id":"01FCNDV6P870EA6S7TK1DSYDG0","interruption_level":"high","method_target":{"all":{},"specific":{"id":"01FCNDV6P870EA6S7TK1DSYDG0"},"type":"specific"},"method_type":"app","phone":{"channel":"voice"},"rule_type":"low_urgency"}]
 	NotificationRules []OnCallNotificationRulePublicV2 `json:"notification_rules"`
 }
 
@@ -37224,6 +38419,18 @@ type CatalogV3ShowEntryParams struct {
 	Expand *bool `form:"expand,omitempty" json:"expand,omitempty"`
 }
 
+// EscalationPathTemplatesV3ListParams defines parameters for EscalationPathTemplatesV3List.
+type EscalationPathTemplatesV3ListParams struct {
+	// PageSize Integer number of records to return
+	PageSize *int64 `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// After An record's ID. This endpoint will return a list of records after this ID in relation to the API response order.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+
+	// Search Search query to filter results by name.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+}
+
 // EscalationPathsV3ListParams defines parameters for EscalationPathsV3List.
 type EscalationPathsV3ListParams struct {
 	// PageSize Integer number of records to return
@@ -37877,6 +39084,15 @@ type CatalogV3UpdateTypeJSONRequestBody = CatalogUpdateTypePayloadV3
 
 // CatalogV3UpdateTypeSchemaJSONRequestBody defines body for CatalogV3UpdateTypeSchema for application/json ContentType.
 type CatalogV3UpdateTypeSchemaJSONRequestBody = CatalogUpdateTypeSchemaPayloadV3
+
+// EscalationPathTemplatesV3CreateJSONRequestBody defines body for EscalationPathTemplatesV3Create for application/json ContentType.
+type EscalationPathTemplatesV3CreateJSONRequestBody = EscalationPathTemplatesCreatePayloadV3
+
+// EscalationPathTemplatesV3ValidateJSONRequestBody defines body for EscalationPathTemplatesV3Validate for application/json ContentType.
+type EscalationPathTemplatesV3ValidateJSONRequestBody = EscalationPathTemplatesValidatePayloadV3
+
+// EscalationPathTemplatesV3UpdateJSONRequestBody defines body for EscalationPathTemplatesV3Update for application/json ContentType.
+type EscalationPathTemplatesV3UpdateJSONRequestBody = EscalationPathTemplatesUpdatePayloadV3
 
 // EscalationPathsV3CreateJSONRequestBody defines body for EscalationPathsV3Create for application/json ContentType.
 type EscalationPathsV3CreateJSONRequestBody = EscalationPathsCreatePayloadV3
@@ -43153,7 +44369,7 @@ type ClientInterface interface {
 
 	// UsersV2ListNotificationRules ListNotificationRules Users V2
 	//
-	// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Only includes high_urgency and low_urgency rules; shift_changes rules are not returned.
+	// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Each rule applies to pages at one interruption level, high or low. Only includes rules for pages; shift_changes rules are not returned.
 	//
 	// Corresponds with GET /v2/users/{user_id}/notification_rules (the `UsersV2ListNotificationRules` operationId).
 	UsersV2ListNotificationRules(ctx context.Context, userId string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -43162,7 +44378,7 @@ type ClientInterface interface {
 	//
 	// Create a notification rule for a user.
 	//
-	// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+	// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -43173,7 +44389,7 @@ type ClientInterface interface {
 	//
 	// Create a notification rule for a user.
 	//
-	// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+	// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -44163,6 +45379,89 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v3/catalog_types/{id}/actions/update_schema (the `CatalogV3UpdateTypeSchema` operationId).
 	CatalogV3UpdateTypeSchema(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3List List Escalation Path Templates V3
+	//
+	// List active escalation path templates.
+	//
+	// Corresponds with GET /v3/escalation_path_templates (the `EscalationPathTemplatesV3List` operationId).
+	EscalationPathTemplatesV3List(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3CreateWithBody Create Escalation Path Templates V3
+	//
+	// Create a new escalation path template.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+	EscalationPathTemplatesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Create Create Escalation Path Templates V3
+	//
+	// Create a new escalation path template.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+	EscalationPathTemplatesV3Create(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3ValidateWithBody Validate Escalation Path Templates V3
+	//
+	// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+	//
+	// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+	//
+	// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+	EscalationPathTemplatesV3ValidateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Validate Validate Escalation Path Templates V3
+	//
+	// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+	//
+	// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+	//
+	// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+	EscalationPathTemplatesV3Validate(ctx context.Context, body EscalationPathTemplatesV3ValidateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Destroy Destroy Escalation Path Templates V3
+	//
+	// Archives a particular escalation path template.
+	//
+	// Corresponds with DELETE /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Destroy` operationId).
+	EscalationPathTemplatesV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Show Show Escalation Path Templates V3
+	//
+	// Show a particular escalation path template.
+	//
+	// Corresponds with GET /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Show` operationId).
+	EscalationPathTemplatesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3UpdateWithBody Update Escalation Path Templates V3
+	//
+	// Update a particular escalation path template.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+	EscalationPathTemplatesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EscalationPathTemplatesV3Update Update Escalation Path Templates V3
+	//
+	// Update a particular escalation path template.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+	EscalationPathTemplatesV3Update(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EscalationPathsV3List List Escalation Paths V3
 	//
@@ -54686,7 +55985,7 @@ func (c *Client) UsersV2CreateNotificationMethod(ctx context.Context, userId str
 
 // UsersV2ListNotificationRules ListNotificationRules Users V2
 //
-// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Only includes high_urgency and low_urgency rules; shift_changes rules are not returned.
+// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Each rule applies to pages at one interruption level, high or low. Only includes rules for pages; shift_changes rules are not returned.
 //
 // Corresponds with GET /v2/users/{user_id}/notification_rules (the `UsersV2ListNotificationRules` operationId).
 func (c *Client) UsersV2ListNotificationRules(ctx context.Context, userId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -54705,7 +56004,7 @@ func (c *Client) UsersV2ListNotificationRules(ctx context.Context, userId string
 //
 // Create a notification rule for a user.
 //
-// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 //
 // Takes any type of body and a specified content type.
 //
@@ -54726,7 +56025,7 @@ func (c *Client) UsersV2CreateNotificationRuleWithBody(ctx context.Context, user
 //
 // Create a notification rule for a user.
 //
-// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -56717,6 +58016,179 @@ func (c *Client) CatalogV3UpdateTypeSchemaWithBody(ctx context.Context, id strin
 // Corresponds with POST /v3/catalog_types/{id}/actions/update_schema (the `CatalogV3UpdateTypeSchema` operationId).
 func (c *Client) CatalogV3UpdateTypeSchema(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCatalogV3UpdateTypeSchemaRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3List List Escalation Path Templates V3
+//
+// List active escalation path templates.
+//
+// Corresponds with GET /v3/escalation_path_templates (the `EscalationPathTemplatesV3List` operationId).
+func (c *Client) EscalationPathTemplatesV3List(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3CreateWithBody Create Escalation Path Templates V3
+//
+// Create a new escalation path template.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+func (c *Client) EscalationPathTemplatesV3CreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3CreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3Create Create Escalation Path Templates V3
+//
+// Create a new escalation path template.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+func (c *Client) EscalationPathTemplatesV3Create(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3CreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3ValidateWithBody Validate Escalation Path Templates V3
+//
+// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+//
+// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+//
+// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+func (c *Client) EscalationPathTemplatesV3ValidateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3ValidateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3Validate Validate Escalation Path Templates V3
+//
+// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+//
+// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+//
+// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+func (c *Client) EscalationPathTemplatesV3Validate(ctx context.Context, body EscalationPathTemplatesV3ValidateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3ValidateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3Destroy Destroy Escalation Path Templates V3
+//
+// Archives a particular escalation path template.
+//
+// Corresponds with DELETE /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Destroy` operationId).
+func (c *Client) EscalationPathTemplatesV3Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3DestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3Show Show Escalation Path Templates V3
+//
+// Show a particular escalation path template.
+//
+// Corresponds with GET /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Show` operationId).
+func (c *Client) EscalationPathTemplatesV3Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3ShowRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3UpdateWithBody Update Escalation Path Templates V3
+//
+// Update a particular escalation path template.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+func (c *Client) EscalationPathTemplatesV3UpdateWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3UpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EscalationPathTemplatesV3Update Update Escalation Path Templates V3
+//
+// Update a particular escalation path template.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+func (c *Client) EscalationPathTemplatesV3Update(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEscalationPathTemplatesV3UpdateRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -76458,6 +77930,279 @@ func NewCatalogV3UpdateTypeSchemaRequestWithBody(server string, id string, conte
 	return req, nil
 }
 
+// NewEscalationPathTemplatesV3ListRequest constructs an http.Request for the EscalationPathTemplatesV3List method
+func NewEscalationPathTemplatesV3ListRequest(server string, params *EscalationPathTemplatesV3ListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int64"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3CreateRequest calls the generic EscalationPathTemplatesV3Create builder with application/json body
+func NewEscalationPathTemplatesV3CreateRequest(server string, body EscalationPathTemplatesV3CreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEscalationPathTemplatesV3CreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEscalationPathTemplatesV3CreateRequestWithBody constructs an http.Request for the EscalationPathTemplatesV3Create method, with any body, and a specified content type
+func NewEscalationPathTemplatesV3CreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3ValidateRequest calls the generic EscalationPathTemplatesV3Validate builder with application/json body
+func NewEscalationPathTemplatesV3ValidateRequest(server string, body EscalationPathTemplatesV3ValidateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEscalationPathTemplatesV3ValidateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewEscalationPathTemplatesV3ValidateRequestWithBody constructs an http.Request for the EscalationPathTemplatesV3Validate method, with any body, and a specified content type
+func NewEscalationPathTemplatesV3ValidateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/actions/validate")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3DestroyRequest constructs an http.Request for the EscalationPathTemplatesV3Destroy method
+func NewEscalationPathTemplatesV3DestroyRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3ShowRequest constructs an http.Request for the EscalationPathTemplatesV3Show method
+func NewEscalationPathTemplatesV3ShowRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEscalationPathTemplatesV3UpdateRequest calls the generic EscalationPathTemplatesV3Update builder with application/json body
+func NewEscalationPathTemplatesV3UpdateRequest(server string, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEscalationPathTemplatesV3UpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewEscalationPathTemplatesV3UpdateRequestWithBody constructs an http.Request for the EscalationPathTemplatesV3Update method, with any body, and a specified content type
+func NewEscalationPathTemplatesV3UpdateRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v3/escalation_path_templates/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewEscalationPathsV3ListRequest constructs an http.Request for the EscalationPathsV3List method
 func NewEscalationPathsV3ListRequest(server string, params *EscalationPathsV3ListParams) (*http.Request, error) {
 	var err error
@@ -84312,7 +86057,7 @@ type ClientWithResponsesInterface interface {
 
 	// UsersV2ListNotificationRulesWithResponse ListNotificationRules Users V2
 	//
-	// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Only includes high_urgency and low_urgency rules; shift_changes rules are not returned.
+	// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Each rule applies to pages at one interruption level, high or low. Only includes rules for pages; shift_changes rules are not returned.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -84323,7 +86068,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a notification rule for a user.
 	//
-	// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+	// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -84334,7 +86079,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a notification rule for a user.
 	//
-	// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+	// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85404,6 +87149,95 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v3/catalog_types/{id}/actions/update_schema (the `CatalogV3UpdateTypeSchema` operationId).
 	CatalogV3UpdateTypeSchemaWithResponse(ctx context.Context, id string, body CatalogV3UpdateTypeSchemaJSONRequestBody, reqEditors ...RequestEditorFn) (*CatalogV3UpdateTypeSchemaResponse, error)
+
+	// EscalationPathTemplatesV3ListWithResponse List Escalation Path Templates V3
+	//
+	// List active escalation path templates.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v3/escalation_path_templates (the `EscalationPathTemplatesV3List` operationId).
+	EscalationPathTemplatesV3ListWithResponse(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ListResponse, error)
+
+	// EscalationPathTemplatesV3CreateWithBodyWithResponse Create Escalation Path Templates V3
+	//
+	// Create a new escalation path template.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+	EscalationPathTemplatesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error)
+
+	// EscalationPathTemplatesV3CreateWithResponse Create Escalation Path Templates V3
+	//
+	// Create a new escalation path template.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+	EscalationPathTemplatesV3CreateWithResponse(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error)
+
+	// EscalationPathTemplatesV3ValidateWithBodyWithResponse Validate Escalation Path Templates V3
+	//
+	// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+	//
+	// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+	//
+	// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+	EscalationPathTemplatesV3ValidateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ValidateResponse, error)
+
+	// EscalationPathTemplatesV3ValidateWithResponse Validate Escalation Path Templates V3
+	//
+	// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+	//
+	// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+	//
+	// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+	EscalationPathTemplatesV3ValidateWithResponse(ctx context.Context, body EscalationPathTemplatesV3ValidateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ValidateResponse, error)
+
+	// EscalationPathTemplatesV3DestroyWithResponse Destroy Escalation Path Templates V3
+	//
+	// Archives a particular escalation path template.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Destroy` operationId).
+	EscalationPathTemplatesV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3DestroyResponse, error)
+
+	// EscalationPathTemplatesV3ShowWithResponse Show Escalation Path Templates V3
+	//
+	// Show a particular escalation path template.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Show` operationId).
+	EscalationPathTemplatesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ShowResponse, error)
+
+	// EscalationPathTemplatesV3UpdateWithBodyWithResponse Update Escalation Path Templates V3
+	//
+	// Update a particular escalation path template.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+	EscalationPathTemplatesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error)
+
+	// EscalationPathTemplatesV3UpdateWithResponse Update Escalation Path Templates V3
+	//
+	// Update a particular escalation path template.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+	EscalationPathTemplatesV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error)
 
 	// EscalationPathsV3ListWithResponse List Escalation Paths V3
 	//
@@ -137157,6 +138991,791 @@ func (r CatalogV3UpdateTypeSchemaResponse) ContentType() string {
 	return ""
 }
 
+type EscalationPathTemplatesV3ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EscalationPathTemplatesListResultV3
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON200() *EscalationPathTemplatesListResultV3 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3ListResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3ListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3ListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EscalationPathTemplatesV3CreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *EscalationPathTemplatesCreateResultV3
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON201() *EscalationPathTemplatesCreateResultV3 {
+	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3CreateResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3CreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3CreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3CreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3CreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EscalationPathTemplatesV3ValidateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EscalationPathTemplatesValidateResultV3
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON200() *EscalationPathTemplatesValidateResultV3 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3ValidateResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3ValidateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3ValidateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3ValidateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3ValidateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EscalationPathTemplatesV3DestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3DestroyResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3DestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3DestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3DestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3DestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EscalationPathTemplatesV3ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EscalationPathTemplatesShowResultV3
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON200() *EscalationPathTemplatesShowResultV3 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3ShowResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3ShowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3ShowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EscalationPathTemplatesV3UpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EscalationPathTemplatesUpdateResultV3
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON200() *EscalationPathTemplatesUpdateResultV3 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r EscalationPathTemplatesV3UpdateResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r EscalationPathTemplatesV3UpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EscalationPathTemplatesV3UpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EscalationPathTemplatesV3UpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EscalationPathTemplatesV3UpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type EscalationPathsV3ListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -151346,7 +153965,7 @@ func (c *ClientWithResponses) UsersV2CreateNotificationMethodWithResponse(ctx co
 
 // UsersV2ListNotificationRulesWithResponse ListNotificationRules Users V2
 //
-// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Only includes high_urgency and low_urgency rules; shift_changes rules are not returned.
+// List notification rules for a user. Rules define how and when a user is notified for on-call pages. Each rule applies to pages at one interruption level, high or low. Only includes rules for pages; shift_changes rules are not returned.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -151363,7 +153982,7 @@ func (c *ClientWithResponses) UsersV2ListNotificationRulesWithResponse(ctx conte
 //
 // Create a notification rule for a user.
 //
-// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -151380,7 +153999,7 @@ func (c *ClientWithResponses) UsersV2CreateNotificationRuleWithBodyWithResponse(
 //
 // Create a notification rule for a user.
 //
-// Rules define how and when a user is notified for on-call pages (high_urgency or low_urgency). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
+// Rules define how and when a user is notified for on-call pages at an interruption level (high or low). Email, phone, and WhatsApp rules must target a specific notification method by ID. App rules target all registered devices. Phone and WhatsApp methods may be unverified when the rule is created — the rule will not fire until the method is verified.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -153055,6 +155674,149 @@ func (c *ClientWithResponses) CatalogV3UpdateTypeSchemaWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseCatalogV3UpdateTypeSchemaResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ListWithResponse List Escalation Path Templates V3
+//
+// List active escalation path templates.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v3/escalation_path_templates (the `EscalationPathTemplatesV3List` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3ListWithResponse(ctx context.Context, params *EscalationPathTemplatesV3ListParams, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ListResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3ListResponse(rsp)
+}
+
+// EscalationPathTemplatesV3CreateWithBodyWithResponse Create Escalation Path Templates V3
+//
+// Create a new escalation path template.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3CreateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3CreateWithResponse Create Escalation Path Templates V3
+//
+// Create a new escalation path template.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/escalation_path_templates (the `EscalationPathTemplatesV3Create` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3CreateWithResponse(ctx context.Context, body EscalationPathTemplatesV3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3CreateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3CreateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ValidateWithBodyWithResponse Validate Escalation Path Templates V3
+//
+// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+//
+// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+//
+// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3ValidateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ValidateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3ValidateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3ValidateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ValidateWithResponse Validate Escalation Path Templates V3
+//
+// Check whether a proposed escalation path template edit is valid, without writing, and report which existing paths it would break.
+//
+// This runs the same checks creating or updating a template would, so a config this accepts is one those endpoints will accept. It then checks each path built from the template against the proposed version.
+//
+// Saving the template itself still succeeds even when a dependent path would break: rejecting the edit would wedge a Terraform apply on a path that may not be in the caller's state. Use this endpoint at plan time to surface those paths instead.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v3/escalation_path_templates/actions/validate (the `EscalationPathTemplatesV3Validate` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3ValidateWithResponse(ctx context.Context, body EscalationPathTemplatesV3ValidateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ValidateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Validate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3ValidateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3DestroyWithResponse Destroy Escalation Path Templates V3
+//
+// Archives a particular escalation path template.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Destroy` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3DestroyWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3DestroyResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Destroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3DestroyResponse(rsp)
+}
+
+// EscalationPathTemplatesV3ShowWithResponse Show Escalation Path Templates V3
+//
+// Show a particular escalation path template.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Show` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3ShowWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3ShowResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Show(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3ShowResponse(rsp)
+}
+
+// EscalationPathTemplatesV3UpdateWithBodyWithResponse Update Escalation Path Templates V3
+//
+// Update a particular escalation path template.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3UpdateWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3UpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3UpdateResponse(rsp)
+}
+
+// EscalationPathTemplatesV3UpdateWithResponse Update Escalation Path Templates V3
+//
+// Update a particular escalation path template.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v3/escalation_path_templates/{id} (the `EscalationPathTemplatesV3Update` operationId).
+func (c *ClientWithResponses) EscalationPathTemplatesV3UpdateWithResponse(ctx context.Context, id string, body EscalationPathTemplatesV3UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	rsp, err := c.EscalationPathTemplatesV3Update(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEscalationPathTemplatesV3UpdateResponse(rsp)
 }
 
 // EscalationPathsV3ListWithResponse List Escalation Paths V3
@@ -199520,6 +202282,704 @@ func ParseCatalogV3UpdateTypeSchemaResponse(rsp *http.Response) (*CatalogV3Updat
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CatalogUpdateTypeSchemaResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3ListResponse parses an HTTP response from a EscalationPathTemplatesV3ListWithResponse call
+func ParseEscalationPathTemplatesV3ListResponse(rsp *http.Response) (*EscalationPathTemplatesV3ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesListResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3CreateResponse parses an HTTP response from a EscalationPathTemplatesV3CreateWithResponse call
+func ParseEscalationPathTemplatesV3CreateResponse(rsp *http.Response) (*EscalationPathTemplatesV3CreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3CreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest EscalationPathTemplatesCreateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3ValidateResponse parses an HTTP response from a EscalationPathTemplatesV3ValidateWithResponse call
+func ParseEscalationPathTemplatesV3ValidateResponse(rsp *http.Response) (*EscalationPathTemplatesV3ValidateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3ValidateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesValidateResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3DestroyResponse parses an HTTP response from a EscalationPathTemplatesV3DestroyWithResponse call
+func ParseEscalationPathTemplatesV3DestroyResponse(rsp *http.Response) (*EscalationPathTemplatesV3DestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3DestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3ShowResponse parses an HTTP response from a EscalationPathTemplatesV3ShowWithResponse call
+func ParseEscalationPathTemplatesV3ShowResponse(rsp *http.Response) (*EscalationPathTemplatesV3ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesShowResultV3
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEscalationPathTemplatesV3UpdateResponse parses an HTTP response from a EscalationPathTemplatesV3UpdateWithResponse call
+func ParseEscalationPathTemplatesV3UpdateResponse(rsp *http.Response) (*EscalationPathTemplatesV3UpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EscalationPathTemplatesV3UpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EscalationPathTemplatesUpdateResultV3
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -6,7 +6,6 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
-	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/samber/lo"
@@ -24,21 +23,20 @@ import (
 // shared sequence conversions.
 
 // escalationPathTemplateTarget is a target on a template node: either a concrete id, as on
-// an escalation path, or a binding the template resolves per templated path.
+// an escalation path, or a binding the template resolves per templated path. Like a path's
+// target, it sets one of Urgency and InterruptionLevel.
 type escalationPathTemplateTarget struct {
-	ID             types.String                       `tfsdk:"id"`
-	Type           types.String                       `tfsdk:"type"`
-	Urgency        types.String                       `tfsdk:"urgency"`
-	ScheduleMode   types.String                       `tfsdk:"schedule_mode"`
-	SelectedRotaID types.String                       `tfsdk:"selected_rota_id"`
-	Binding        *models.IncidentEngineParamBinding `tfsdk:"binding"`
+	ID                types.String                       `tfsdk:"id"`
+	Type              types.String                       `tfsdk:"type"`
+	Urgency           types.String                       `tfsdk:"urgency"`
+	InterruptionLevel types.String                       `tfsdk:"interruption_level"`
+	ScheduleMode      types.String                       `tfsdk:"schedule_mode"`
+	SelectedRotaID    types.String                       `tfsdk:"selected_rota_id"`
+	Binding           *models.IncidentEngineParamBinding `tfsdk:"binding"`
 }
 
 func escalationPathTemplateTargetAttrTypes() map[string]attr.Type {
 	attrTypes := targetAttrTypes()
-	// Templates go through V2 only, so their targets have no V3 name for the high/low
-	// setting.
-	delete(attrTypes, "interruption_level")
 	attrTypes["binding"] = types.ObjectType{AttrTypes: models.ParamBindingAttrTypes()}
 	return attrTypes
 }
@@ -86,8 +84,13 @@ func escalationPathTemplateTargetsAttribute(docType string) schema.ListNestedAtt
 					Required:            true,
 				},
 				"urgency": schema.StringAttribute{
-					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV2", "urgency"),
-					Required:            true,
+					MarkdownDescription: targetUrgencyDescription,
+					DeprecationMessage:  targetUrgencyDeprecation,
+					Optional:            true,
+				},
+				"interruption_level": schema.StringAttribute{
+					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV3", "interruption_level") + " Required.",
+					Optional:            true,
 				},
 				"schedule_mode": schema.StringAttribute{
 					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV2", "schedule_mode"),
@@ -121,28 +124,7 @@ func escalationPathTemplateNodeSchema() schema.NestedAttributeObject {
 	notifyChannel.Attributes["targets"] = escalationPathTemplateTargetsAttribute("EscalationPathNodeNotifyChannelWithBindingV2")
 	node.Attributes["notify_channel"] = notifyChannel
 
-	node.Attributes["branch"] = escalationPathBranchAttribute(escalationPathTemplateBranchIfAttribute())
-
 	return node
-}
-
-// validateEscalationPathTemplateBranches rejects urgency_one_of: templates go through V2,
-// which can't branch on urgency.
-func validateEscalationPathTemplateBranches(ctx context.Context, sequences types.Map, diags *diag.Diagnostics) {
-	decoded := decodeSequences(ctx, sequences, diags)
-	for _, key := range sortedKeys(decoded) {
-		for index, node := range decoded[key] {
-			// An unknown value may resolve to null, which a template can have.
-			if node.Branch == nil || node.Branch.If == nil || node.Branch.If.UrgencyOneOf.IsNull() || node.Branch.If.UrgencyOneOf.IsUnknown() {
-				continue
-			}
-			diags.AddAttributeError(
-				path.Root("sequences").AtMapKey(key).AtName("nodes").AtListIndex(index).AtName("branch").AtName("if").AtName("urgency_one_of"),
-				"Templates can't branch on urgency",
-				"An escalation path template branches on priority_one_of. To branch on urgency_one_of, use incident_escalation_path.",
-			)
-		}
-	}
 }
 
 func decodeTemplateTargets(ctx context.Context, list types.List, diags *diag.Diagnostics) []escalationPathTemplateTarget {
@@ -163,11 +145,12 @@ func validateEscalationPathTemplateTarget(target escalationPathTemplateTarget, d
 	// rotations, so a rota-scoped mode doesn't need selected_rota_id.
 	if !hasBinding || !rotaRequiredScheduleModes[target.ScheduleMode.ValueString()] {
 		validateEscalationPathTarget(IncidentEscalationPathTarget{
-			ID:             target.ID,
-			Type:           target.Type,
-			Urgency:        target.Urgency,
-			ScheduleMode:   target.ScheduleMode,
-			SelectedRotaID: target.SelectedRotaID,
+			ID:                target.ID,
+			Type:              target.Type,
+			Urgency:           target.Urgency,
+			InterruptionLevel: target.InterruptionLevel,
+			ScheduleMode:      target.ScheduleMode,
+			SelectedRotaID:    target.SelectedRotaID,
 		}, diags)
 	}
 
@@ -216,11 +199,12 @@ func escalationPathTemplateTargetsToPayload(ctx context.Context, list types.List
 func escalationPathTemplateTargetsFromAPI(ctx context.Context, targets []client.EscalationPathTargetWithBindingV2, diags *diag.Diagnostics) types.List {
 	targetModels := lo.Map(targets, func(target client.EscalationPathTargetWithBindingV2, _ int) escalationPathTemplateTarget {
 		out := escalationPathTemplateTarget{
-			ID:             types.StringNull(),
-			Type:           types.StringValue(string(target.Type)),
-			Urgency:        types.StringValue(string(target.Urgency)),
-			ScheduleMode:   types.StringNull(),
-			SelectedRotaID: types.StringNull(),
+			ID:                types.StringNull(),
+			Type:              types.StringValue(string(target.Type)),
+			Urgency:           types.StringValue(string(target.Urgency)),
+			InterruptionLevel: types.StringNull(),
+			ScheduleMode:      types.StringNull(),
+			SelectedRotaID:    types.StringNull(),
 		}
 		if target.Id != nil && *target.Id != "" {
 			out.ID = types.StringValue(*target.Id)
@@ -240,6 +224,35 @@ func escalationPathTemplateTargetsFromAPI(ctx context.Context, targets []client.
 	list, d := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: escalationPathTemplateTargetAttrTypes()}, targetModels)
 	diags.Append(d...)
 	return list
+}
+
+// escalationPathTemplateTargetsFromAPIV3 is escalationPathTemplateTargetsFromAPI for a
+// template read through V3, which calls the high/low setting interruption_level.
+func escalationPathTemplateTargetsFromAPIV3(ctx context.Context, targets []client.EscalationPathTargetWithBindingV3, diags *diag.Diagnostics) types.List {
+	// Everything but the high/low setting is the same in both versions, so read it as V2
+	// and move the setting across.
+	list := escalationPathTemplateTargetsFromAPI(ctx, models.ConvertAPIType[[]client.EscalationPathTargetWithBindingV2](targets), diags)
+
+	converted := decodeTemplateTargets(ctx, list, diags)
+	for index, target := range targets {
+		converted[index].Urgency = types.StringNull()
+		converted[index].InterruptionLevel = types.StringValue(string(target.InterruptionLevel))
+	}
+
+	out, d := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: escalationPathTemplateTargetAttrTypes()}, converted)
+	diags.Append(d...)
+	return out
+}
+
+// escalationPathTemplateTargetsToPayloadV3 is escalationPathTemplateTargetsToPayload for a
+// template written through V3.
+func escalationPathTemplateTargetsToPayloadV3(ctx context.Context, list types.List, diags *diag.Diagnostics) []client.EscalationPathTargetWithBindingPayloadV3 {
+	targets := decodeTemplateTargets(ctx, list, diags)
+	out := models.ConvertAPIType[[]client.EscalationPathTargetWithBindingPayloadV3](escalationPathTemplateTargetsToPayload(ctx, list, diags))
+	for index, target := range targets {
+		out[index].InterruptionLevel = client.EscalationPathTargetWithBindingPayloadV3InterruptionLevel(target.InterruptionLevel.ValueString())
+	}
+	return out
 }
 
 // The level and notify_channel conversions below reuse the escalation path's for everything

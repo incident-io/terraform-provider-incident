@@ -243,10 +243,7 @@ func escalationPathNodeDataSourceSchema() schema.NestedAttributeObject {
 			"notify_channel":  escalationPathNotifyChannelAttributeDataSource(),
 			"delay":           escalationPathDelayAttributeDataSource(),
 			"escalation_path": escalationPathEscalationPathAttributeDataSource(),
-			"branch": escalationPathBranchAttributeDataSource(
-				priorityOneOfDescription,
-				"Escalation urgency ids, met when the escalation came in at one of them.",
-			),
+			"branch":          escalationPathBranchAttributeDataSource(),
 			"loop": schema.SingleNestedAttribute{
 				Computed:            true,
 				MarkdownDescription: "Go back to an earlier node and run from there again. A loop must be the last node in its sequence, or be followed by a single `escalation_path` node to reassign to once it has run out of repeats.",
@@ -266,9 +263,8 @@ func escalationPathNodeDataSourceSchema() schema.NestedAttributeObject {
 }
 
 // escalationPathBranchAttributeDataSource is the computed form of
-// escalationPathBranchAttribute. Templates branch on priority only, so they describe the
-// two one_of attributes differently.
-func escalationPathBranchAttributeDataSource(priorityDescription, urgencyDescription string) schema.SingleNestedAttribute {
+// escalationPathBranchAttribute.
+func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 	return schema.SingleNestedAttribute{
 		Computed:            true,
 		MarkdownDescription: "Send the escalation down one of two sequences, depending on what `if` tests. A branch must be the last node in its sequence.",
@@ -283,12 +279,12 @@ func escalationPathBranchAttributeDataSource(priorityDescription, urgencyDescrip
 					},
 					"priority_one_of": schema.SetAttribute{
 						Computed:            true,
-						MarkdownDescription: priorityDescription,
+						MarkdownDescription: priorityOneOfDescription,
 						ElementType:         types.StringType,
 					},
 					"urgency_one_of": schema.SetAttribute{
 						Computed:            true,
-						MarkdownDescription: urgencyDescription,
+						MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
 						ElementType:         types.StringType,
 					},
 				},
