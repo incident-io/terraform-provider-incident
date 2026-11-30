@@ -128,7 +128,7 @@ func (i *escalationPathBranchIf) toPayload(ctx context.Context, diags *diag.Diag
 	nothingToTest := func() []client.ConditionPayloadV2 {
 		diags.AddError(
 			"Branch tests nothing",
-			"A branch sets none of working_hours_active, urgency_one_of and priority_one_of, so it has nothing to choose on.",
+			"A branch sets neither working_hours_active nor urgency_one_of, so it has nothing to choose on.",
 		)
 		return none
 	}
