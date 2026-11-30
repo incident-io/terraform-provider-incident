@@ -10,6 +10,11 @@ description: |-
   carries follow_up config, a schedule policy carries schedule
   config, and so on. vacation_conflict and shift_conflict policies have no
   configuration of their own, so their blocks are empty objects.
+  Deprecation of notification urgency
+  Notification urgency has been renamed to interruption level. Accordingly, high_urgency and
+  low_urgency in on_call_readiness have been deprecated.
+  Replace high_urgency with high_interruption_level, and low_urgency with
+  low_interruption_level. They take the same rules.
 ---
 
 # incident_policy (Resource)
@@ -23,6 +28,14 @@ requirements those resources must meet, and describes who to chase when they fal
 carries `follow_up` config, a `schedule` policy carries `schedule`
 config, and so on. `vacation_conflict` and `shift_conflict` policies have no
 configuration of their own, so their blocks are empty objects.
+
+## Deprecation of notification urgency
+
+Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and
+`low_urgency` in `on_call_readiness` have been deprecated.
+
+Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with
+`low_interruption_level`. They take the same rules.
 
 ## Example - Require a post-mortem within five working days
 
@@ -284,13 +297,13 @@ resource "incident_policy" "responders_can_be_reached" {
   }
 
   on_call_readiness = {
-    high_urgency = [
+    high_interruption_level = [
       {
         method_types      = ["phone", "sms"]
         max_delay_seconds = 300
       }
     ]
-    low_urgency = [
+    low_interruption_level = [
       {
         method_types      = ["email"]
         max_delay_seconds = 900
@@ -992,11 +1005,37 @@ Optional:
 Optional:
 
 - `enforcement` (String) advisory reports only; blocking also prevents users saving non-compliant notification rules. Defaults to advisory. Possible values are: `advisory`, `blocking`.
-- `high_urgency` (Attributes List) Rules that must be satisfied for high urgency notifications (see [below for nested schema](#nestedatt--on_call_readiness--high_urgency))
-- `low_urgency` (Attributes List) Rules that must be satisfied for low urgency notifications (see [below for nested schema](#nestedatt--on_call_readiness--low_urgency))
+- `high_interruption_level` (Attributes List) Rules that must be satisfied for high interruption level notifications (see [below for nested schema](#nestedatt--on_call_readiness--high_interruption_level))
+- `high_urgency` (Attributes List, Deprecated) Deprecated: notification urgency has been renamed to interruption level. Use `high_interruption_level` instead. (see [below for nested schema](#nestedatt--on_call_readiness--high_urgency))
+- `low_interruption_level` (Attributes List) Rules that must be satisfied for low interruption level notifications (see [below for nested schema](#nestedatt--on_call_readiness--low_interruption_level))
+- `low_urgency` (Attributes List, Deprecated) Deprecated: notification urgency has been renamed to interruption level. Use `low_interruption_level` instead. (see [below for nested schema](#nestedatt--on_call_readiness--low_urgency))
+
+<a id="nestedatt--on_call_readiness--high_interruption_level"></a>
+### Nested Schema for `on_call_readiness.high_interruption_level`
+
+Required:
+
+- `method_types` (List of String) The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+
+Optional:
+
+- `max_delay_seconds` (Number) How quickly the method must fire to count
+
 
 <a id="nestedatt--on_call_readiness--high_urgency"></a>
 ### Nested Schema for `on_call_readiness.high_urgency`
+
+Required:
+
+- `method_types` (List of String) The notification methods that satisfy this rule. Possible values are: `slack`, `email`, `app`, `sms`, `phone`, `live_call`, `slack_channel`, `microsoft_teams`, `microsoft_teams_channel`, `whatsapp_message`.
+
+Optional:
+
+- `max_delay_seconds` (Number) How quickly the method must fire to count
+
+
+<a id="nestedatt--on_call_readiness--low_interruption_level"></a>
+### Nested Schema for `on_call_readiness.low_interruption_level`
 
 Required:
 

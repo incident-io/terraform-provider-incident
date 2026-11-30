@@ -245,7 +245,7 @@ func TestPolicyBlocksCoverEveryPolicyType(t *testing.T) {
 // quietly take the enforcement with it.
 func TestPolicyConfigValidators(t *testing.T) {
 	validators := (&incidentPolicyResource{}).ConfigValidators(context.Background())
-	if want := 2 + len(policyTypesWithForcedAssignee); len(validators) != want {
+	if want := 3 + len(policyTypesWithForcedAssignee); len(validators) != want {
 		t.Fatalf("want %d config validators, got %d", want, len(validators))
 	}
 
@@ -269,8 +269,11 @@ func TestPolicyConfigValidators(t *testing.T) {
 		}
 	}
 
-	if _, ok := validators[len(validators)-1].(policyBindingsRequiredValidator); !ok {
-		t.Error("the last validator does not require bindings for the other types")
+	if _, ok := validators[len(validators)-2].(policyBindingsRequiredValidator); !ok {
+		t.Error("the second-last validator does not require bindings for the other types")
+	}
+	if _, ok := validators[len(validators)-1].(policyReadinessRenameValidator); !ok {
+		t.Error("the last validator does not refuse conflicting readiness names")
 	}
 }
 
