@@ -129,21 +129,20 @@ Each sequence runs its nodes in order and either ends with a ` + "`branch`" + `,
 
 We'd generally recommend building escalation paths in our [web dashboard](https://app.incident.io/~/on-call/escalation-paths) and using the 'Export' flow to generate your Terraform.
 
-## Branching on escalation urgency
+## Deprecation of escalation priority and notification urgency
 
-Escalation paths branch on escalation urgency, which has replaced priority on escalations,
-and notification urgency has been renamed to interruption level. Use ` + "`urgency_one_of`" + ` on
-branches and ` + "`interruption_level`" + ` on targets. ` + "`priority_one_of`" + ` and ` + "`urgency`" + ` are
-deprecated.
+Priority on escalations has been replaced with escalation urgency, and notification urgency
+has been renamed to interruption level. Accordingly, ` + "`priority_one_of`" + ` on branches and
+(notification) ` + "`urgency`" + ` on targets have been deprecated.
 
-Replace the deprecated attributes on every target and branch of an escalation path at the
-same time: a path can't use both. The deprecated attributes correspond to version 2 of the
-incident.io public API, and their replacements to version 3. Terraform updates the path in
-place.
+Replace ` + "`priority_one_of`" + ` with ` + "`urgency_one_of`" + ` on branches. Any priorities created
+before the switch to escalation urgency will have a corresponding urgency with the same ID.
 
-Older provider versions can't read an escalation path that branches on urgency, which
-includes one saved in the dashboard. Upgrade the provider before you change the
-configuration.
+Replace (notification) ` + "`urgency`" + ` on targets with ` + "`interruption_level`" + `. It accepts the
+same ` + "`high`" + ` / ` + "`low`" + ` values.
+
+The above changes must be applied to each escalation path or template all at once, a path or
+template which mixes them will be rejected.
 
 ## Upgrading from v6
 
