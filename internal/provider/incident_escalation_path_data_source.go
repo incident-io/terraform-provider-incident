@@ -291,11 +291,11 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 			},
 			"then": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is true. A sequence with no nodes ends the escalation path.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is met. A sequence with no nodes ends the escalation path.",
 			},
 			"else": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is false. Unset when the escalation path ends if the condition is false.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is not met. Unset when the escalation path ends if the condition is not met.",
 			},
 		},
 	}

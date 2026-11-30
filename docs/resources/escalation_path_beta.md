@@ -131,11 +131,11 @@ Optional:
 Required:
 
 - `if` (Attributes) The condition this branch tests. Set exactly one of these. To test more than one thing, nest a second branch inside the first. (see [below for nested schema](#nestedatt--sequences--nodes--branch--if))
-- `then` (String) The key of the sequence to continue down when the condition is true. Name a sequence with no nodes to end the escalation path instead.
+- `then` (String) The key of the sequence to continue down when the condition is met. Name a sequence with no nodes to end the escalation path instead.
 
 Optional:
 
-- `else` (String) The key of the sequence to continue down when the condition is false. Leave unset to end the escalation path instead.
+- `else` (String) The key of the sequence to continue down when the condition is not met. Leave unset to end the escalation path instead.
 
 <a id="nestedatt--sequences--nodes--branch--if"></a>
 ### Nested Schema for `sequences.nodes.branch.if`

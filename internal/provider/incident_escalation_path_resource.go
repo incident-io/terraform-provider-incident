@@ -278,11 +278,11 @@ func escalationPathBranchAttribute(branchIf schema.SingleNestedAttribute) schema
 		Attributes: map[string]schema.Attribute{
 			"if": branchIf,
 			"then": schema.StringAttribute{
-				MarkdownDescription: "The key of the sequence to continue down when the condition is true. Name a sequence with no nodes to end the escalation path instead.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is met. Name a sequence with no nodes to end the escalation path instead.",
 				Required:            true,
 			},
 			"else": schema.StringAttribute{
-				MarkdownDescription: "The key of the sequence to continue down when the condition is false. Leave unset to end the escalation path instead.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is not met. Leave unset to end the escalation path instead.",
 				Optional:            true,
 			},
 		},

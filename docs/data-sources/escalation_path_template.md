@@ -371,9 +371,9 @@ Read-Only:
 
 Read-Only:
 
-- `else` (String) The key of the sequence to continue down when the condition is false. Unset when the escalation path ends if the condition is false.
+- `else` (String) The key of the sequence to continue down when the condition is not met. Unset when the escalation path ends if the condition is not met.
 - `if` (Attributes) The condition this branch tests. Exactly one of these is set. (see [below for nested schema](#nestedatt--sequences--nodes--branch--if))
-- `then` (String) The key of the sequence to continue down when the condition is true. A sequence with no nodes ends the escalation path.
+- `then` (String) The key of the sequence to continue down when the condition is met. A sequence with no nodes ends the escalation path.
 
 <a id="nestedatt--sequences--nodes--branch--if"></a>
 ### Nested Schema for `sequences.nodes.branch.if`
