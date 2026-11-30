@@ -130,12 +130,12 @@ Optional:
 
 Required:
 
-- `if` (Attributes) What the branch tests. Set exactly one of these: a branch tests one thing, so combining them means nesting a second branch inside the first. (see [below for nested schema](#nestedatt--sequences--nodes--branch--if))
-- `then` (String) The key of the sequence to continue down when the condition is met. Name a sequence with no nodes to end the escalation path instead.
+- `if` (Attributes) The condition this branch tests. Set exactly one of these. To test more than one thing, nest a second branch inside the first. (see [below for nested schema](#nestedatt--sequences--nodes--branch--if))
+- `then` (String) The key of the sequence to continue down when the condition is true. Name a sequence with no nodes to end the escalation path instead.
 
 Optional:
 
-- `else` (String) The key of the sequence to continue down when the condition is not met. Leave unset to end the escalation path instead.
+- `else` (String) The key of the sequence to continue down when the condition is false. Leave unset to end the escalation path instead.
 
 <a id="nestedatt--sequences--nodes--branch--if"></a>
 ### Nested Schema for `sequences.nodes.branch.if`
@@ -143,8 +143,8 @@ Optional:
 Optional:
 
 - `priority_one_of` (Set of String, Deprecated) Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
-- `urgency_one_of` (Set of String) Escalation urgency ids, met when the escalation came in at one of them.
-- `working_hours_active` (String) The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+- `urgency_one_of` (Set of String) Branch on escalation urgency. This condition will be true for escalations whose urgency ID is in this set.
+- `working_hours_active` (String) Branch on working hours. This condition will be true when the working hours this ID refers to are active.
 
 
 

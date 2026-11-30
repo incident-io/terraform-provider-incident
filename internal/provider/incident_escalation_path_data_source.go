@@ -271,11 +271,11 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 		Attributes: map[string]schema.Attribute{
 			"if": schema.SingleNestedAttribute{
 				Computed:            true,
-				MarkdownDescription: "What the branch tests. Set exactly one of these: a branch tests one thing, so combining them means nesting a second branch inside the first.",
+				MarkdownDescription: branchIfDescription + " Exactly one of these is set.",
 				Attributes: map[string]schema.Attribute{
 					"working_hours_active": schema.StringAttribute{
 						Computed:            true,
-						MarkdownDescription: "The `id` of one of this escalation path's `working_hours`, met while those hours are active.",
+						MarkdownDescription: workingHoursActiveDescription,
 					},
 					"priority_one_of": schema.SetAttribute{
 						Computed:            true,
@@ -284,18 +284,18 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 					},
 					"urgency_one_of": schema.SetAttribute{
 						Computed:            true,
-						MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+						MarkdownDescription: urgencyOneOfDescription,
 						ElementType:         types.StringType,
 					},
 				},
 			},
 			"then": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is met. Name a sequence with no nodes to end the escalation path instead.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is true. A sequence with no nodes ends the escalation path.",
 			},
 			"else": schema.StringAttribute{
 				Computed:            true,
-				MarkdownDescription: "The key of the sequence to continue down when the condition is not met.",
+				MarkdownDescription: "The key of the sequence to continue down when the condition is false. Unset when the escalation path ends if the condition is false.",
 			},
 		},
 	}

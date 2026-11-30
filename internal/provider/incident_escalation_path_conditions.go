@@ -65,11 +65,11 @@ func escalationPathBranchIfAttrTypes() map[string]attr.Type {
 // escalationPathBranchIfAttribute returns the if attribute's schema.
 func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 	return schema.SingleNestedAttribute{
-		MarkdownDescription: "What the branch tests. Set exactly one of these: a branch tests one thing, so combining them means nesting a second branch inside the first.",
+		MarkdownDescription: branchIfDescription + " Set exactly one of these. To test more than one thing, nest a second branch inside the first.",
 		Required:            true,
 		Attributes: map[string]schema.Attribute{
 			"working_hours_active": schema.StringAttribute{
-				MarkdownDescription: "The `id` of one of this escalation path's `working_hours`, met while those hours are active.",
+				MarkdownDescription: workingHoursActiveDescription,
 				Optional:            true,
 			},
 			"priority_one_of": schema.SetAttribute{
@@ -79,13 +79,23 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 				ElementType:         types.StringType,
 			},
 			"urgency_one_of": schema.SetAttribute{
-				MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+				MarkdownDescription: urgencyOneOfDescription,
 				Optional:            true,
 				ElementType:         types.StringType,
 			},
 		},
 	}
 }
+
+// branchIfDescription opens the description of a branch's if, in the resource and the
+// data source.
+const branchIfDescription = "The condition this branch tests."
+
+// workingHoursActiveDescription documents working_hours_active, wherever it appears.
+const workingHoursActiveDescription = "Branch on working hours. This condition will be true when the working hours this ID refers to are active."
+
+// urgencyOneOfDescription documents urgency_one_of, wherever it appears.
+const urgencyOneOfDescription = "Branch on escalation urgency. This condition will be true for escalations whose urgency ID is in this set."
 
 // priorityOneOfDescription documents the deprecated priority_one_of, wherever it appears.
 const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."
