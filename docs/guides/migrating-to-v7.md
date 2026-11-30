@@ -282,7 +282,11 @@ limit on branching is gone. A path too deep to write before can be written now.
 - An `if_else` node becomes a `branch`, with `then_path` and `else_path`
   becoming sequences of their own that `then` and `else` name.
 - `if_else.conditions`, which was a raw engine condition, becomes `branch.if`:
-  one attribute per thing an escalation can be tested on.
+  one attribute per thing an escalation can be tested on. A condition on
+  working hours becomes `working_hours_active`. A condition on the escalation's
+  priority becomes `urgency_one_of`, which takes the same IDs.
+- A target's `urgency` becomes `interruption_level`. It takes the same `high`
+  and `low` values.
 - A `repeat` node becomes a `loop`, which names the node to go `back_to`.
 - `working_hours`, `repeat_config` and `team_ids` are unchanged.
 
@@ -424,7 +428,7 @@ resource "incident_escalation_path" "urgent_support" {
           id = "start"
           branch = {
             # The raw engine condition becomes one attribute per thing an
-            # escalation can be tested on: working hours, or the priority it
+            # escalation can be tested on: working hours, or the urgency it
             # came in at.
             if = {
               working_hours_active = "UK"
@@ -442,9 +446,9 @@ resource "incident_escalation_path" "urgent_support" {
         {
           level = {
             targets = [{
-              type    = "user"
-              id      = data.incident_user.on_call.id
-              urgency = "high"
+              type               = "user"
+              id                 = data.incident_user.on_call.id
+              interruption_level = "high"
             }]
             time_to_ack_seconds = 300
 
@@ -472,9 +476,9 @@ resource "incident_escalation_path" "urgent_support" {
         {
           level = {
             targets = [{
-              type    = "user"
-              id      = data.incident_user.on_call.id
-              urgency = "low"
+              type               = "user"
+              id                 = data.incident_user.on_call.id
+              interruption_level = "low"
             }]
             time_to_ack_seconds = 300
             ack_mode            = "all"
@@ -689,6 +693,7 @@ following https://registry.terraform.io/providers/incident-io/incident/latest/do
   attributes, with IDs taken from the existing state.
 - Write out ack_mode on every escalation path level, keeping the behaviour the
   v6 default gave it.
+- Write each escalation path target's urgency as interruption_level.
 - Do not remove or reword anything else, and do not run terraform apply.
 ```
 

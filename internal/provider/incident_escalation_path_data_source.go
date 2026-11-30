@@ -284,7 +284,7 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 					},
 					"urgency_one_of": schema.SetAttribute{
 						Computed:            true,
-						MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+						MarkdownDescription: urgencyOneOfDescription,
 						ElementType:         types.StringType,
 					},
 				},

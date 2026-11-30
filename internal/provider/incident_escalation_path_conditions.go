@@ -79,13 +79,19 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 				ElementType:         types.StringType,
 			},
 			"urgency_one_of": schema.SetAttribute{
-				MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+				MarkdownDescription: urgencyOneOfDescription,
 				Optional:            true,
 				ElementType:         types.StringType,
 			},
 		},
 	}
 }
+
+// urgencyOneOfDescription documents urgency_one_of, wherever it appears.
+const urgencyOneOfDescription = "Escalation urgency IDs, met when the escalation came in at one of them. " +
+	"An urgency's ID is the `external_id` of its entry in the `EscalationUrgency` catalog type: " +
+	"[look it up](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/catalog_entry#example-usage) " +
+	"with the `incident_catalog_entry` data source."
 
 // priorityOneOfDescription documents the deprecated priority_one_of, wherever it appears.
 const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."

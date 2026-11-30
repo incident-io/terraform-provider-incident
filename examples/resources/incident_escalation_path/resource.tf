@@ -46,7 +46,8 @@ resource "incident_escalation_path" "urgent_support" {
           branch = {
             # A branch tests one thing: whether a set of this path's working hours is
             # active, or which escalation urgencies the escalation came in at, with
-            # `urgency_one_of = [<escalation urgency id>, ...]`.
+            # `urgency_one_of = [<escalation urgency id>, ...]`. The
+            # incident_catalog_entry data source looks urgency IDs up.
             if = {
               working_hours_active = "UK"
             }
