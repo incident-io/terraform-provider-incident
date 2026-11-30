@@ -50,3 +50,27 @@ It only needs running as part of docs generation:
 ```bash
 go generate ./...
 ```
+
+## validate-examples.sh
+
+Runs `validate` on every example under `examples/`, against a local build of
+the provider, so CI fails on an example the provider no longer accepts. It
+points the CLI at the build with a `dev_overrides` CLI config, so it needs no
+registry download and no API key.
+
+```bash
+scripts/validate-examples.sh            # Terraform
+scripts/validate-examples.sh tofu       # OpenTofu
+```
+
+Each example file is validated on its own, as the docs show it. Some examples
+refer to things they don't define, such as a schedule from another page. A
+`fixtures.tf` next to them declares those, and the docs don't pick it up. Other
+files in the directory, such as JSON an example reads with `file()`, are copied
+in too.
+
+Skipped:
+
+- `examples/guides/migrating-to-v7/*-before.tf`: the "before" side of the v7
+  migration guide is v6 config, so it can't validate against this provider.
+- `import.sh` files: shell, not Terraform.

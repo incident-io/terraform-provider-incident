@@ -75,6 +75,42 @@ jobs:
           test -z "$(git status --porcelain)" || \
             (echo; echo "Unexpected untracked files after code generation. Run 'go generate ./...' command and commit."; exit 1)
 
+  # Validate the examples under examples/ against the provider built here, so an
+  # example the provider no longer accepts fails the build. It needs no API
+  # credentials, so it runs on pull requests from forks too.
+  examples:
+    name: Validate Examples (${{ matrix.cli }} ${{ matrix.version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The same CLIs as the acceptance tests below.
+          - cli: terraform
+            version: '1.14.*'
+          - cli: terraform
+            version: '1.15.*'
+          - cli: opentofu
+            version: '1.12.5'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: 'go.mod'
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        if: matrix.cli == 'terraform'
+        with:
+          terraform_version: ${{ matrix.version }}
+          terraform_wrapper: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        if: matrix.cli == 'opentofu'
+        with:
+          tofu_version: ${{ matrix.version }}
+          tofu_wrapper: false
+      - run: go mod download
+      - run: scripts/validate-examples.sh ${{ matrix.cli == 'opentofu' && 'tofu' || 'terraform' }}
+
   # Run acceptance tests against each CLI we support
   test:
     name: Acceptance Tests (${{ matrix.cli }} ${{ matrix.version }})

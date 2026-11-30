@@ -29,24 +29,29 @@ data "incident_schedule_rotation" "primary_by_id" {
 # Useful for pointing an escalation path at one rotation rather than the whole
 # schedule, when the rotation itself isn't managed here.
 resource "incident_escalation_path" "platform" {
-  name = "Platform"
+  name  = "Platform"
+  start = "main"
 
-  path = [
-    {
-      type = "level"
-      level = {
-        targets = [
-          {
-            type             = "schedule"
-            id               = incident_schedule.platform.id
-            urgency          = "high"
-            schedule_mode    = "all_users_for_rota"
-            selected_rota_id = data.incident_schedule_rotation.primary.id
+  sequences = {
+    main = {
+      nodes = [
+        {
+          level = {
+            targets = [
+              {
+                type               = "schedule"
+                id                 = incident_schedule.platform.id
+                interruption_level = "high"
+                schedule_mode      = "all_users_for_rota"
+                selected_rota_id   = data.incident_schedule_rotation.primary.id
+              }
+            ]
+            time_to_ack_seconds = 300
           }
-        ]
-      }
+        }
+      ]
     }
-  ]
+  }
 }
 ```
 

@@ -135,7 +135,7 @@ resource "incident_catalog_entries" "simple_example" {
 */
 locals {
   catalog = {
-    for entry in jsondecode(file("catalog.json")) : entry["uid"] => entry
+    for entry in jsondecode(file("catalog.json")) : entry["metadata"]["uid"] => entry
   }
 }
 
