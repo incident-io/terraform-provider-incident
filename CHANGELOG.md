@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide for configurations that manage `incident_alert_route` or `incident_team_grouping_preference`: after switching to alert rules, import the rules and grouping exported from the dashboard, move each team grouping preference with a `moved` block, and take each route out with a `removed` block that doesn't destroy it. (#714)
+- Document upgrading from 5.x in the [Migrating to v7](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-to-v7) guide: upgrade the Terraform CLI to 1.14 or later, then go straight to v7. (#714)
+
 ## v7.13.0
 
 - Add `alertmanager_options` to the `incident_alert_source` resource and data source. Its `one_alert_per_group` sets whether an Alertmanager source creates one alert per Alertmanager group, or one alert for each alert that fires. Leave the block out to keep the setting chosen in the dashboard. A new source groups alerts. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_source). (#711)

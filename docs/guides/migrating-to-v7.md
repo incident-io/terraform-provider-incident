@@ -34,6 +34,26 @@ One question, and for most configurations the answer is the end of it.
 - **Both**, which is normal if you adopted the beta resources for new
   configuration and left the rest alone. Do each for the resources it applies
   to; they do not interact.
+- **You are on 5.x.** Go straight to v7, with the Terraform CLI upgraded first.
+  See [Coming from 5.x](#coming-from-5x).
+
+## Coming from 5.x
+
+Go straight to v7: there is no need to stop at 6.x on the way.
+
+The only breaking change in v6.0 raised the minimum Terraform version to 1.14.
+Upgrade the Terraform CLI to 1.14 or later everywhere this configuration runs,
+including CI and any `required_version` constraint, before you change the
+provider.
+
+The `_beta` resources arrived in v6, so a 5.x configuration has none: it is on
+the v6 schemas. Follow [Moving off the v6 schemas](#moving-off-the-v6-schemas),
+reading v6 as the 5.x version you are on, and rolling back to that version
+rather than to 6.13. The data sources change too: the `incident_alert_source`
+data source returns `title`, `description` and the other top-level attributes in
+place of `template`, and the plural `incident_alert_sources`,
+`incident_catalog_entries` and `incident_incident_types` are removed in favour
+of the singular data sources, which look up one object by ID or name.
 
 ## What changed
 
