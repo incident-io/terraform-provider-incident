@@ -309,7 +309,7 @@ func addEscalationPathTemplateValidateWarnings(result *client.EscalationPathTemp
 	}
 
 	for _, check := range result.JSON200.Results {
-		if check.Verdict == client.Healthy {
+		if check.Verdict == client.EscalationPathTemplateLinkedPathCheckV2VerdictHealthy {
 			continue
 		}
 

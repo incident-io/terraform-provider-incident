@@ -928,14 +928,14 @@ func (schedule *incidentPolicySchedule) toPayload() *client.PolicyScheduleV2 {
 	return out
 }
 
-func (readiness *incidentPolicyOnCallReadiness) toPayload() *client.PolicyOnCallReadinessV2 {
+func (readiness *incidentPolicyOnCallReadiness) toPayload() *client.PolicyOnCallReadinessPayloadV2 {
 	if readiness == nil {
 		return nil
 	}
 
-	out := &client.PolicyOnCallReadinessV2{}
+	out := &client.PolicyOnCallReadinessPayloadV2{}
 	if !readiness.Enforcement.IsNull() && !readiness.Enforcement.IsUnknown() {
-		out.Enforcement = lo.ToPtr(client.PolicyOnCallReadinessV2Enforcement(readiness.Enforcement.ValueString()))
+		out.Enforcement = lo.ToPtr(client.PolicyOnCallReadinessPayloadV2Enforcement(readiness.Enforcement.ValueString()))
 	}
 	if len(readiness.HighUrgency) > 0 {
 		out.HighUrgency = lo.ToPtr(readinessRulesPayload(readiness.HighUrgency))
