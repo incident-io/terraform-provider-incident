@@ -93,6 +93,18 @@ func writeJSON(t *testing.T, w http.ResponseWriter, body any) {
 	}
 }
 
+// writeJSONStatus is writeJSON with a status other than 200. The content type has to be
+// set before the status line goes out, or the client sees text/plain and refuses it.
+func writeJSONStatus(t *testing.T, w http.ResponseWriter, status int, body any) {
+	t.Helper()
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	if err := json.NewEncoder(w).Encode(body); err != nil {
+		t.Fatalf("encoding response: %v", err)
+	}
+}
+
 func layer(id, name string) client.ScheduleLayerV2 {
 	return client.ScheduleLayerV2{Id: ptr(id), Name: ptr(name)}
 }
