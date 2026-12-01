@@ -18,13 +18,13 @@ resource "incident_policy" "responders_can_be_reached" {
   }
 
   on_call_readiness = {
-    high_urgency = [
+    high_interruption_level = [
       {
         method_types      = ["phone", "sms"]
         max_delay_seconds = 300
       }
     ]
-    low_urgency = [
+    low_interruption_level = [
       {
         method_types      = ["email"]
         max_delay_seconds = 900

@@ -7,6 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-timetypes/timetypes"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
@@ -131,10 +132,26 @@ type incidentPolicySchedule struct {
 	EvaluationLevel types.String `tfsdk:"evaluation_level"`
 }
 
+// incidentPolicyOnCallReadiness holds each set of rules under two names: high_urgency
+// and low_urgency are the deprecated names for high_interruption_level and
+// low_interruption_level. A config can use either name of a pair, or both if they hold
+// the same rules, and state keeps whichever names the config used.
 type incidentPolicyOnCallReadiness struct {
-	HighUrgency []incidentPolicyReadinessRule `tfsdk:"high_urgency"`
-	LowUrgency  []incidentPolicyReadinessRule `tfsdk:"low_urgency"`
-	Enforcement types.String                  `tfsdk:"enforcement"`
+	HighInterruptionLevel []incidentPolicyReadinessRule `tfsdk:"high_interruption_level"`
+	LowInterruptionLevel  []incidentPolicyReadinessRule `tfsdk:"low_interruption_level"`
+	HighUrgency           []incidentPolicyReadinessRule `tfsdk:"high_urgency"`
+	LowUrgency            []incidentPolicyReadinessRule `tfsdk:"low_urgency"`
+	Enforcement           types.String                  `tfsdk:"enforcement"`
+}
+
+// highRules and lowRules are the rules the config set, under whichever name it used. The
+// config validator has already refused two different sets of rules for one pair.
+func (readiness *incidentPolicyOnCallReadiness) highRules() []incidentPolicyReadinessRule {
+	return lo.Ternary(readiness.HighInterruptionLevel != nil, readiness.HighInterruptionLevel, readiness.HighUrgency)
+}
+
+func (readiness *incidentPolicyOnCallReadiness) lowRules() []incidentPolicyReadinessRule {
+	return lo.Ternary(readiness.LowInterruptionLevel != nil, readiness.LowInterruptionLevel, readiness.LowUrgency)
 }
 
 type incidentPolicyReadinessRule struct {
@@ -173,6 +190,14 @@ requirements those resources must meet, and describes who to chase when they fal
 carries ` + "`follow_up`" + ` config, a ` + "`schedule`" + ` policy carries ` + "`schedule`" + `
 config, and so on. ` + "`vacation_conflict`" + ` and ` + "`shift_conflict`" + ` policies have no
 configuration of their own, so their blocks are empty objects.
+
+## Deprecation of notification urgency
+
+Notification urgency has been renamed to interruption level. Accordingly, ` + "`high_urgency`" + ` and
+` + "`low_urgency`" + ` in ` + "`on_call_readiness`" + ` have been deprecated.
+
+Replace ` + "`high_urgency`" + ` with ` + "`high_interruption_level`" + `, and ` + "`low_urgency`" + ` with
+` + "`low_interruption_level`" + `. They take the same rules.
 `,
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
@@ -266,8 +291,10 @@ configuration of their own, so their blocks are empty objects.
 				Optional:            true,
 				PlanModifiers:       []planmodifier.Object{policyBlockRequiresReplace()},
 				Attributes: map[string]schema.Attribute{
-					"high_urgency": policyReadinessRulesAttribute("high urgency"),
-					"low_urgency":  policyReadinessRulesAttribute("low urgency"),
+					"high_interruption_level": policyReadinessRulesAttribute("high interruption level"),
+					"low_interruption_level":  policyReadinessRulesAttribute("low interruption level"),
+					"high_urgency":            policyDeprecatedReadinessRulesAttribute("high_interruption_level"),
+					"low_urgency":             policyDeprecatedReadinessRulesAttribute("low_interruption_level"),
 					"enforcement": schema.StringAttribute{
 						MarkdownDescription: apischema.EnumValuesDescription("PolicyOnCallReadinessV2", "enforcement"),
 						Optional:            true,
@@ -313,7 +340,59 @@ func (r *incidentPolicyResource) ConfigValidators(_ context.Context) []resource.
 		))
 	}
 
-	return append(validators, policyBindingsRequiredValidator{})
+	return append(validators, policyBindingsRequiredValidator{}, policyReadinessRenameValidator{})
+}
+
+// policyReadinessRenamedPairs pairs each deprecated readiness attribute with the name that
+// replaces it.
+var policyReadinessRenamedPairs = []struct{ deprecated, current string }{
+	{"high_urgency", "high_interruption_level"},
+	{"low_urgency", "low_interruption_level"},
+}
+
+// policyReadinessRenameValidator refuses a config that sets both names of a renamed pair to
+// different rules. The API would refuse it too, but only at apply.
+type policyReadinessRenameValidator struct{}
+
+func (policyReadinessRenameValidator) Description(context.Context) string {
+	return "high_urgency and low_urgency must match high_interruption_level and low_interruption_level when both are set"
+}
+
+func (v policyReadinessRenameValidator) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (policyReadinessRenameValidator) ValidateResource(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	for _, pair := range policyReadinessRenamedPairs {
+		deprecatedPath := path.Root("on_call_readiness").AtName(pair.deprecated)
+		currentPath := path.Root("on_call_readiness").AtName(pair.current)
+
+		var deprecated, current types.List
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, deprecatedPath, &deprecated)...)
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, currentPath, &current)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+
+		// Unknown rules can't be compared yet. They are known by the time of the apply,
+		// which validates again.
+		if deprecated.IsNull() || current.IsNull() || !fullyKnown(ctx, deprecated) || !fullyKnown(ctx, current) {
+			continue
+		}
+
+		if !deprecated.Equal(current) {
+			resp.Diagnostics.AddAttributeError(deprecatedPath, "Conflicting readiness rules",
+				fmt.Sprintf("%s has been renamed to %s, and the two set different rules. Set only %s.",
+					pair.deprecated, pair.current, pair.current))
+		}
+	}
+}
+
+// fullyKnown reports whether a value and everything nested in it is known.
+func fullyKnown(ctx context.Context, value attr.Value) bool {
+	raw, err := value.ToTerraformValue(ctx)
+
+	return err == nil && raw.IsFullyKnown()
 }
 
 // policyBindingsRequiredValidator requires assignee bindings whenever assignment_rules is
@@ -463,6 +542,18 @@ func policyReadinessRulesAttribute(urgency string) schema.ListNestedAttribute {
 			},
 		},
 	}
+}
+
+// policyDeprecatedReadinessRulesAttribute is a readiness attribute under its old urgency
+// name. Its docs say only that it is deprecated, and what replaces it.
+func policyDeprecatedReadinessRulesAttribute(replacement string) schema.ListNestedAttribute {
+	attribute := policyReadinessRulesAttribute("")
+	attribute.MarkdownDescription = fmt.Sprintf(
+		"Deprecated: notification urgency has been renamed to interruption level. Use `%s` instead.", replacement)
+	attribute.DeprecationMessage = fmt.Sprintf(
+		"Notification urgency has been renamed to interruption level. Please use `%s` instead.", replacement)
+
+	return attribute
 }
 
 func (r *incidentPolicyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -713,6 +804,10 @@ func (model *incidentPolicyResourceModel) reconcileWith(prior *incidentPolicyRes
 			ReconcileScalarSpelling(prior.AssignmentRules.Bindings)
 	}
 
+	if model.OnCallReadiness != nil && prior.OnCallReadiness != nil {
+		model.OnCallReadiness.reconcileNames(prior.OnCallReadiness)
+	}
+
 	for _, pair := range []struct{ applied, prior *incidentPolicyIncidentConfig }{
 		{model.FollowUp, prior.FollowUp},
 		{model.Debrief, prior.Debrief},
@@ -803,17 +898,54 @@ func onCallReadinessFromAPI(readiness client.PolicyOnCallReadinessV2) *incidentP
 	if readiness.Enforcement != nil {
 		out.Enforcement = types.StringValue(string(*readiness.Enforcement))
 	}
-	if readiness.HighUrgency != nil {
-		out.HighUrgency = readinessRulesFromAPI(*readiness.HighUrgency)
+
+	// The API answers with the same rules under both names. Read them under the new name,
+	// which is all an import gets: reconcileNames moves them to the names a config used.
+	// The old name is only a fallback, for an answer that leaves the new one empty.
+	out.HighInterruptionLevel = readinessRulesFromAPI(readiness.HighInterruptionLevel)
+	if out.HighInterruptionLevel == nil && readiness.HighUrgency != nil {
+		out.HighInterruptionLevel = readinessRulesFromAPI(*readiness.HighUrgency)
 	}
-	if readiness.LowUrgency != nil {
-		out.LowUrgency = readinessRulesFromAPI(*readiness.LowUrgency)
+	out.LowInterruptionLevel = readinessRulesFromAPI(readiness.LowInterruptionLevel)
+	if out.LowInterruptionLevel == nil && readiness.LowUrgency != nil {
+		out.LowInterruptionLevel = readinessRulesFromAPI(*readiness.LowUrgency)
 	}
 
 	return out
 }
 
+// reconcileNames puts the rules the API answered with under the names the config used,
+// so that a config on either name, or both, reads back as it was written.
+func (readiness *incidentPolicyOnCallReadiness) reconcileNames(prior *incidentPolicyOnCallReadiness) {
+	high, low := readiness.HighInterruptionLevel, readiness.LowInterruptionLevel
+
+	readiness.HighInterruptionLevel = rulesUnderName(prior.HighInterruptionLevel, high)
+	readiness.HighUrgency = rulesUnderName(prior.HighUrgency, high)
+	readiness.LowInterruptionLevel = rulesUnderName(prior.LowInterruptionLevel, low)
+	readiness.LowUrgency = rulesUnderName(prior.LowUrgency, low)
+}
+
+// rulesUnderName returns the rules to keep under a name: none if the config left the name
+// out, and otherwise the API's rules, as an empty list rather than null if the config
+// wrote an empty one.
+func rulesUnderName(prior, rules []incidentPolicyReadinessRule) []incidentPolicyReadinessRule {
+	if prior == nil {
+		return nil
+	}
+	if rules == nil {
+		return []incidentPolicyReadinessRule{}
+	}
+
+	return rules
+}
+
+// readinessRulesFromAPI returns nil for no rules, which is how a config that leaves the
+// attribute out reads.
 func readinessRulesFromAPI(rules []client.PolicyReadinessRuleV2) []incidentPolicyReadinessRule {
+	if len(rules) == 0 {
+		return nil
+	}
+
 	return lo.Map(rules, func(rule client.PolicyReadinessRuleV2, _ int) incidentPolicyReadinessRule {
 		return incidentPolicyReadinessRule{
 			MethodTypes: lo.Map(rule.MethodTypes, func(method client.PolicyReadinessRuleV2MethodTypes, _ int) types.String {
@@ -937,11 +1069,12 @@ func (readiness *incidentPolicyOnCallReadiness) toPayload() *client.PolicyOnCall
 	if !readiness.Enforcement.IsNull() && !readiness.Enforcement.IsUnknown() {
 		out.Enforcement = lo.ToPtr(client.PolicyOnCallReadinessPayloadV2Enforcement(readiness.Enforcement.ValueString()))
 	}
-	if len(readiness.HighUrgency) > 0 {
-		out.HighUrgency = lo.ToPtr(readinessRulesPayload(readiness.HighUrgency))
+	// Sent under the new names only, whichever the config used: the API takes either.
+	if high := readiness.highRules(); len(high) > 0 {
+		out.HighInterruptionLevel = lo.ToPtr(readinessRulesPayload(high))
 	}
-	if len(readiness.LowUrgency) > 0 {
-		out.LowUrgency = lo.ToPtr(readinessRulesPayload(readiness.LowUrgency))
+	if low := readiness.lowRules(); len(low) > 0 {
+		out.LowInterruptionLevel = lo.ToPtr(readinessRulesPayload(low))
 	}
 
 	return out

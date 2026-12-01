@@ -69,7 +69,7 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 		Required:            true,
 		Attributes: map[string]schema.Attribute{
 			"working_hours_active": schema.StringAttribute{
-				MarkdownDescription: "The `id` of one of this escalation path's `working_hours`, met while those hours are active.",
+				MarkdownDescription: workingHoursActiveDescription,
 				Optional:            true,
 			},
 			"priority_one_of": schema.SetAttribute{
@@ -79,13 +79,19 @@ func escalationPathBranchIfAttribute() schema.SingleNestedAttribute {
 				ElementType:         types.StringType,
 			},
 			"urgency_one_of": schema.SetAttribute{
-				MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+				MarkdownDescription: urgencyOneOfDescription,
 				Optional:            true,
 				ElementType:         types.StringType,
 			},
 		},
 	}
 }
+
+// workingHoursActiveDescription documents working_hours_active, wherever it appears.
+const workingHoursActiveDescription = "Branch on working hours. This condition will be met when the working hours this ID refers to are active."
+
+// urgencyOneOfDescription documents urgency_one_of, wherever it appears.
+const urgencyOneOfDescription = "Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set."
 
 // priorityOneOfDescription documents the deprecated priority_one_of, wherever it appears.
 const priorityOneOfDescription = "Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead."

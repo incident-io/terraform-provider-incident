@@ -424,7 +424,7 @@ resource "incident_escalation_path" "urgent_support" {
           id = "start"
           branch = {
             # The raw engine condition becomes one attribute per thing an
-            # escalation can be tested on: working hours, or the priority it
+            # escalation can be tested on: working hours, or the urgency it
             # came in at.
             if = {
               working_hours_active = "UK"
@@ -442,9 +442,9 @@ resource "incident_escalation_path" "urgent_support" {
         {
           level = {
             targets = [{
-              type    = "user"
-              id      = data.incident_user.on_call.id
-              urgency = "high"
+              type               = "user"
+              id                 = data.incident_user.on_call.id
+              interruption_level = "high"
             }]
             time_to_ack_seconds = 300
 
@@ -472,9 +472,9 @@ resource "incident_escalation_path" "urgent_support" {
         {
           level = {
             targets = [{
-              type    = "user"
-              id      = data.incident_user.on_call.id
-              urgency = "low"
+              type               = "user"
+              id                 = data.incident_user.on_call.id
+              interruption_level = "low"
             }]
             time_to_ack_seconds = 300
             ack_mode            = "all"
