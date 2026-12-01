@@ -1,3 +1,7 @@
+## Unreleased
+
+- Add the `incident_alert_rules` resource, which manages an organisation's required or default alert rules, or one team's. Import existing required and default rules to manage them: destroying one empties it and hands it back to the dashboard. See the [docs](https://github.com/incident-io/terraform-provider-incident/blob/v6/docs/resources/alert_rules.md). Backported from v7. (#726)
+
 ## v6.13.2
 
 - Build with Go 1.26.10, which fixes CVE-2026-111943 in `crypto/x509`. The v6 schemas are unchanged, so upgrading from v6.13.1 needs no configuration changes. (#662)
