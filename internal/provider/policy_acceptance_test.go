@@ -107,7 +107,7 @@ func TestAccIncidentPolicyOnCallReadiness(t *testing.T) {
 					// rules it invents so they never reach state.
 					resource.TestCheckNoResourceAttr("incident_policy.readiness", "assignment_rules.bindings.#"),
 					resource.TestCheckResourceAttr("incident_policy.readiness",
-						"on_call_readiness.high_urgency.0.max_delay_seconds", "300"),
+						"on_call_readiness.high_interruption_level.0.max_delay_seconds", "300"),
 				),
 			},
 			{
@@ -122,7 +122,7 @@ func TestAccIncidentPolicyOnCallReadiness(t *testing.T) {
 				},
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("incident_policy.readiness",
-						"on_call_readiness.high_urgency.0.max_delay_seconds", "600"),
+						"on_call_readiness.high_interruption_level.0.max_delay_seconds", "600"),
 					resource.TestCheckResourceAttr("incident_policy.readiness",
 						"assignment_rules.reminder_due_date_offset_hours.#", "1"),
 					resource.TestCheckResourceAttr("incident_policy.readiness",
@@ -307,7 +307,7 @@ resource "incident_policy" "readiness" {
   {{ end }}
 
   on_call_readiness = {
-    high_urgency = [
+    high_interruption_level = [
       {
         method_types      = ["email"]
         max_delay_seconds = {{ .MaxDelaySeconds }}
