@@ -7,7 +7,9 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/hashicorp/terraform-plugin-testing/tfversion"
 	"github.com/samber/lo"
 
 	"github.com/incident-io/terraform-provider-incident/v7/internal/client"
@@ -322,6 +324,10 @@ func TestPolicyReadinessNamesFakeAPI(t *testing.T) {
 // TestPolicyReadinessImportFakeAPI imports a readiness policy. An import has no config to
 // take names from, so it uses the new ones: a config on the new names then plans no
 // change, and one on the old names makes a single in-place update to move state across.
+//
+// It imports with an import block rather than ImportState: an ImportStatePersist step runs
+// against the raw config, without the provider source the harness adds to other steps, and
+// OpenTofu then can't match the provider to the one the working directory was set up with.
 func TestPolicyReadinessImportFakeAPI(t *testing.T) {
 	for _, tc := range readinessConfigCases[:2] {
 		t.Run(tc.name, func(t *testing.T) {
@@ -334,43 +340,40 @@ func TestPolicyReadinessImportFakeAPI(t *testing.T) {
 				[]client.PolicyReadinessRuleV2{apiReadinessRule("email", 900)})
 
 			config := readinessConfig(tc.block)
-			isNewNames := tc.name == "new names only"
+			importConfig := config + fmt.Sprintf(`
+import {
+  to = incident_policy.test
+  id = %q
+}
+`, seeded.Id)
+
+			wantAction := plancheck.ResourceActionUpdate
+			if tc.name == "new names only" {
+				wantAction = plancheck.ResourceActionNoop
+			}
 
 			resource.Test(t, resource.TestCase{
 				IsUnitTest:               true,
 				ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+				TerraformVersionChecks: []tfversion.TerraformVersionCheck{
+					tfversion.SkipBelow(tfversion.Version1_5_0),
+				},
 				Steps: []resource.TestStep{
 					{
-						Config:             config,
-						ResourceName:       "incident_policy.test",
-						ImportState:        true,
-						ImportStateId:      seeded.Id,
-						ImportStatePersist: true,
-						ImportStateCheck: func(states []*terraform.InstanceState) error {
-							if len(states) != 1 {
-								return fmt.Errorf("got %d imported states, want 1", len(states))
-							}
-							attrs := states[0].Attributes
-							for _, name := range policyReadinessNames {
-								set := attrs["on_call_readiness."+name+".#"] == "1"
-								if want := strings.HasSuffix(name, "_interruption_level"); set != want {
-									return fmt.Errorf("imported on_call_readiness.%s set: %t, want %t", name, set, want)
-								}
-							}
-							if got := attrs["on_call_readiness.high_interruption_level.0.method_types.0"]; got != "phone" {
-								return fmt.Errorf("imported high rule method %q, want phone", got)
-							}
-							return nil
+						Config: importConfig,
+						ConfigPlanChecks: resource.ConfigPlanChecks{
+							PreApply: []plancheck.PlanCheck{
+								plancheck.ExpectResourceAction("incident_policy.test", wantAction),
+							},
 						},
+						Check: resource.ComposeAggregateTestCheckFunc(
+							checkReadinessNames(tc.wantNames),
+							resource.TestCheckResourceAttr("incident_policy.test", "id", seeded.Id),
+						),
 					},
 					{
-						Config:             config,
-						PlanOnly:           true,
-						ExpectNonEmptyPlan: !isNewNames,
-					},
-					{
-						Config: config,
-						Check:  checkReadinessNames(tc.wantNames),
+						Config:   config,
+						PlanOnly: true,
 					},
 				},
 			})
