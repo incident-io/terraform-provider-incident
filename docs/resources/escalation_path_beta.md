@@ -143,8 +143,8 @@ Optional:
 Optional:
 
 - `priority_one_of` (Set of String, Deprecated) Deprecated: priority on escalations has been replaced with escalation urgency. Use `urgency_one_of` instead.
-- `urgency_one_of` (Set of String) Escalation urgency ids, met when the escalation came in at one of them.
-- `working_hours_active` (String) The `id` of one of this escalation path's `working_hours`, met while those hours are active.
+- `urgency_one_of` (Set of String) Branch on escalation urgency. This condition will be met for escalations whose urgency ID is in this set.
+- `working_hours_active` (String) Branch on working hours. This condition will be met when the working hours this ID refers to are active.
 
 
 

@@ -275,7 +275,7 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 				Attributes: map[string]schema.Attribute{
 					"working_hours_active": schema.StringAttribute{
 						Computed:            true,
-						MarkdownDescription: "The `id` of one of this escalation path's `working_hours`, met while those hours are active.",
+						MarkdownDescription: workingHoursActiveDescription,
 					},
 					"priority_one_of": schema.SetAttribute{
 						Computed:            true,
@@ -284,7 +284,7 @@ func escalationPathBranchAttributeDataSource() schema.SingleNestedAttribute {
 					},
 					"urgency_one_of": schema.SetAttribute{
 						Computed:            true,
-						MarkdownDescription: "Escalation urgency ids, met when the escalation came in at one of them.",
+						MarkdownDescription: urgencyOneOfDescription,
 						ElementType:         types.StringType,
 					},
 				},
