@@ -1,12 +1,14 @@
 ## Unreleased
 
-- Deprecate notification urgency on `incident_policy`. Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and `low_urgency` in `on_call_readiness` have been deprecated. Configs that use them keep working unchanged. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/policy). (#723)
-  - Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with `low_interruption_level`. They take the same rules.
+## v7.14.0
+
 - Deprecate escalation priority and notification urgency on `incident_escalation_path` and `incident_escalation_path_template`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the docs for [`incident_escalation_path`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path) and [`incident_escalation_path_template`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path_template). (#712, #717)
   - Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created before the switch to escalation urgency will have a corresponding urgency with the same ID.
   - Replace (notification) `urgency` on targets with `interruption_level`. It accepts the same `high` / `low` values.
   - The above changes must be applied to each escalation path or template all at once, a path or template which mixes them will be rejected.
   - The `incident_escalation_path` and `incident_escalation_path_template` data sources set `urgency_one_of` for a path or template that branches on urgency, and set `interruption_level` on every target.
+- Deprecate notification urgency on `incident_policy`. Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and `low_urgency` in `on_call_readiness` have been deprecated. Configs that use them keep working unchanged. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/policy). (#723)
+  - Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with `low_interruption_level`. They take the same rules.
 
 ## v7.13.0
 
