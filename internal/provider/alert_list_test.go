@@ -140,6 +140,14 @@ func testAlertList(t *testing.T, tc alertListCase) {
 		assert.Equal(t, []url.Values{{"page_size": {"1"}}}, *queries)
 	})
 
+	t.Run("with no limit", func(t *testing.T) {
+		*queries = nil
+		results := listAlerts(ctx, t, r, "", "", 0, false)
+
+		assert.Equal(t, ids, lo.Map(results, func(r list.ListResult, _ int) string { return identityID(ctx, t, r.Identity) }))
+		assert.Equal(t, url.Values{"page_size": {"250"}}, (*queries)[0])
+	})
+
 	t.Run("filtered by kind and team", func(t *testing.T) {
 		*queries = nil
 		results := listAlerts(ctx, t, r, "team", "01B", 100, false)

@@ -52,8 +52,13 @@ func listAlertResults[T any](
 	return func(push func(list.ListResult) bool) {
 		var after *string
 		pushed := int64(0)
+		// A limit of zero or less sets no cap.
+		pageSize := int64(alertListPageSize)
+		if req.Limit > 0 {
+			pageSize = min(req.Limit, pageSize)
+		}
 		for {
-			items, next, err := fetch(min(req.Limit, alertListPageSize), after)
+			items, next, err := fetch(pageSize, after)
 			if err != nil {
 				var diags diag.Diagnostics
 				diags.AddError("Client Error", err.Error())
