@@ -131,6 +131,34 @@ func (i *IncidentCatalogEntryDataSource) Read(ctx context.Context, req datasourc
 		matchedEntry = &entry
 	}
 
+	// The API identifier parameter matches external_id and aliases; fall back to
+	// matching entry.Name across paginated results when no match is returned.
+	if matchedEntry == nil {
+		var after *string
+		for {
+			listRes, listErr := i.client.CatalogV3ListEntriesWithResponse(ctx, &client.CatalogV3ListEntriesParams{
+				CatalogTypeId: data.CatalogTypeID.ValueString(),
+				PageSize:      250,
+				After:         after,
+			})
+			if listErr != nil {
+				resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to list catalog entries, got error: %s", listErr))
+				return
+			}
+			for idx := range listRes.JSON200.CatalogEntries {
+				if listRes.JSON200.CatalogEntries[idx].Name == identifier {
+					entry := listRes.JSON200.CatalogEntries[idx]
+					matchedEntry = &entry
+					break
+				}
+			}
+			if matchedEntry != nil || len(listRes.JSON200.CatalogEntries) == 0 || listRes.JSON200.PaginationMeta.After == nil || *listRes.JSON200.PaginationMeta.After == "" {
+				break
+			}
+			after = listRes.JSON200.PaginationMeta.After
+		}
+	}
+
 	if matchedEntry == nil {
 		resp.Diagnostics.AddError(
 			"Catalog Entry Not Found",
