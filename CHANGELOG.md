@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Add the `incident_alert_rules` and `incident_alert_grouping_preference` list resources, so on Terraform 1.14 or later `terraform query -generate-config-out=<file>` writes a resource and an import block for each existing set of alert rules or grouping preference. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/list-resources/alert_rules) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/list-resources/alert_grouping_preference). (#720)
 - Add resource identity to `incident_alert_rules` and `incident_alert_grouping_preference`, so on Terraform 1.12 or later an `import` block can name one with `identity = { id = "..." }` as well as `id`. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules#import) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_grouping_preference#import). (#719)
 
 ## v7.14.0
