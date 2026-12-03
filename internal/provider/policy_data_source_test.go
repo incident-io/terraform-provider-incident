@@ -316,7 +316,7 @@ resource "incident_policy" "subject" {
   condition_groups = []
 
   on_call_readiness = {
-    high_urgency = [
+    high_interruption_level = [
       {
         method_types      = ["email"]
         max_delay_seconds = 300
