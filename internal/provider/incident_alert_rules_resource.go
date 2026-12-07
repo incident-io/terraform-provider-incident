@@ -22,6 +22,7 @@ var (
 	_ resource.ResourceWithImportState    = &IncidentAlertRulesResource{}
 	_ resource.ResourceWithValidateConfig = &IncidentAlertRulesResource{}
 	_ resource.ResourceWithModifyPlan     = &IncidentAlertRulesResource{}
+	_ resource.ResourceWithIdentity       = &IncidentAlertRulesResource{}
 )
 
 type IncidentAlertRulesResource struct {
@@ -56,6 +57,10 @@ create, update or delete a set, and this resource fails at apply with that messa
 		Attributes: attributes,
 		Blocks:     models.AlertRuleSetBlocks(),
 	}
+}
+
+func (r *IncidentAlertRulesResource) IdentitySchema(_ context.Context, _ resource.IdentitySchemaRequest, resp *resource.IdentitySchemaResponse) {
+	resp.IdentitySchema = idIdentitySchema
 }
 
 func (r *IncidentAlertRulesResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
@@ -152,6 +157,7 @@ func (r *IncidentAlertRulesResource) Create(ctx context.Context, req resource.Cr
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(set, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 func (r *IncidentAlertRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -173,6 +179,7 @@ func (r *IncidentAlertRulesResource) Read(ctx context.Context, req resource.Read
 
 	newState := models.AlertRuleSetResourceModel{}.FromAPI(*set, &state)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &newState)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 func (r *IncidentAlertRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -220,6 +227,7 @@ func (r *IncidentAlertRulesResource) Update(ctx context.Context, req resource.Up
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(set, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 // Delete removes team rules. The API empties required and default rules and unclaims them instead.
@@ -237,24 +245,30 @@ func (r *IncidentAlertRulesResource) Delete(ctx context.Context, req resource.De
 }
 
 func (r *IncidentAlertRulesResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	claimResourceOnImport(ctx, r.client, req.ID, &resp.Diagnostics,
+	id := importID(ctx, req, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	claimResourceOnImport(ctx, r.client, id, &resp.Diagnostics,
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRule, r.terraformVersion,
 		r.markImportedAsManaged)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	set, found := r.show(ctx, req.ID, resp.Diagnostics.AddError)
+	set, found := r.show(ctx, id, resp.Diagnostics.AddError)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 	if !found {
-		resp.Diagnostics.AddError("Alert Rules Not Found", fmt.Sprintf("No set of alert rules with ID %q exists.", req.ID))
+		resp.Diagnostics.AddError("Alert Rules Not Found", fmt.Sprintf("No set of alert rules with ID %q exists.", id))
 		return
 	}
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(*set, nil)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 // show reports a 404 as not found, so each caller decides what a missing set means.
