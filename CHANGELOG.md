@@ -2,6 +2,7 @@
 
 - Add the `incident_alert_rules` resource, which manages an organisation's required or default alert rules, or one team's. Import existing required and default rules to manage them: destroying one empties it and hands it back to the dashboard. See the [docs](https://github.com/incident-io/terraform-provider-incident/blob/v6/docs/resources/alert_rules.md). Backported from v7. (#726)
 - Add the `incident_alert_grouping_preference` resource, which manages the organisation's default alert grouping or one team's, including branches that group alerts differently by condition. See the [docs](https://github.com/incident-io/terraform-provider-incident/blob/v6/docs/resources/alert_grouping_preference.md). Backported from v7. (#727)
+- Add resource identity to `incident_alert_rules` and `incident_alert_grouping_preference`, so on Terraform 1.12 or later an `import` block can name one with `identity = { id = "..." }` as well as `id`. See the docs for [`incident_alert_rules`](https://github.com/incident-io/terraform-provider-incident/blob/v6/docs/resources/alert_rules.md#import) and [`incident_alert_grouping_preference`](https://github.com/incident-io/terraform-provider-incident/blob/v6/docs/resources/alert_grouping_preference.md#import). Backported from v7. (#732)
 
 ## v6.13.2
 
