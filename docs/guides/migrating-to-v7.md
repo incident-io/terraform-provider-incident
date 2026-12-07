@@ -31,6 +31,9 @@ One question, and for most configurations the answer is the end of it.
   configuration has to be rewritten, because `rotations`, `path` and `template`
   are no longer attributes these resources have. See
   [Moving off the v6 schemas](#moving-off-the-v6-schemas).
+- **Your configuration was written for 5.x.** It uses the v6 schemas too, so the
+  rewrite is the same, but upgrade to the latest 6.x first. See
+  [Coming from 5.x](#coming-from-5x).
 - **Both**, which is normal if you adopted the beta resources for new
   configuration and left the rest alone. Do each for the resources it applies
   to; they do not interact.
@@ -138,6 +141,43 @@ addressed by their new names yet.
 If you would rather separate the two, there is a route that does the rewrite on
 v6.13 and the upgrade afterwards: [see below](#doing-the-rewrite-on-v613-first).
 
+### Coming from 5.x
+
+Upgrade to the latest 6.x release first (`~> 6.13`), and get to an empty plan
+there. 6.0 asks for Terraform 1.14 and nothing else, but 6.x models attributes
+5.x had no way to express, and a configuration written for 5.x is silent about
+them. Silence means unset, so a plan that was empty on 5.x proposes clearing
+what incident.io holds: `fixed_team_id` on `incident_alert_source`, and
+`incident_config.incident_template` on `incident_alert_route`. Write the values
+the plan shows into your configuration:
+
+```terraform
+resource "incident_alert_source" "support_desk" {
+  # ...
+  fixed_team_id = "01FCNDV6P870EA6S7TK1DSYDG0"
+}
+
+resource "incident_alert_route" "production" {
+  # ...
+  incident_config = {
+    # ...
+    incident_template = {
+      value = {
+        literal = "01GW2G3V0S59R238FAHPDS1R66"
+      }
+    }
+  }
+}
+```
+
+From there, follow the rest of this guide as written: the rewrite from a
+configuration that started on 5.x is the same.
+
+`grouping_config.default.ai_instructions` on `incident_alert_route` is the same
+case, added in v7.11 rather than 6.x: a route whose grouping instructions were
+set in the dashboard plans to clear them on v7, whichever version the
+configuration was written for. Write them into your configuration the same way.
+
 ### Before you start
 
 1. Get to an empty plan on v6. A migration is verified by a plan that reports no
@@ -160,7 +200,10 @@ everything attached to it. Stop and find out why rather than applying it.
 
 The IDs to import by, all of which are in the state you already have:
 `terraform state show incident_schedule.platform` on v6 prints the schedule's
-`id` and the `id` of each of its rotations.
+`id` and the `id` of each of its rotations. Collect them before you upgrade: on
+v7, `terraform state show` reads state through the new schema, which has no
+`rotations`. They are also in the backup from step 2, under each schedule's
+`rotations`.
 
 | What you are importing | ID to use |
 | --- | --- |
@@ -259,8 +302,9 @@ resource "incident_schedule_rotation" "primary" {
 # The rotation is the one thing that needs claiming: it was part of the schedule
 # in v6 and is its own resource now, so there is no state under this address to
 # carry over. A rotation is identified by its schedule as well as itself, and its
-# own ID is the one the old configuration chose - "primary", here - because the
-# old resource sent it.
+# own ID is the one the old resource held for it: the one the old configuration
+# chose - "primary", here - or one incident.io generated, if the configuration
+# was exported from the dashboard.
 import {
   to = incident_schedule_rotation.primary
   id = "01ABC123DEF456GHI789JKL:primary"
@@ -284,11 +328,16 @@ limit on branching is gone. A path too deep to write before can be written now.
 - `if_else.conditions`, which was a raw engine condition, becomes `branch.if`:
   one attribute per thing an escalation can be tested on.
 - A `repeat` node becomes a `loop`, which names the node to go `back_to`.
+- A target's `urgency` becomes `interruption_level`, with the same `high` and
+  `low`. `urgency` is still accepted, deprecated, but the refresh reads
+  `interruption_level`, so keeping it plans a change, and the provider wants it
+  changed on every target of a path at once.
+- A node has no `type`, `if_else` or `repeat` any more. Drop them, including
+  where your configuration sets them to `null`.
 - `working_hours`, `repeat_config` and `team_ids` are unchanged.
 
 Three things to expect in the first plan. Two you can avoid, as the example below
-does; the third you cannot, and it is the one case in this guide where the first
-plan after an upgrade is not empty.
+does. The third you can avoid only if your v6 configuration named every node.
 
 The API does not store sequence names, so the refresh names them: the sequence
 the path starts with is `main`, and the sequences a branch leads to are
@@ -303,16 +352,22 @@ changes how the level pages: with `first`, the first person to acknowledge
 cancels everyone else's escalation on that level. Write `ack_mode = "all"` on
 every level whose behaviour you mean to keep.
 
-~> **Expect an update on the path itself, and read it before applying.** A node
-id is now derived from the node's position, and only ids in that form are treated
-as derived when the path is read back. v6 minted a random id for every node your
-configuration did not name, and those are what your escalation path holds, so
-they read back as ids you wrote against a configuration that never wrote one -
-and the plan proposes rewriting them. It changes nothing about how the path
-escalates: the levels, targets, conditions and working hours are untouched, and
-the nodes you *did* name keep their names, so a `loop` still finds what it loops
-back to. Apply it once and it settles. What to check before you do is that the
-plan touches ids and nothing else.
+~> **Expect an update to node ids if your v6 configuration left nodes unnamed,
+and read it before applying.** A node id is now derived from the node's
+position, and only ids in that form are treated as derived when the path is read
+back. v6 minted a random id for every node your configuration did not name, and
+those are what your escalation path holds, so they read back as ids you wrote
+against a configuration that never wrote one - and the plan proposes rewriting
+them. It changes nothing about how the path escalates: the levels, targets,
+conditions and working hours are untouched, and the nodes you *did* name keep
+their names, so a `loop` still finds what it loops back to. Apply it once and it
+settles. What to check before you do is that the plan touches ids and nothing
+else.
+
+A configuration that names every node, as one exported from the dashboard does,
+reads back exactly as written and plans no update. Keep every id your
+configuration already has - removing one plans `id -> null` - and leave ids off
+only the nodes that never had one and the nodes you add.
 
 ```terraform
 # Before: a branch holds the nodes that follow it, nested under then_path and
@@ -409,18 +464,18 @@ resource "incident_escalation_path" "urgent_support" {
   # that is an update to your own state, not a change to the path.
   #
   # The first plan will still propose an update, for the node ids v6 minted for
-  # the nodes it wasn't told the names of. That one can't be written around: apply
-  # it once and it settles. See the guide.
+  # the nodes it wasn't told the names of: apply it once and it settles. A config
+  # that named every node plans no such update. See the guide.
   start = "main"
 
   sequences = {
     main = {
       nodes = [
         {
-          # Keep an id on the nodes something loops back to, and leave it off the
-          # rest: an unnamed node gets one derived from its position, which is
-          # stable across applies. A node your v6 config named keeps its name, so
-          # this is the id a loop can still rely on after the upgrade.
+          # Keep every id your v6 config gave a node: removing one plans it away.
+          # Leave it off the nodes that had none and the nodes you add: an
+          # unnamed node gets one derived from its position, which is stable
+          # across applies. A loop can rely on a name kept from v6.
           id = "start"
           branch = {
             # The raw engine condition becomes one attribute per thing an
@@ -440,7 +495,10 @@ resource "incident_escalation_path" "urgent_support" {
     main_then = {
       nodes = [
         {
+          # type, if_else and repeat are gone from nodes.
           level = {
+            # urgency is now interruption_level, with the same values. Change
+            # every target on the path at once.
             targets = [{
               type               = "user"
               id                 = data.incident_user.on_call.id
@@ -510,22 +568,39 @@ everything else.
 
 - `template.title`, `template.description` and `template.is_private` move to the
   top level of the source, and `template.visible_to_teams` becomes
-  `visible_to_teams`.
+  `visible_to_teams`. The refresh reads a list of teams back as
+  `values = [...]` rather than v6's `array_value`, so write it that way.
 - Each entry of `template.attributes` becomes an
   `incident_alert_source_attribute` resource. The binding's value keeps its
   shape, and `merge_strategy` comes with it.
-- `template.expressions` becomes `expression` and `named_expression` blocks, on
-  whichever resource uses the expression. One feeding a single attribute belongs
-  on that attribute's resource.
+- The entry binding the Priority attribute is the exception. Priority is the
+  source's own `priority` now, such as `priority = { value_literal = "<priority id>" }`
+  for a fixed one, and not an attribute resource: importing it as one fails with
+  `Cannot import non-existent remote object`. `priority` has no
+  `merge_strategy`, so drop it.
+- `template.expressions` becomes `named_expression` blocks, on whichever
+  resource uses the expression. One feeding a single attribute belongs on that
+  attribute's resource, and the binding that read it through
+  `value = { reference = "expressions[\"team\"]" }` names it with
+  `expression_ref = "team"` instead. That is the shape the import reads back:
+  write an unnamed `expression` block instead and the first plan rewrites it.
+- Within an expression, `reference` becomes `name`, `root_reference` becomes
+  `start_from`, and `label` is unchanged. Each entry of `operations` becomes an
+  `operation` block without `operation_type`. In a `parse`, `source` becomes
+  `function` and `returns.type` becomes `as`. `returns.array` becomes `array`:
+  leave it out unless it is `true`, because the refresh reads `false` as unset.
 - The source's own options - `source_type`, `jira_options`,
   `http_custom_options`, `rate_limit_sharding`, `filter_condition_groups`,
   `fixed_team_id`, the auto-resolve settings - are unchanged.
 
-`title` and `description` are read back from the API in its spelling of the
-document rather than yours - equivalent JSON, different bytes - so expect the
-first plan to ask to rewrite both. Applying it writes what your configuration
-already says, and it settles. Let the read tell you the canonical form rather
-than hand-copying a JSON literal across.
+The refresh reads `title` and `description` back as the `{{ }}` template the
+stored document spells, such as `"{{title}}"` and `"{{description}}"` for a
+source that passes the alert's own through, or as the document itself where no
+template can spell it. Write what the read gives and the first plan has nothing
+to rewrite. Write it any other way, such as the `jsonencode`d document v6 took,
+and the first plan asks to rewrite it: applying that writes what your
+configuration already says, and it settles. The plan shows the form the read
+gives, so copy it from there rather than working it out.
 
 ```terraform
 # Before: the source and every attribute it populates are declared together,
@@ -604,9 +679,10 @@ resource "incident_alert_source" "prometheus" {
 
   is_private = false
 
-  # template.expressions becomes expression and named_expression blocks, and
-  # template.visible_to_teams becomes visible_to_teams. An expression feeding a
-  # single attribute belongs on that attribute's resource.
+  # A Priority binding becomes priority = { value_literal = "..." } here, with no
+  # merge_strategy. template.visible_to_teams becomes visible_to_teams, with a
+  # list of teams as values. template.expressions becomes named_expression
+  # blocks on the resource that uses each one.
 }
 
 # Each entry of template.attributes becomes one of these. The binding's value
@@ -683,12 +759,16 @@ following https://registry.terraform.io/providers/incident-io/incident/latest/do
 - Rewrite each incident_schedule as a schedule plus one
   incident_schedule_rotation per rotation, each incident_escalation_path's path
   as sequences, and each incident_alert_source's template.attributes as one
-  incident_alert_source_attribute apiece.
+  incident_alert_source_attribute apiece, except Priority, which becomes the
+  source's priority.
+- Leave resources already on the _beta names as they are: they need no import
+  and no rewrite.
 - Keep every resource at the address it already has. Add an import block only
   for the resources that are new addresses: the rotations and the alert source
   attributes, with IDs taken from the existing state.
-- Write out ack_mode on every escalation path level, keeping the behaviour the
-  v6 default gave it.
+- Keep ack_mode wherever an escalation path level sets it, and write
+  ack_mode = "all" on every level that leaves it out, which is what the v6
+  default gave it.
 - Do not remove or reword anything else, and do not run terraform apply.
 ```
 
@@ -715,9 +795,9 @@ back to `~> 6.13` while you write it.
 
 **The plan wants to create a resource I am importing.** The `import` block's
 `to` address does not match the resource it is meant to claim, or the ID is
-wrong. Compare both against `terraform state show` on the old resource - a
-rotation's ID is the one your v6 configuration chose, not an ID incident.io
-generated.
+wrong. Compare both against the old resource's state - a rotation's ID is the
+`id` your v6 state holds for it: the one your configuration chose, or one
+incident.io generated if your configuration was exported from the dashboard.
 
 **The plan wants to replace, not move.** The `moved` block's `to` address does
 not match what you renamed the resource to. The two have to agree exactly,
@@ -736,22 +816,26 @@ and they are easier to tell apart from a migration problem when they are not
 happening at the same time.
 
 **A plan asking to rewrite a title or description you have not touched.** Expected
-once, on an alert source: the API returns its own spelling of the document. Apply
-it and it settles. A plan that asks again after applying is a bug - please report
-it.
+once, on an alert source whose configuration spells it differently from the
+read, [covered above](#alert-sources). Apply it and it settles. A plan that asks
+again after applying is a bug - please report it.
 
-**A plan asking to rewrite an escalation path's node ids.** Expected once, and
-covered above: v6 minted those ids, and they are not the form this resource
-derives. Applying it changes no behaviour.
+**A plan asking to rewrite an escalation path's node ids.** Expected once, for
+nodes your v6 configuration did not name, and covered above: v6 minted those
+ids, and they are not the form this resource derives. Applying it changes no
+behaviour. A plan setting an id to `null` is different: your configuration has
+dropped an id it had, so put it back.
 
 **`Failed to marshal state to json: unsupported attribute "path"`**, or the same
 for `rotations` or `template`. `terraform show -json` renders state against the
 provider's current schema, and until the first apply rewrites it your state still
 holds the attribute the old schema had. `terraform plan` and `terraform apply`
 are unaffected - it is only the JSON rendering that fails - so the fix is to
-apply the migration. It is worth knowing about if your pipeline reads plans as
-JSON, because that is the step that breaks between upgrading the provider and
-applying.
+apply the migration. If the plan is already empty, there is nothing for an
+apply to do: `terraform apply -refresh-only` rewrites the state without
+changing anything in incident.io. It is worth knowing about if your pipeline
+reads plans as JSON, because that is the step that breaks between upgrading the
+provider and applying.
 
 ## Rolling back
 
