@@ -82,15 +82,18 @@ func (a betaAlias) oldName() string {
 // old name, or empty for the resource's own registration. The framework raises it once per
 // resource instance in the plan, so it says what to do rather than only that something is
 // wrong.
+//
+// It is one string per type, so the moved block names the instance with a placeholder.
 func (a betaAlias) deprecationMessage() string {
 	if !a.isAlias() {
 		return ""
 	}
 
 	return fmt.Sprintf(
-		"`%s` was renamed to `%s` in v7.0 and will be removed in v8.0. Both names manage the "+
-			"same object, so renaming it plans no change:\n\nmoved {\n  from = %s.%s\n  to   = %s.%s\n}",
-		a.oldName(), a.renamedTo, a.oldName(), a.example, a.renamedTo, a.example,
+		"`%[1]s` was renamed to `%[2]s` in v7.0 and will be removed in v8.0. Both names manage "+
+			"the same object, so renaming it plans no change. Replace <name> with this "+
+			"resource's own name:\n\nmoved {\n  from = %[1]s.<name>\n  to   = %[2]s.<name>\n}",
+		a.oldName(), a.renamedTo,
 	)
 }
 
