@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Fix the deprecation warning on each `_beta` resource, which showed a `moved` block with a fixed example name that users pasted as their own. It now uses a `<name>` placeholder to replace with the resource's name. (#735)
+- Fix the deprecation warning on `incident_schedule_beta`, `incident_schedule_rotation_beta`, `incident_escalation_path_beta`, `incident_alert_source_beta` and `incident_alert_source_attribute_beta`. Its `moved` block named an example resource rather than yours, so pasting it planned a destroy and a create instead of a rename; it now names `<name>` for you to replace. (#735)
 
 ## v7.14.0
 
