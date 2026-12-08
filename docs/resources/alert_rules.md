@@ -165,7 +165,7 @@ Required:
 Optional:
 
 - `branch` (Block List) One or two branches: an if branch, and optionally an else branch with no condition groups (see [below for nested schema](#nestedblock--block--branch))
-- `enabled` (Boolean) Whether the block is evaluated. Disabled blocks are kept but skipped. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
+- `enabled` (Boolean) Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
 - `message_template` (Attributes) The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template. (see [below for nested schema](#nestedatt--block--message_template))
 
 <a id="nestedblock--block--branch"></a>
