@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fix the deprecation warning on each `_beta` resource, which showed a `moved` block with a fixed example name that users pasted as their own. It now uses a `<name>` placeholder to replace with the resource's name. (#735)
+
 ## v7.14.0
 
 - Deprecate escalation priority and notification urgency on `incident_escalation_path` and `incident_escalation_path_template`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the docs for [`incident_escalation_path`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path) and [`incident_escalation_path_template`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path_template). (#712, #717)
