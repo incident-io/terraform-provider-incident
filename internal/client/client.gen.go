@@ -16062,7 +16062,7 @@ type AlertRuleActionV3 struct {
 
 	// Escalate Page escalation paths or users about the alert. Set escalation_paths, users, or both.
 	//
-	// Example: {"auto_cancel":true,"escalation_paths":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"grace_period_seconds":120,"mode":"on_each_new_alert","urgency":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"users":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}
+	// Example: {"auto_cancel":true,"escalation_paths":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"grace_period_seconds":120,"is_private":false,"mode":"on_each_new_alert","urgency":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"users":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}
 	Escalate *AlertRuleEscalateActionV3 `json:"escalate,omitempty"`
 
 	// Id Identifier for this action, unique within the set. The server assigns one when it is omitted.
@@ -16185,7 +16185,7 @@ type AlertRuleCreateIncidentActionV3 struct {
 
 // AlertRuleEscalateActionV3 Page escalation paths or users about the alert. Set escalation_paths, users, or both.
 //
-// Example: {"auto_cancel":true,"escalation_paths":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"grace_period_seconds":120,"mode":"on_each_new_alert","urgency":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"users":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}
+// Example: {"auto_cancel":true,"escalation_paths":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"grace_period_seconds":120,"is_private":false,"mode":"on_each_new_alert","urgency":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}},"users":{"array_value":[{"literal":"SEV123","reference":"incident.severity"}],"value":{"literal":"SEV123","reference":"incident.severity"}}}
 type AlertRuleEscalateActionV3 struct {
 	// AutoCancel Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
 	//
@@ -16199,6 +16199,11 @@ type AlertRuleEscalateActionV3 struct {
 	//
 	// Example: 120
 	GracePeriodSeconds *int32 `json:"grace_period_seconds,omitempty"`
+
+	// IsPrivate Page privately. A private escalation notifies only private Slack channels, and only the people it pages and people who can see its private incident can see it. A private alert makes it private anyway. A later escalation linked to a public incident is public. Omit it on update to keep the current value. Defaults to false.
+	//
+	// Example: false
+	IsPrivate *bool `json:"is_private,omitempty"`
 
 	// Mode How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert.
 	//

@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Add `is_private` to `escalate` actions on `incident_alert_rules`, to page privately. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#720)
 - Remove `investigate` from the `type` values of an action on `incident_alert_rules`. The API no longer accepts it, so a config that names it now fails at plan rather than at apply: remove the action. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#720)
 - Add `enabled` to `block` on `incident_alert_rules`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#720)
 - Add the `incident_alert_rules` and `incident_alert_grouping_preference` list resources, so on Terraform 1.14 or later `terraform query -generate-config-out=<file>` writes a resource and an import block for each existing set of alert rules or grouping preference. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/list-resources/alert_rules) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/list-resources/alert_grouping_preference). (#720)

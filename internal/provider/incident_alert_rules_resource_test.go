@@ -273,3 +273,103 @@ resource "incident_alert_rules" "test" {
 		Blocks:       blocks,
 	})
 }
+
+// TestAccIncidentAlertRulesEscalatePrivate checks is_private on an escalate action is set as
+// configured, and that removing it from the config plans it back to false.
+func TestAccIncidentAlertRulesEscalatePrivate(t *testing.T) {
+	if os.Getenv("TF_ACC_ALERT_RULES") == "" {
+		t.Skip("No TF_ACC_ALERT_RULES environment variable set, skipping")
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig("true"),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "true"),
+			},
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig(""),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(alertRulesAddress, plancheck.ResourceActionUpdate),
+					},
+				},
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "false"),
+			},
+			{
+				RefreshState: true,
+				PlanOnly:     true,
+				RefreshPlanChecks: resource.RefreshPlanChecks{
+					PostRefresh: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+			},
+		},
+	})
+}
+
+// testAccIncidentAlertRulesEscalateConfig leaves is_private out of the config when it is empty.
+func testAccIncidentAlertRulesEscalateConfig(isPrivate string) string {
+	return testRunTemplate("incident_alert_rules_escalate", escalationPathAcceptanceTarget+`
+resource "incident_escalation_path" "test" {
+  name     = {{ stableSuffix "acc-alert-rules-escalate-path" | quote }}
+  start    = "main"
+  team_ids = []
+
+  sequences = {
+    main = {
+      nodes = [{
+        level = {
+          targets             = [{ type = "schedule", id = incident_schedule.target.id, urgency = "high" }]
+          time_to_ack_seconds = 300
+        }
+      }]
+    }
+  }
+}
+
+data "incident_catalog_type" "team" {
+  name = {{ .TeamTypeName | quote }}
+}
+
+resource "incident_catalog_entry" "team" {
+  catalog_type_id    = data.incident_catalog_type.team.id
+  external_id        = {{ .TeamName | quote }}
+  name               = {{ .TeamName | quote }}
+  attribute_values   = []
+  managed_attributes = []
+}
+
+resource "incident_alert_rules" "test" {
+  kind    = "team"
+  team_id = incident_catalog_entry.team.id
+
+  block {
+    id = "page"
+
+    branch {
+      id = "always"
+      actions = [{
+        id   = "page-path"
+        type = "escalate"
+        escalate = {
+          escalation_paths = { values = [incident_escalation_path.test.id] }
+{{- with .IsPrivate }}
+          is_private       = {{ . }}
+{{- end }}
+        }
+      }]
+    }
+  }
+}
+`, struct {
+		TeamTypeName string
+		TeamName     string
+		IsPrivate    string
+	}{
+		TeamTypeName: teamTypeName(),
+		TeamName:     StableSuffix("tf-acceptance-test-alert-rules-escalate-team"),
+		IsPrivate:    isPrivate,
+	})
+}
