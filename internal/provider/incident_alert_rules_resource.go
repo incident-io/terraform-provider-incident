@@ -22,6 +22,7 @@ var (
 	_ resource.ResourceWithImportState    = &IncidentAlertRulesResource{}
 	_ resource.ResourceWithValidateConfig = &IncidentAlertRulesResource{}
 	_ resource.ResourceWithModifyPlan     = &IncidentAlertRulesResource{}
+	_ resource.ResourceWithIdentity       = &IncidentAlertRulesResource{}
 )
 
 type IncidentAlertRulesResource struct {
@@ -58,6 +59,10 @@ create, update or delete a set, and this resource fails at apply with that messa
 	}
 }
 
+func (r *IncidentAlertRulesResource) IdentitySchema(_ context.Context, _ resource.IdentitySchemaRequest, resp *resource.IdentitySchemaResponse) {
+	resp.IdentitySchema = idIdentitySchema
+}
+
 func (r *IncidentAlertRulesResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	var data models.AlertRuleSetResourceModel
 
@@ -69,10 +74,15 @@ func (r *IncidentAlertRulesResource) ValidateConfig(ctx context.Context, req res
 	models.ValidateAlertRuleSet(data, &resp.Diagnostics)
 }
 
-// ModifyPlan refuses at plan what the API would refuse at apply: a new kind, or a second
-// required, default or team set.
+// ModifyPlan plans each block's enabled, and refuses at plan what the API would refuse at
+// apply: a new kind, or a second required, default or team set.
 func (r *IncidentAlertRulesResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
+		return
+	}
+
+	planBlockEnabled(ctx, req, resp)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -119,6 +129,46 @@ func (r *IncidentAlertRulesResource) ModifyPlan(ctx context.Context, req resourc
 	}
 }
 
+// planBlockEnabled plans enabled where the config leaves it out: the prior state's value for a
+// block of the same id, and true for a new block. Matching by index would misplace it on a reorder.
+func planBlockEnabled(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	var planned types.List
+	var prior []models.AlertRuleBlockModel
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("block"), &planned)...)
+	if !req.State.Raw.IsNull() {
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("block"), &prior)...)
+	}
+	if resp.Diagnostics.HasError() || planned.IsUnknown() {
+		return
+	}
+
+	priorEnabled := map[string]types.Bool{}
+	for _, block := range prior {
+		priorEnabled[block.ID.ValueString()] = block.Enabled
+	}
+
+	for idx := range planned.Elements() {
+		at := path.Root("block").AtListIndex(idx)
+		var configured types.Bool
+		var id types.String
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, at.AtName("enabled"), &configured)...)
+		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, at.AtName("id"), &id)...)
+		if resp.Diagnostics.HasError() || !configured.IsNull() || id.IsUnknown() {
+			continue
+		}
+
+		enabled, inState := priorEnabled[id.ValueString()]
+		if !inState {
+			enabled = types.BoolValue(true)
+		}
+		// State written before blocks had enabled holds null, so leave it unknown for the API to fill.
+		if enabled.IsNull() {
+			continue
+		}
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, at.AtName("enabled"), enabled)...)
+	}
+}
+
 func (r *IncidentAlertRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan models.AlertRuleSetResourceModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
@@ -152,6 +202,7 @@ func (r *IncidentAlertRulesResource) Create(ctx context.Context, req resource.Cr
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(set, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 func (r *IncidentAlertRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -173,6 +224,7 @@ func (r *IncidentAlertRulesResource) Read(ctx context.Context, req resource.Read
 
 	newState := models.AlertRuleSetResourceModel{}.FromAPI(*set, &state)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &newState)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 func (r *IncidentAlertRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -220,6 +272,7 @@ func (r *IncidentAlertRulesResource) Update(ctx context.Context, req resource.Up
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(set, &plan)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 // Delete removes team rules. The API empties required and default rules and unclaims them instead.
@@ -237,24 +290,30 @@ func (r *IncidentAlertRulesResource) Delete(ctx context.Context, req resource.De
 }
 
 func (r *IncidentAlertRulesResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	claimResourceOnImport(ctx, r.client, req.ID, &resp.Diagnostics,
+	id := importID(ctx, req, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	claimResourceOnImport(ctx, r.client, id, &resp.Diagnostics,
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertRule, r.terraformVersion,
 		r.markImportedAsManaged)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
-	set, found := r.show(ctx, req.ID, resp.Diagnostics.AddError)
+	set, found := r.show(ctx, id, resp.Diagnostics.AddError)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 	if !found {
-		resp.Diagnostics.AddError("Alert Rules Not Found", fmt.Sprintf("No set of alert rules with ID %q exists.", req.ID))
+		resp.Diagnostics.AddError("Alert Rules Not Found", fmt.Sprintf("No set of alert rules with ID %q exists.", id))
 		return
 	}
 
 	state := models.AlertRuleSetResourceModel{}.FromAPI(*set, nil)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), set.Id)...)
 }
 
 // show reports a 404 as not found, so each caller decides what a missing set means.

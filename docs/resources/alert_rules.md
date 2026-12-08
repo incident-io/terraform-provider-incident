@@ -118,11 +118,18 @@ resource "incident_alert_rules" "required" {
   kind = "required"
 
   block {
-    id = "investigate"
+    id = "post-every-alert"
 
     branch {
-      id      = "always"
-      actions = [{ id = "start-investigation", type = "investigate" }]
+      id = "always"
+      actions = [{
+        id   = "post-to-alerts-channel"
+        type = "post_slack"
+        post_slack = {
+          channels = { values = ["C07654321"] }
+          mode     = "per_alert"
+        }
+      }]
     }
   }
 }
@@ -137,7 +144,7 @@ resource "incident_alert_rules" "required" {
 
 ### Optional
 
-- `block` (Block List) The blocks of rules, in order. Every block runs for an alert. (see [below for nested schema](#nestedblock--block))
+- `block` (Block List) The blocks of rules, in order. Every enabled block runs for an alert. (see [below for nested schema](#nestedblock--block))
 - `message_template` (Attributes) The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message. (see [below for nested schema](#nestedatt--message_template))
 - `named_expression` (Block List) An expression this resource owns, addressed by name. (see [below for nested schema](#nestedblock--named_expression))
 - `team_id` (String) The catalog entry ID of the team, set only for team rules, and required for them.
@@ -158,6 +165,7 @@ Required:
 Optional:
 
 - `branch` (Block List) One or two branches: an if branch, and optionally an else branch with no condition groups (see [below for nested schema](#nestedblock--block--branch))
+- `enabled` (Boolean) Whether the block runs. A disabled block is kept, but never matches an alert. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
 - `message_template` (Attributes) The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template. (see [below for nested schema](#nestedatt--block--message_template))
 
 <a id="nestedblock--block--branch"></a>
@@ -178,7 +186,7 @@ Optional:
 
 Required:
 
-- `type` (String) Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+- `type` (String) Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
 
 Optional:
 
@@ -269,6 +277,7 @@ Optional:
 - `auto_cancel` (Boolean) Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
 - `escalation_paths` (Attributes) The escalation paths to page: escalation path IDs in `values`, or an `expression_ref` that finds them, such as from the alert's team. (see [below for nested schema](#nestedatt--block--branch--actions--escalate--escalation_paths))
 - `grace_period_seconds` (Number) How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on_each_new_alert. Allowed with on_priority_increase, which ignores it.
+- `is_private` (Boolean) Page privately. A private escalation notifies only private Slack channels, and only the people it pages and people who can see its private incident can see it. A private alert makes it private anyway. A later escalation linked to a public incident is public. Omit it on update to keep the current value. Defaults to false.
 - `mode` (String) How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert. Possible values are: `on_priority_increase`, `on_each_new_alert`.
 - `urgency` (Attributes) The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency. (see [below for nested schema](#nestedatt--block--branch--actions--escalate--urgency))
 - `users` (Attributes) The users to page: user IDs in `values`, or a reference. (see [below for nested schema](#nestedatt--block--branch--actions--escalate--users))
@@ -473,7 +482,7 @@ Optional:
 
 Required:
 
-- `type` (String) Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+- `type` (String) Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
 
 Optional:
 
@@ -564,6 +573,7 @@ Optional:
 - `auto_cancel` (Boolean) Cancel the escalation when the alert resolves, or when every alert in its group resolves. Defaults to false.
 - `escalation_paths` (Attributes) The escalation paths to page: escalation path IDs in `values`, or an `expression_ref` that finds them, such as from the alert's team. (see [below for nested schema](#nestedatt--block--branch--branch--actions--escalate--escalation_paths))
 - `grace_period_seconds` (Number) How long an alert that joins a group with a live page waits before it pages. 0, the default, pages at once. Only used with on_each_new_alert. Allowed with on_priority_increase, which ignores it.
+- `is_private` (Boolean) Page privately. A private escalation notifies only private Slack channels, and only the people it pages and people who can see its private incident can see it. A private alert makes it private anyway. A later escalation linked to a public incident is public. Omit it on update to keep the current value. Defaults to false.
 - `mode` (String) How an alert that joins a group pages. on_each_new_alert pages for every alert. on_priority_increase pages a target only when the alert's priority is above every live page the group already has to that target. Defaults to on_each_new_alert. Possible values are: `on_priority_increase`, `on_each_new_alert`.
 - `urgency` (Attributes) The urgency to page at: the ID of an escalation urgency catalog entry, or a reference. Leave it out to page at the alert priority's default urgency. (see [below for nested schema](#nestedatt--block--branch--branch--actions--escalate--urgency))
 - `users` (Attributes) The users to page: user IDs in `values`, or a reference. (see [below for nested schema](#nestedatt--block--branch--branch--actions--escalate--users))
@@ -1755,6 +1765,24 @@ Optional:
 ## Import
 
 Import is supported using an [`import` block](https://developer.hashicorp.com/terraform/language/import) or the [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import):
+
+The [`import` block](https://developer.hashicorp.com/terraform/language/import) can be used with the `identity` attribute, for example:
+
+```terraform
+# Import a set of alert rules by its identity, on Terraform 1.12 or later. Replace the ID
+# with a real ID from your incident.io organization.
+import {
+  to       = incident_alert_rules.example
+  identity = { id = "01ABC123DEF456GHI789JKL" }
+}
+```
+
+<!-- schema generated by tfplugindocs -->
+### Identity Schema
+
+#### Required
+
+- `id` (String) The ID of this resource.
 
 The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
 

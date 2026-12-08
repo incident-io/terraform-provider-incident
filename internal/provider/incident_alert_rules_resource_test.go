@@ -6,7 +6,10 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/statecheck"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
 const alertRulesAddress = "incident_alert_rules.test"
@@ -37,6 +40,9 @@ func TestAccIncidentAlertRulesResource(t *testing.T) {
 					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.1.post_slack.channel_visibility", "private"),
 					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.branch.0.id", "has-description"),
 				),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectIdentityValueMatchesState(alertRulesAddress, tfjsonpath.New("id")),
+				},
 			},
 			// Refresh and ensure there's no perpetual diff.
 			{
@@ -52,6 +58,11 @@ func TestAccIncidentAlertRulesResource(t *testing.T) {
 				ResourceName:      alertRulesAddress,
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+			{
+				ResourceName:    alertRulesAddress,
+				ImportState:     true,
+				ImportStateKind: resource.ImportBlockWithResourceIdentity,
 			},
 			// Changing a condition and an action is an update in place, and writes the next version.
 			{
@@ -158,5 +169,193 @@ resource "incident_alert_rules" "test" {
 		Subject:           subject,
 		AutoDecline:       autoDecline,
 		MessageTemplateID: messageTemplateID,
+	})
+}
+
+// TestAccIncidentAlertRulesBlockEnabled checks a block keeps its enabled by id when the config
+// leaves it out, across a reorder and an insert, and that a toggle is planned as configured.
+func TestAccIncidentAlertRulesBlockEnabled(t *testing.T) {
+	if os.Getenv("TF_ACC_ALERT_RULES") == "" {
+		t.Skip("No TF_ACC_ALERT_RULES environment variable set, skipping")
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccIncidentAlertRulesEnabledConfig(alertRulesBlock{"a", ""}, alertRulesBlock{"b", "false"}),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.enabled", "true"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.1.enabled", "false"),
+				),
+			},
+			// Reordered, and with enabled removed from b, each block keeps its value.
+			{
+				Config: testAccIncidentAlertRulesEnabledConfig(alertRulesBlock{"b", ""}, alertRulesBlock{"a", ""}),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.id", "b"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.enabled", "false"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.1.id", "a"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.1.enabled", "true"),
+				),
+			},
+			{
+				Config: testAccIncidentAlertRulesEnabledConfig(
+					alertRulesBlock{"b", ""}, alertRulesBlock{"new", ""}, alertRulesBlock{"a", ""}),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.enabled", "false"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.1.enabled", "true"),
+					resource.TestCheckResourceAttr(alertRulesAddress, "block.2.enabled", "true"),
+				),
+			},
+			{
+				Config: testAccIncidentAlertRulesEnabledConfig(alertRulesBlock{"a", "false"}),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.enabled", "false"),
+			},
+			{
+				Config: testAccIncidentAlertRulesEnabledConfig(alertRulesBlock{"a", "true"}),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.enabled", "true"),
+			},
+			{
+				RefreshState: true,
+				PlanOnly:     true,
+				RefreshPlanChecks: resource.RefreshPlanChecks{
+					PostRefresh: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+			},
+		},
+	})
+}
+
+// TestAccIncidentAlertRulesEscalatePrivate checks an escalate action pages privately when set,
+// and that removing is_private plans it back to false, since the provider always sends it.
+func TestAccIncidentAlertRulesEscalatePrivate(t *testing.T) {
+	if os.Getenv("TF_ACC_ALERT_RULES") == "" {
+		t.Skip("No TF_ACC_ALERT_RULES environment variable set, skipping")
+	}
+	email := testAccUniqueActiveUserEmail(t)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig(email, true),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "true"),
+			},
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig(email, false),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectKnownValue(alertRulesAddress,
+							tfjsonpath.New("block").AtSliceIndex(0).AtMapKey("branch").AtSliceIndex(0).
+								AtMapKey("actions").AtSliceIndex(0).AtMapKey("escalate").AtMapKey("is_private"),
+							knownvalue.Bool(false)),
+					},
+				},
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "false"),
+			},
+		},
+	})
+}
+
+func testAccIncidentAlertRulesEscalateConfig(email string, isPrivate bool) string {
+	return testRunTemplate("incident_alert_rules_escalate", `
+data "incident_catalog_type" "team" {
+  name = {{ .TeamTypeName | quote }}
+}
+
+resource "incident_catalog_entry" "team" {
+  catalog_type_id    = data.incident_catalog_type.team.id
+  external_id        = {{ .TeamName | quote }}
+  name               = {{ .TeamName | quote }}
+  attribute_values   = []
+  managed_attributes = []
+}
+
+data "incident_user" "pager" {
+  email = {{ .Email | quote }}
+}
+
+resource "incident_alert_rules" "test" {
+  kind    = "team"
+  team_id = incident_catalog_entry.team.id
+
+  block {
+    id = "page"
+
+    branch {
+      id = "always"
+      actions = [{
+        id   = "page-user"
+        type = "escalate"
+        escalate = {
+          users = { values = [data.incident_user.pager.id] }
+{{- if .IsPrivate }}
+          is_private = true
+{{- end }}
+        }
+      }]
+    }
+  }
+}
+`, struct {
+		TeamTypeName string
+		TeamName     string
+		Email        string
+		IsPrivate    bool
+	}{
+		TeamTypeName: teamTypeName(),
+		TeamName:     StableSuffix("tf-acceptance-test-alert-rules-escalate-team"),
+		Email:        email,
+		IsPrivate:    isPrivate,
+	})
+}
+
+// alertRulesBlock is a block's id and its enabled, left out of the config when empty.
+type alertRulesBlock struct {
+	ID      string
+	Enabled string
+}
+
+func testAccIncidentAlertRulesEnabledConfig(blocks ...alertRulesBlock) string {
+	return testRunTemplate("incident_alert_rules_enabled", `
+data "incident_catalog_type" "team" {
+  name = {{ .TeamTypeName | quote }}
+}
+
+resource "incident_catalog_entry" "team" {
+  catalog_type_id    = data.incident_catalog_type.team.id
+  external_id        = {{ .TeamName | quote }}
+  name               = {{ .TeamName | quote }}
+  attribute_values   = []
+  managed_attributes = []
+}
+
+resource "incident_alert_rules" "test" {
+  kind    = "team"
+  team_id = incident_catalog_entry.team.id
+{{ range .Blocks }}
+  block {
+    id = {{ .ID | quote }}
+{{- with .Enabled }}
+    enabled = {{ . }}
+{{- end }}
+
+    branch {
+      id = "{{ .ID }}-always"
+    }
+  }
+{{ end }}
+}
+`, struct {
+		TeamTypeName string
+		TeamName     string
+		Blocks       []alertRulesBlock
+	}{
+		TeamTypeName: teamTypeName(),
+		TeamName:     StableSuffix("tf-acceptance-test-alert-rules-enabled-team"),
+		Blocks:       blocks,
 	})
 }
