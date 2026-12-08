@@ -53,7 +53,10 @@ func TestWorkflowAgentAccessToState(t *testing.T) {
 			if tc.wantNull {
 				return
 			}
-			grants := got.Attributes()["grants"].(types.Set)
+			grants, ok := got.Attributes()["grants"].(types.Set)
+			if !ok {
+				t.Fatalf("grants is not a set")
+			}
 			if len(grants.Elements()) != tc.wantGrants {
 				t.Fatalf("grants = %d, want %d", len(grants.Elements()), tc.wantGrants)
 			}
