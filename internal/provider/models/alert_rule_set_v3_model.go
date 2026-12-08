@@ -97,7 +97,7 @@ func AlertRuleSetBlocks() map[string]schema.Block {
 					"enabled": schema.BoolAttribute{
 						Optional: true,
 						Computed: true,
-						MarkdownDescription: "Whether the block is evaluated. Disabled blocks are kept but skipped. " +
+						MarkdownDescription: "Whether the block runs. A disabled block is kept, but never matches an alert. " +
 							"A new block starts enabled. Removing `enabled` from the config does not re-enable a block: " +
 							"set `enabled = true` to turn it back on.",
 					},
