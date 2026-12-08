@@ -80,7 +80,7 @@ func AlertRuleActionAttributes() map[string]schema.Attribute {
 		"type": schema.StringAttribute{
 			Required: true,
 			MarkdownDescription: apischema.DescribeEnumValues(
-				"Which action to take. Set the attribute of the same name with its parameters. `investigate` has none.",
+				"Which action to take. Set the attribute of the same name with its parameters.",
 				"AlertRuleActionV3", "type"),
 			Validators: []validator.String{
 				stringvalidator.OneOf(apischema.EnumValues("AlertRuleActionV3", "type")...),

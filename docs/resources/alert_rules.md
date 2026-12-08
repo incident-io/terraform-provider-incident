@@ -118,11 +118,18 @@ resource "incident_alert_rules" "required" {
   kind = "required"
 
   block {
-    id = "investigate"
+    id = "post-every-alert"
 
     branch {
-      id      = "always"
-      actions = [{ id = "start-investigation", type = "investigate" }]
+      id = "always"
+      actions = [{
+        id   = "post-to-alerts-channel"
+        type = "post_slack"
+        post_slack = {
+          channels = { values = ["C07654321"] }
+          mode     = "per_alert"
+        }
+      }]
     }
   }
 }
@@ -179,7 +186,7 @@ Optional:
 
 Required:
 
-- `type` (String) Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+- `type` (String) Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
 
 Optional:
 
@@ -474,7 +481,7 @@ Optional:
 
 Required:
 
-- `type` (String) Which action to take. Set the attribute of the same name with its parameters. `investigate` has none. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`, `investigate`.
+- `type` (String) Which action to take. Set the attribute of the same name with its parameters. Possible values are: `escalate`, `post_slack`, `post_microsoft_teams`, `create_incident`.
 
 Optional:
 

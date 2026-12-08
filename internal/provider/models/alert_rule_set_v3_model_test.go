@@ -172,6 +172,12 @@ func pageOnHighPriority() AlertRuleBlockModel {
 	}
 }
 
+func pageAction(id types.String) AlertRuleActionV3Model {
+	action := escalateAction(AlertRuleEscalateActionV3Model{Users: v3Values("U1")})
+	action.ID = id
+	return action
+}
+
 func TestAlertRuleSetSchemaIsValid(t *testing.T) {
 	s := alertRuleSetSchema()
 	if diags := s.ValidateImplementation(context.Background()); diags.HasError() {
@@ -226,8 +232,8 @@ func TestAlertRuleSetRoundTrip(t *testing.T) {
 					ID:      types.StringValue("always"),
 					Actions: []AlertRuleActionV3Model{escalateAction(AlertRuleEscalateActionV3Model{Users: v3Values("U1")})},
 					Branches: []AlertRuleNestedBranchModel{{
-						ID:      types.StringValue("investigate"),
-						Actions: []AlertRuleActionV3Model{{ID: types.StringValue("look"), Type: types.StringValue("investigate")}},
+						ID:      types.StringValue("nested"),
+						Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("look"))},
 					}},
 				}}},
 			),
@@ -585,12 +591,12 @@ func TestValidateAlertRuleSet(t *testing.T) {
 		{
 			name: "action ids share one namespace with blocks and branches",
 			model: alertRuleSetModel("required", types.StringNull(),
-				block("investigate", AlertRuleBranchModel{
+				block("page", AlertRuleBranchModel{
 					ID:      types.StringValue("always"),
-					Actions: []AlertRuleActionV3Model{{ID: types.StringValue("investigate"), Type: types.StringValue("investigate")}},
+					Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("page"))},
 					Branches: []AlertRuleNestedBranchModel{{
 						ID:      types.StringValue("nested"),
-						Actions: []AlertRuleActionV3Model{{ID: types.StringValue("always"), Type: types.StringValue("investigate")}},
+						Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("always"))},
 					}},
 				}),
 			),
@@ -606,11 +612,11 @@ func TestValidateAlertRuleSet(t *testing.T) {
 				block("page", AlertRuleBranchModel{
 					ID: types.StringValue("always"),
 					Actions: []AlertRuleActionV3Model{
-						{ID: types.StringValue("investigate"), Type: types.StringValue("investigate")},
-						{ID: types.StringUnknown(), Type: types.StringValue("investigate")},
-						{ID: types.StringUnknown(), Type: types.StringValue("investigate")},
-						{ID: types.StringNull(), Type: types.StringValue("investigate")},
-						{ID: types.StringNull(), Type: types.StringValue("investigate")},
+						pageAction(types.StringValue("notify")),
+						pageAction(types.StringUnknown()),
+						pageAction(types.StringUnknown()),
+						pageAction(types.StringNull()),
+						pageAction(types.StringNull()),
 					},
 				}),
 			),
