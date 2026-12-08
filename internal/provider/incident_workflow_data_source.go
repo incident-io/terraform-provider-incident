@@ -159,6 +159,39 @@ func (d *IncidentWorkflowDataSource) Schema(ctx context.Context, req datasource.
 				MarkdownDescription: EnumValuesDescription("WorkflowV2", "auto_run_mode"),
 				Computed:            true,
 			},
+			"agent_access": schema.SingleNestedAttribute{
+				MarkdownDescription: apischema.Docstring("WorkflowV2", "agent_access"),
+				Computed:            true,
+				Attributes: map[string]schema.Attribute{
+					"grants": schema.SetNestedAttribute{
+						MarkdownDescription: apischema.Docstring("WorkflowAgentAccessV2", "grants"),
+						Computed:            true,
+						NestedObject: schema.NestedAttributeObject{
+							Attributes: map[string]schema.Attribute{
+								"resource": schema.SingleNestedAttribute{
+									MarkdownDescription: apischema.Docstring("WorkflowAgentGrantV2", "resource"),
+									Computed:            true,
+									Attributes: map[string]schema.Attribute{
+										"type": schema.StringAttribute{
+											MarkdownDescription: apischema.Docstring("WorkflowAgentGrantResourceV2", "type"),
+											Computed:            true,
+										},
+										"id": schema.StringAttribute{
+											MarkdownDescription: apischema.Docstring("WorkflowAgentGrantResourceV2", "id"),
+											Computed:            true,
+										},
+									},
+								},
+								"privileges": schema.SetAttribute{
+									MarkdownDescription: apischema.Docstring("WorkflowAgentGrantV2", "privileges"),
+									Computed:            true,
+									ElementType:         types.StringType,
+								},
+							},
+						},
+					},
+				},
+			},
 			"form_fields": schema.ListNestedAttribute{
 				MarkdownDescription: apischema.Docstring("WorkflowV2", "form_fields") +
 					"\n\nThe order of the list is the order the fields appear in the form.",

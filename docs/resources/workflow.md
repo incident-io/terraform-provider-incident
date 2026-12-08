@@ -640,6 +640,9 @@ resource "incident_workflow" "subscribe_csms" {
 
 ### Optional
 
+- `agent_access` (Attributes) A workflow's own access for its agent steps
+
+Leave it out to leave the workflow's agent access as it is, and not manage it in Terraform. Set `grants = []` to move the workflow back to the Workflows agent's access. Grants must include the Workflows agent's locked privileges: they aren't added for you. (see [below for nested schema](#nestedatt--agent_access))
 - `auto_run_mode` (String) Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
 - `delay` (Attributes) Configuration controlling workflow delay behaviour (see [below for nested schema](#nestedatt--delay))
 - `failure_notification_config` (Attributes) Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner. (see [below for nested schema](#nestedatt--failure_notification_config))
@@ -1034,6 +1037,35 @@ Optional:
 
 - `literal` (String) If set, this is the literal value of the step parameter
 - `reference` (String) If set, this is the reference into the trigger scope that is the value of this parameter
+
+
+
+
+<a id="nestedatt--agent_access"></a>
+### Nested Schema for `agent_access`
+
+Required:
+
+- `grants` (Attributes Set) Every grant the agent steps hold, the organization included (see [below for nested schema](#nestedatt--agent_access--grants))
+
+<a id="nestedatt--agent_access--grants"></a>
+### Nested Schema for `agent_access.grants`
+
+Required:
+
+- `privileges` (Set of String) Privileges the agent steps hold on the resource
+- `resource` (Attributes) The resource a workflow's agent steps hold privileges on (see [below for nested schema](#nestedatt--agent_access--grants--resource))
+
+<a id="nestedatt--agent_access--grants--resource"></a>
+### Nested Schema for `agent_access.grants.resource`
+
+Required:
+
+- `type` (String) The kind of resource. organization means the whole organization.
+
+Optional:
+
+- `id` (String) The resource's ID. Leave it out for the organization, which comes from your API key.
 
 
 
