@@ -137,7 +137,7 @@ resource "incident_alert_rules" "required" {
 
 ### Optional
 
-- `block` (Block List) The blocks of rules, in order. Every block runs for an alert. (see [below for nested schema](#nestedblock--block))
+- `block` (Block List) The blocks of rules, in order. Every enabled block runs for an alert. (see [below for nested schema](#nestedblock--block))
 - `message_template` (Attributes) The alert message template for blocks without their own: its ID, or a reference. Leave it out to post the default message. (see [below for nested schema](#nestedatt--message_template))
 - `named_expression` (Block List) An expression this resource owns, addressed by name. (see [below for nested schema](#nestedblock--named_expression))
 - `team_id` (String) The catalog entry ID of the team, set only for team rules, and required for them.
@@ -158,6 +158,7 @@ Required:
 Optional:
 
 - `branch` (Block List) One or two branches: an if branch, and optionally an else branch with no condition groups (see [below for nested schema](#nestedblock--block--branch))
+- `enabled` (Boolean) Whether the block is evaluated. Disabled blocks are kept but skipped. A new block starts enabled. Removing `enabled` from the config does not re-enable a block: set `enabled = true` to turn it back on.
 - `message_template` (Attributes) The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template. (see [below for nested schema](#nestedatt--block--message_template))
 
 <a id="nestedblock--block--branch"></a>
