@@ -74,10 +74,15 @@ func (r *IncidentAlertRulesResource) ValidateConfig(ctx context.Context, req res
 	models.ValidateAlertRuleSet(data, &resp.Diagnostics)
 }
 
-// ModifyPlan refuses at plan what the API would refuse at apply: a new kind, or a second
-// required, default or team set.
+// ModifyPlan plans each block's enabled, and refuses at plan what the API would refuse at
+// apply: a new kind, or a second required, default or team set.
 func (r *IncidentAlertRulesResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	if req.Plan.Raw.IsNull() {
+		return
+	}
+
+	planBlockEnabled(ctx, req, resp)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
@@ -121,6 +126,46 @@ func (r *IncidentAlertRulesResource) ModifyPlan(ctx context.Context, req resourc
 				"\n\n  import {\n    to = <this resource's address, shown above>\n    id = %[2]q\n  }"+
 				"\n\nBefore Terraform 1.5, run terraform import with this resource's address and %[2]s instead.",
 				what, id))
+	}
+}
+
+// planBlockEnabled plans enabled where the config leaves it out: the prior state's value for a
+// block of the same id, and true for a new block. Matching by index would misplace it on a reorder.
+func planBlockEnabled(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	var planned types.List
+	var prior []models.AlertRuleBlockModel
+	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("block"), &planned)...)
+	if !req.State.Raw.IsNull() {
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("block"), &prior)...)
+	}
+	if resp.Diagnostics.HasError() || planned.IsUnknown() {
+		return
+	}
+
+	priorEnabled := map[string]types.Bool{}
+	for _, block := range prior {
+		priorEnabled[block.ID.ValueString()] = block.Enabled
+	}
+
+	for idx := range planned.Elements() {
+		at := path.Root("block").AtListIndex(idx)
+		var configured types.Bool
+		var id types.String
+		resp.Diagnostics.Append(req.Config.GetAttribute(ctx, at.AtName("enabled"), &configured)...)
+		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, at.AtName("id"), &id)...)
+		if resp.Diagnostics.HasError() || !configured.IsNull() || id.IsUnknown() {
+			continue
+		}
+
+		enabled, inState := priorEnabled[id.ValueString()]
+		if !inState {
+			enabled = types.BoolValue(true)
+		}
+		// State written before blocks had enabled holds null, so leave it unknown for the API to fill.
+		if enabled.IsNull() {
+			continue
+		}
+		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, at.AtName("enabled"), enabled)...)
 	}
 }
 
