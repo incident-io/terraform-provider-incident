@@ -1,6 +1,7 @@
 ## Unreleased
 
 - Add `failure_notification_config` to the `incident_workflow` resource and data source. It sets which Slack channels and email addresses are told when a run fails, and whether admins and owners are emailed. Leave it out to use your organization's defaults. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#742)
+- Add `agent_access` to the `incident_workflow` resource and data source, which gives a workflow's agent steps their own access as a set of grants. Leave it out to keep the workflow's current access: existing configs plan no change. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#741)
 
 ## v7.14.0
 
