@@ -31,9 +31,9 @@ One question, and for most configurations the answer is the end of it.
   configuration has to be rewritten, because `rotations`, `path` and `template`
   are no longer attributes these resources have. See
   [Moving off the v6 schemas](#moving-off-the-v6-schemas).
-- **Your configuration was written for 5.x.** It uses the v6 schemas too, so the
-  rewrite is the same, but upgrade to the latest 6.x first. See
-  [Coming from 5.x](#coming-from-5x).
+- **Your configuration was written for 5.x, or for 6.x before 6.12.** It uses
+  the v6 schemas too, so the rewrite is the same, but upgrade to the latest 6.x
+  first. See [Coming from 5.x or early 6.x](#coming-from-5x-or-early-6x).
 - **Both**, which is normal if you adopted the beta resources for new
   configuration and left the rest alone. Do each for the resources it applies
   to; they do not interact.
@@ -103,15 +103,16 @@ addressed by their new names yet.
 If you would rather separate the two, there is a route that does the rewrite on
 v6.13 and the upgrade afterwards: [see below](#doing-the-rewrite-on-v613-first).
 
-### Coming from 5.x
+### Coming from 5.x or early 6.x
 
 Upgrade to the latest 6.x release first (`~> 6.13`), and get to an empty plan
-there. 6.0 asks for Terraform 1.14 and nothing else, but 6.x models attributes
-5.x had no way to express, and a configuration written for 5.x is silent about
-them. Silence means unset, so a plan that was empty on 5.x proposes clearing
-what incident.io holds: `fixed_team_id` on `incident_alert_source`, and
-`incident_config.incident_template` on `incident_alert_route`. Write the values
-the plan shows into your configuration:
+there. 6.0 asks for Terraform 1.14 and nothing else, but later 6.x releases model
+attributes that earlier versions had no way to express:
+`incident_config.incident_template` on `incident_alert_route` from 6.11, and
+`fixed_team_id` on `incident_alert_source` from 6.12. A configuration written
+for 5.x, or for 6.x before 6.12, is silent about them. Silence means unset, so a
+plan that was empty on the old version proposes clearing what incident.io holds.
+Write the values the plan shows into your configuration:
 
 ```terraform
 resource "incident_alert_source" "support_desk" {
@@ -133,7 +134,7 @@ resource "incident_alert_route" "production" {
 ```
 
 From there, follow the rest of this guide as written: the rewrite from a
-configuration that started on 5.x is the same.
+configuration that started on 5.x or early 6.x is the same.
 
 `grouping_config.default.ai_instructions` on `incident_alert_route` is the same
 case, added in v7.11 rather than 6.x: a route whose grouping instructions were
