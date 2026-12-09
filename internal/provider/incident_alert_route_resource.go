@@ -486,6 +486,11 @@ func (r *IncidentAlertRouteResource) Create(ctx context.Context, req resource.Cr
 	}
 
 	if data.IsV3Mode() {
+		resp.Diagnostics.Append(data.UseConfigAIEnabled(ctx, req.Config)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+
 		result, err := r.client.AlertRoutesV3CreateWithResponse(ctx, data.ToCreatePayloadV3())
 		if err != nil {
 			if isAPINotYetAvailable(err) {
@@ -591,6 +596,11 @@ func (r *IncidentAlertRouteResource) Update(ctx context.Context, req resource.Up
 				return
 			}
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read alert route before updating, got error: %s", err))
+			return
+		}
+
+		resp.Diagnostics.Append(data.UseConfigAIEnabled(ctx, req.Config)...)
+		if resp.Diagnostics.HasError() {
 			return
 		}
 

@@ -50,6 +50,13 @@ func TestAIEnabledKeepsState(t *testing.T) {
 			want:    types.BoolValue(false),
 		},
 		{
+			name:    "leaves the value to the API while grouping is unknown",
+			enabled: tftypes.UnknownValue,
+			state:   lo.ToPtr(settings(true, true)),
+			config:  types.BoolNull(),
+			want:    types.BoolUnknown(),
+		},
+		{
 			name:    "leaves a new resource to the API",
 			enabled: true,
 			config:  types.BoolNull(),
@@ -113,4 +120,67 @@ func TestAIEnabledPointer(t *testing.T) {
 	if got := AIEnabledPointer(types.BoolValue(false)); got == nil || *got {
 		t.Fatalf("got %v, want false", got)
 	}
+}
+
+func TestUseConfigAIEnabled(t *testing.T) {
+	configSchema := schema.Schema{Attributes: map[string]schema.Attribute{
+		"default": schema.SingleNestedAttribute{Optional: true, Attributes: map[string]schema.Attribute{
+			"settings": schema.SingleNestedAttribute{Optional: true, Attributes: map[string]schema.Attribute{
+				"ai_enabled": schema.BoolAttribute{Optional: true},
+			}},
+		}},
+	}}
+	settingsType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"ai_enabled": tftypes.Bool}}
+	defaultType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"settings": settingsType}}
+	rootType := tftypes.Object{AttributeTypes: map[string]tftypes.Type{"default": defaultType}}
+	config := func(aiEnabled any) tfsdk.Config {
+		return tfsdk.Config{Schema: configSchema, Raw: tftypes.NewValue(rootType, map[string]tftypes.Value{
+			"default": tftypes.NewValue(defaultType, map[string]tftypes.Value{
+				"settings": tftypes.NewValue(settingsType, map[string]tftypes.Value{
+					"ai_enabled": tftypes.NewValue(tftypes.Bool, aiEnabled),
+				}),
+			}),
+		})}
+	}
+
+	cases := []struct {
+		name      string
+		aiEnabled any
+		want      *bool
+	}{
+		{name: "sends nothing when the config leaves it out", aiEnabled: nil, want: nil},
+		{name: "sends the configured value", aiEnabled: false, want: lo.ToPtr(false)},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			branch := &TeamGroupingPreferenceBranchModel{Settings: &TeamGroupingPreferenceSettingsModel{
+				Enabled:   types.BoolValue(true),
+				AIEnabled: types.BoolValue(true),
+			}}
+			if diags := branch.UseConfigAIEnabled(context.Background(), config(tc.aiEnabled)); diags.HasError() {
+				t.Fatalf("unexpected diagnostics: %v", diags)
+			}
+
+			got := branch.toPayload().Settings.AiEnabled
+			if (got == nil) != (tc.want == nil) || (got != nil && *got != *tc.want) {
+				t.Fatalf("sent %v, want %v", got, tc.want)
+			}
+		})
+	}
+
+	t.Run("sends nothing when the config has no settings", func(t *testing.T) {
+		branch := &TeamGroupingPreferenceBranchModel{Settings: &TeamGroupingPreferenceSettingsModel{
+			Enabled:   types.BoolValue(true),
+			AIEnabled: types.BoolValue(true),
+		}}
+		noSettings := tfsdk.Config{Schema: configSchema, Raw: tftypes.NewValue(rootType, map[string]tftypes.Value{
+			"default": tftypes.NewValue(defaultType, nil),
+		})}
+		if diags := branch.UseConfigAIEnabled(context.Background(), noSettings); diags.HasError() {
+			t.Fatalf("unexpected diagnostics: %v", diags)
+		}
+		if got := branch.toPayload().Settings.AiEnabled; got != nil {
+			t.Fatalf("sent %v, want nothing", *got)
+		}
+	})
 }
