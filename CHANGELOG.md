@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add `failure_notification_config` to the `incident_workflow` resource and data source. It sets which Slack channels and email addresses are told when a run fails, and whether admins and owners are emailed. Leave it out to use your organization's defaults. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#742)
+
 ## v7.14.0
 
 - Deprecate escalation priority and notification urgency on `incident_escalation_path` and `incident_escalation_path_template`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the docs for [`incident_escalation_path`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path) and [`incident_escalation_path_template`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path_template). (#712, #717)
