@@ -2,6 +2,7 @@
 
 - Add resource identity to `incident_alert_rules` and `incident_alert_grouping_preference`, so on Terraform 1.12 or later an `import` block can name one with `identity = { id = "..." }` as well as `id`. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules#import) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_grouping_preference#import). (#719)
 - Fix the deprecation warning on `incident_schedule_beta`, `incident_schedule_rotation_beta`, `incident_escalation_path_beta`, `incident_alert_source_beta` and `incident_alert_source_attribute_beta`. Its `moved` block named an example resource rather than yours, so pasting it planned a destroy and a create instead of a rename; it now names `<name>` for you to replace. (#719)
+- Add `failure_notification_config` to the `incident_workflow` resource and data source. It sets which Slack channels and email addresses are told when a run fails, and whether admins and owners are emailed. Leave it out to use your organization's defaults. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#742)
 
 ## v7.14.0
 

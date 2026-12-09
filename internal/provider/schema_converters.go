@@ -47,6 +47,12 @@ func (r *IncidentWorkflowResource) buildModel(workflow client.WorkflowV2, prior 
 		}
 	}
 
+	var priorFailureNotificationConfig *IncidentWorkflowFailureNotificationConfig
+	if prior != nil {
+		priorFailureNotificationConfig = prior.FailureNotificationConfig
+	}
+	model.FailureNotificationConfig = buildFailureNotificationConfig(workflow.FailureNotificationConfig, priorFailureNotificationConfig)
+
 	if prior != nil {
 		model.ConditionGroups.ReconcileSpelling(prior.ConditionGroups)
 		model.Expressions.ReconcileSpelling(prior.Expressions)
