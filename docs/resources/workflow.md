@@ -1061,7 +1061,7 @@ Required:
 
 Required:
 
-- `type` (String) The kind of resource. organization means the whole organization.
+- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`, `telemetry_data_source`, `github_organisation`, `gitlab_group`, `code_repository`, `document_set`.
 
 Optional:
 

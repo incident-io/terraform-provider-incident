@@ -173,7 +173,7 @@ func (d *IncidentWorkflowDataSource) Schema(ctx context.Context, req datasource.
 									Computed:            true,
 									Attributes: map[string]schema.Attribute{
 										"type": schema.StringAttribute{
-											MarkdownDescription: apischema.Docstring("WorkflowAgentGrantResourceV2", "type"),
+											MarkdownDescription: EnumValuesDescription("WorkflowAgentGrantResourceV2", "type"),
 											Computed:            true,
 										},
 										"id": schema.StringAttribute{
