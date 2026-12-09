@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fix `incident_alert_route` rejecting every update with `When_alert_joins_group cannot be set when grouping is disabled` on a route whose grouping is off, once an earlier apply had left a `when_alert_joins_group` mode in state. A refresh now clears it; no configuration change is needed. (#633)
+
 ## v7.14.0
 
 - Deprecate escalation priority and notification urgency on `incident_escalation_path` and `incident_escalation_path_template`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the docs for [`incident_escalation_path`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path) and [`incident_escalation_path_template`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path_template). (#712, #717)
