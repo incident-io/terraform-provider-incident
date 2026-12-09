@@ -87,6 +87,9 @@ type alertSourceModel struct {
 	HeartbeatOptions  *alertSourceHeartbeatOptions  `tfsdk:"heartbeat_options"`
 	EmailOptions      *alertSourceEmailOptions      `tfsdk:"email_options"`
 	HTTPCustomOptions *alertSourceHTTPCustomOptions `tfsdk:"http_custom_options"`
+	SNSOptions        *alertSourceSNSOptions        `tfsdk:"sns_options"`
+
+	AlertmanagerOptions *alertSourceAlertmanagerOptions `tfsdk:"alertmanager_options"`
 
 	RateLimitSharding *alertSourceRateLimitSharding `tfsdk:"rate_limit_sharding"`
 
@@ -97,6 +100,8 @@ type alertSourceModel struct {
 
 	// Only heartbeat sources support this: true pauses monitoring, false resumes it.
 	Disabled types.Bool `tfsdk:"disabled"`
+
+	AITitlesEnabled types.Bool `tfsdk:"ai_titles_enabled"`
 
 	Version types.Int64 `tfsdk:"version"`
 }
@@ -232,11 +237,13 @@ make it.`)),
 			"priority":         models.BindingAttribute(apischema.Docstring("AlertSourceV3", "priority")),
 			"visible_to_teams": models.BindingAttribute(apischema.Docstring("AlertSourceV3", "visible_to_teams")),
 
-			"jira_options":        jiraOptionsAttribute(),
-			"heartbeat_options":   heartbeatOptionsAttribute(),
-			"email_options":       emailOptionsAttribute(),
-			"http_custom_options": httpCustomOptionsAttribute(),
-			"rate_limit_sharding": rateLimitShardingAttribute(),
+			"jira_options":         jiraOptionsAttribute(),
+			"heartbeat_options":    heartbeatOptionsAttribute(),
+			"email_options":        emailOptionsAttribute(),
+			"http_custom_options":  httpCustomOptionsAttribute(),
+			"sns_options":          snsOptionsAttribute(),
+			"alertmanager_options": alertmanagerOptionsAttribute(),
+			"rate_limit_sharding":  rateLimitShardingAttribute(),
 
 			"filter_condition_groups": schema.ListNestedAttribute{
 				Optional:            true,
@@ -266,6 +273,18 @@ make it.`)),
 				MarkdownDescription: apischema.Docstring("AlertSourceV3", "disabled") + "\n\n" + heartbeatDisabledV3Description,
 				PlanModifiers: []planmodifier.Bool{
 					useStateForUnknownIncludingNull{},
+				},
+			},
+			// Computed, so a source whose AI titles were turned on in the dashboard keeps them
+			// when the config doesn't mention the attribute.
+			"ai_titles_enabled": schema.BoolAttribute{
+				Optional:            true,
+				Computed:            true,
+				MarkdownDescription: apischema.Docstring("AlertSourceV3", "ai_titles_enabled") + "\n\n" + aiTitlesEnabledDescription,
+				// Not useStateForUnknownIncludingNull: the API always returns a value, so a
+				// null from a state written before the attribute existed must plan unknown.
+				PlanModifiers: []planmodifier.Bool{
+					useStateForUnknownIfSet{},
 				},
 			},
 
@@ -309,6 +328,7 @@ func (r *alertSourceResource) ValidateConfig(ctx context.Context, req resource.V
 	}
 
 	validateRateLimitSharding(data.RateLimitSharding, &resp.Diagnostics)
+	validateSNSOptions(data.SNSOptions, &resp.Diagnostics)
 
 	models.ValidateExpressions(
 		alertSourceExpressions, nil, path.Empty(),
@@ -354,6 +374,10 @@ func (r *alertSourceResource) validateOptionsMatchSourceType(ctx context.Context
 		{"http_custom_options", "http_custom", true, "the transform expression and deduplication key path"},
 		// Email sources work without them: no options means no redactions and no transform.
 		{"email_options", "email", false, ""},
+		// SNS sources work without them: new sources start on the automatic strategy.
+		{"sns_options", "sns", false, ""},
+		// Alertmanager sources work without them: new sources group alerts.
+		{"alertmanager_options", "alertmanager", false, ""},
 	} {
 		at := path.Root(options.name)
 
@@ -657,21 +681,28 @@ func (r *alertSourceResource) Create(ctx context.Context, req resource.CreateReq
 		VisibleToTeams: bindings.visibleToTeams,
 		Expressions:    &expressions,
 
-		JiraOptions:       data.JiraOptions.toPayload(),
-		HeartbeatOptions:  data.HeartbeatOptions.toPayload(),
-		EmailOptions:      data.EmailOptions.toPayload(),
-		HttpCustomOptions: data.HTTPCustomOptions.toPayload(),
-		RateLimitSharding: data.RateLimitSharding.toPayload(),
+		JiraOptions:         data.JiraOptions.toPayload(),
+		HeartbeatOptions:    data.HeartbeatOptions.toPayload(),
+		EmailOptions:        data.EmailOptions.toPayload(),
+		HttpCustomOptions:   data.HTTPCustomOptions.toPayload(),
+		SnsOptions:          data.SNSOptions.toPayload(),
+		AlertmanagerOptions: data.AlertmanagerOptions.toPayload(),
+		RateLimitSharding:   data.RateLimitSharding.toPayload(),
 
 		FilterConditionGroups: filterConditionGroupsToPayload(data.FilterConditionGroups),
+
+		// Sent only when the config sets it. The API creates a source with AI titles off
+		// when the field is left out.
+		AiTitlesEnabled: knownBoolPointer(data.AITitlesEnabled),
 
 		Annotations: r.annotations(data.UnlockInDashboard),
 	}
 	r.applyAutoResolve(&data, &payload.AutoResolveTimeoutMinutes, &payload.AutoResolveIncidentAlerts)
 
 	// Re-checked here because a path from a variable is unknown at plan time, so ValidateConfig
-	// has nothing to judge.
+	// has nothing to judge. The same goes for the SNS key path.
 	validateRateLimitSharding(data.RateLimitSharding, &resp.Diagnostics)
+	validateSNSOptions(data.SNSOptions, &resp.Diagnostics)
 
 	if resp.Diagnostics.HasError() {
 		return
@@ -694,7 +725,8 @@ func (r *alertSourceResource) Create(ctx context.Context, req resource.CreateReq
 	// follow-up update when the config asked for that, so apply doesn't store false against a
 	// plan of true.
 	if wantsHeartbeatPaused(data.SourceType.ValueString(), data.Disabled) {
-		updated := r.updateAlertSource(ctx, source.Id, &data, &resp.Diagnostics)
+		// No ai_titles_enabled: the create above already set it.
+		updated := r.updateAlertSource(ctx, source.Id, &data, nil, &resp.Diagnostics)
 		if updated != nil {
 			source = *updated
 		} else {
@@ -713,7 +745,7 @@ func (r *alertSourceResource) Create(ctx context.Context, req resource.CreateReq
 		unclaimResource(ctx, r.client, source.Id, &resp.Diagnostics, client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertSource)
 	}
 
-	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceFromAPI(source, &data, &resp.Diagnostics))...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceResourceFromAPI(source, &data, &resp.Diagnostics))...)
 }
 
 func (r *alertSourceResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -740,7 +772,7 @@ func (r *alertSourceResource) Read(ctx context.Context, req resource.ReadRequest
 		return
 	}
 
-	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceFromAPI(result.JSON200.AlertSource, &data, &resp.Diagnostics))...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceResourceFromAPI(result.JSON200.AlertSource, &data, &resp.Diagnostics))...)
 }
 
 func (r *alertSourceResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -751,7 +783,16 @@ func (r *alertSourceResource) Update(ctx context.Context, req resource.UpdateReq
 		return
 	}
 
-	source := r.updateAlertSource(ctx, state.ID.ValueString(), &plan, &resp.Diagnostics)
+	// Read from the config, not the plan: the plan holds the stored value when the config
+	// leaves the attribute out, and sending that back could undo a change made in the
+	// dashboard since the last refresh. Left out, the API keeps what it has.
+	var aiTitlesEnabled types.Bool
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("ai_titles_enabled"), &aiTitlesEnabled)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	source := r.updateAlertSource(ctx, state.ID.ValueString(), &plan, knownBoolPointer(aiTitlesEnabled), &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -760,12 +801,15 @@ func (r *alertSourceResource) Update(ctx context.Context, req resource.UpdateReq
 		unclaimResource(ctx, r.client, source.Id, &resp.Diagnostics, client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertSource)
 	}
 
-	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceFromAPI(*source, &plan, &resp.Diagnostics))...)
+	resp.Diagnostics.Append(resp.State.Set(ctx, alertSourceResourceFromAPI(*source, &plan, &resp.Diagnostics))...)
 }
 
 // updateAlertSource writes the planned source. Create calls it after a paused heartbeat is
-// born, because the create payload has no disabled field.
-func (r *alertSourceResource) updateAlertSource(ctx context.Context, id string, plan *alertSourceModel, diags *diag.Diagnostics) *client.AlertSourceV3 {
+// born, because the create payload has no disabled field. aiTitlesEnabled is nil to leave the
+// stored value alone.
+func (r *alertSourceResource) updateAlertSource(
+	ctx context.Context, id string, plan *alertSourceModel, aiTitlesEnabled *bool, diags *diag.Diagnostics,
+) *client.AlertSourceV3 {
 	expressions, bindings := r.toPayloads(plan, diags)
 	if diags.HasError() {
 		return nil
@@ -792,12 +836,15 @@ func (r *alertSourceResource) updateAlertSource(ctx context.Context, id string, 
 		VisibleToTeams: bindings.visibleToTeams,
 		Expressions:    &expressions,
 
-		JiraOptions:       plan.JiraOptions.toPayload(),
-		HeartbeatOptions:  plan.HeartbeatOptions.toPayload(),
-		EmailOptions:      emailOptionsUpdatePayload(plan.EmailOptions, plan.SourceType),
-		HttpCustomOptions: plan.HTTPCustomOptions.toPayload(),
-		RateLimitSharding: rateLimitShardingUpdatePayload(plan.RateLimitSharding),
-		Disabled:          heartbeatDisabledPayload(plan.SourceType.ValueString(), plan.Disabled),
+		JiraOptions:         plan.JiraOptions.toPayload(),
+		HeartbeatOptions:    plan.HeartbeatOptions.toPayload(),
+		EmailOptions:        emailOptionsUpdatePayload(plan.EmailOptions, plan.SourceType),
+		HttpCustomOptions:   plan.HTTPCustomOptions.toPayload(),
+		SnsOptions:          plan.SNSOptions.toPayload(),
+		AlertmanagerOptions: plan.AlertmanagerOptions.toPayload(),
+		RateLimitSharding:   rateLimitShardingUpdatePayload(plan.RateLimitSharding),
+		Disabled:            heartbeatDisabledPayload(plan.SourceType.ValueString(), plan.Disabled),
+		AiTitlesEnabled:     aiTitlesEnabled,
 
 		// Always sent, as an empty list when the config has no filters: removing the attribute
 		// from HCL clears them, the same way an omitted rate_limit_sharding block does above.
@@ -821,6 +868,7 @@ func (r *alertSourceResource) updateAlertSource(ctx context.Context, id string, 
 	r.applyAutoResolve(plan, &payload.AutoResolveTimeoutMinutes, &payload.AutoResolveIncidentAlerts)
 
 	validateRateLimitSharding(plan.RateLimitSharding, diags)
+	validateSNSOptions(plan.SNSOptions, diags)
 
 	if diags.HasError() {
 		return nil
@@ -1005,6 +1053,24 @@ func (r *alertSourceResource) toTeamIDsPayload(ctx context.Context, set types.Se
 // spelling: which named expressions were written in what order, which of a binding's
 // interchangeable spellings it used, and whether "nothing" was spelled as an empty collection or
 // an omitted attribute.
+// alertSourceResourceFromAPI is alertSourceFromAPI for the resource. SNS and Alertmanager
+// sources always read back with options, because the API reports the setting it uses even when
+// none was set. A config without the block leaves the setting to the dashboard, so keep it null
+// rather than fail the apply on a null-to-object change.
+func alertSourceResourceFromAPI(
+	source client.AlertSourceV3, config *alertSourceModel, diags *diag.Diagnostics,
+) *alertSourceModel {
+	model := alertSourceFromAPI(source, config, diags)
+	if config.SNSOptions == nil {
+		model.SNSOptions = nil
+	}
+	if config.AlertmanagerOptions == nil {
+		model.AlertmanagerOptions = nil
+	}
+
+	return model
+}
+
 func alertSourceFromAPI(
 	source client.AlertSourceV3,
 	config *alertSourceModel,
@@ -1036,11 +1102,13 @@ func alertSourceFromAPI(
 
 		NamedExpressions: named,
 
-		JiraOptions:       jiraOptionsFromAPI(source.JiraOptions),
-		HeartbeatOptions:  heartbeatOptionsFromAPI(source.HeartbeatOptions),
-		EmailOptions:      emailOptionsFromAPI(source.EmailOptions),
-		HTTPCustomOptions: httpCustomOptionsFromAPI(source.HttpCustomOptions),
-		RateLimitSharding: rateLimitShardingFromAPI(source.RateLimitSharding),
+		JiraOptions:         jiraOptionsFromAPI(source.JiraOptions),
+		HeartbeatOptions:    heartbeatOptionsFromAPI(source.HeartbeatOptions),
+		EmailOptions:        emailOptionsFromAPI(source.EmailOptions),
+		HTTPCustomOptions:   httpCustomOptionsFromAPI(source.HttpCustomOptions),
+		SNSOptions:          snsOptionsFromAPI(source.SnsOptions),
+		AlertmanagerOptions: alertmanagerOptionsFromAPI(source.AlertmanagerOptions),
+		RateLimitSharding:   rateLimitShardingFromAPI(source.RateLimitSharding),
 
 		FilterConditionGroups: filterConditionGroupsFromAPI(source.FilterConditionGroups, config.FilterConditionGroups),
 
@@ -1048,6 +1116,8 @@ func alertSourceFromAPI(
 		AutoResolveIncidentAlerts: types.BoolPointerValue(source.AutoResolveIncidentAlerts),
 		// Only heartbeat sources return this; every other type omits it, which reads as null.
 		Disabled: types.BoolPointerValue(source.Disabled),
+
+		AITitlesEnabled: types.BoolValue(source.AiTitlesEnabled),
 
 		// Minted for email sources and absent for every other type, so it lives at the top
 		// level rather than inside the optional email_options block.
@@ -1118,6 +1188,21 @@ func heartbeatDisabledPayload(sourceType string, disabled types.Bool) *bool {
 	}
 
 	return disabled.ValueBoolPointer()
+}
+
+const aiTitlesEnabledDescription = "Leave the attribute unset to keep the current value, so " +
+	"AI titles turned on in the dashboard stay on after an unrelated apply. A new source " +
+	"created without it has AI titles off."
+
+// knownBoolPointer is the value to send for an optional bool: nil when the config doesn't
+// set it, so the API keeps or defaults the value. ValueBoolPointer alone would send false
+// for an unknown value.
+func knownBoolPointer(value types.Bool) *bool {
+	if value.IsNull() || value.IsUnknown() {
+		return nil
+	}
+
+	return value.ValueBoolPointer()
 }
 
 func wantsHeartbeatPaused(sourceType string, disabled types.Bool) bool {

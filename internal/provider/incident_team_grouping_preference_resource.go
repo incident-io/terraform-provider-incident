@@ -38,7 +38,16 @@ func (r *IncidentTeamGroupingPreferenceResource) Metadata(_ context.Context, req
 
 func (r *IncidentTeamGroupingPreferenceResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: fmt.Sprintf("%s\n\n%s", apischema.TagDocstring("Team Grouping Preferences V3"),
+		DeprecationMessage: "`incident_team_grouping_preference` is replaced by `incident_alert_grouping_preference`, which also " +
+			"manages a team's grouping branches and the organisation default. Add `kind = \"team\"` to move a preference " +
+			"over without recreating it, on Terraform 1.8 or later:\n\nmoved {\n  from = incident_team_grouping_preference.example\n" +
+			"  to   = incident_alert_grouping_preference.example\n}\n\nOn earlier versions, run terraform state rm on the old " +
+			"address and import the preference into the new resource by its ID.",
+		MarkdownDescription: fmt.Sprintf("%s\n\n%s\n\n%s",
+			`~> **Deprecated:** use `+"`incident_alert_grouping_preference`"+` with `+"`kind = \"team\"`"+`, which also manages the
+team's grouping branches. This resource keeps working. That resource's page explains how to move a preference
+over with a `+"`moved`"+` block.`,
+			apischema.TagDocstring("Team Grouping Preferences V3"),
 			`A team has at most one preference, and it cannot move to another team: changing `+"`team_id`"+` destroys the
 preference and creates one for the new team. The settings use the field names of an alert route's
 `+"`grouping_config`"+`, so a team's preference can be written by copying the route block it replaces.
@@ -65,42 +74,7 @@ API refuses to create, update or delete one, and this resource fails at apply wi
 				Computed:            true,
 				MarkdownDescription: apischema.Docstring("TeamGroupingPreferenceV3", "version"),
 			},
-			"default": schema.SingleNestedAttribute{
-				Required:            true,
-				MarkdownDescription: "The grouping settings applied to this team's alerts on every alert route they match.",
-				Attributes: map[string]schema.Attribute{
-					"settings": schema.SingleNestedAttribute{
-						Required:            true,
-						MarkdownDescription: apischema.Docstring("TeamGroupingBranchV3", "settings"),
-						Attributes: map[string]schema.Attribute{
-							"enabled": schema.BoolAttribute{
-								Required:            true,
-								MarkdownDescription: apischema.Docstring("TeamGroupingSettingsV3", "enabled"),
-							},
-							"grouping_keys": schema.SetNestedAttribute{
-								Optional:            true,
-								MarkdownDescription: apischema.Docstring("TeamGroupingSettingsV3", "grouping_keys"),
-								NestedObject: schema.NestedAttributeObject{
-									Attributes: map[string]schema.Attribute{
-										"reference": schema.StringAttribute{
-											Required:            true,
-											MarkdownDescription: apischema.Docstring("GroupingKeyV3", "reference"),
-										},
-									},
-								},
-							},
-							"window_seconds": schema.Int64Attribute{
-								Optional:            true,
-								MarkdownDescription: apischema.Docstring("TeamGroupingSettingsV3", "window_seconds"),
-							},
-							"window_type": schema.StringAttribute{
-								Optional:            true,
-								MarkdownDescription: EnumValuesDescription("TeamGroupingSettingsV3", "window_type"),
-							},
-						},
-					},
-				},
-			},
+			"default": models.GroupingDefaultAttribute("The grouping settings applied to this team's alerts on every alert route they match."),
 		},
 	}
 }
@@ -116,9 +90,11 @@ func (r *IncidentTeamGroupingPreferenceResource) ValidateConfig(ctx context.Cont
 		return
 	}
 
+	var aiEnabled types.Bool
 	var windowSeconds types.Int64
 	var windowType types.String
 	var groupingKeys types.Set
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, settings.AtName("ai_enabled"), &aiEnabled)...)
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, settings.AtName("window_seconds"), &windowSeconds)...)
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, settings.AtName("window_type"), &windowType)...)
 	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, settings.AtName("grouping_keys"), &groupingKeys)...)
@@ -150,6 +126,10 @@ func (r *IncidentTeamGroupingPreferenceResource) ValidateConfig(ctx context.Cont
 	if !groupingKeys.IsNull() && !groupingKeys.IsUnknown() {
 		resp.Diagnostics.AddAttributeError(settings.AtName("grouping_keys"), "Invalid attribute combination",
 			"`grouping_keys` must not be set when `default.settings.enabled` is false.")
+	}
+	if !aiEnabled.IsUnknown() && aiEnabled.ValueBool() {
+		resp.Diagnostics.AddAttributeError(settings.AtName("ai_enabled"), "Invalid attribute combination",
+			"`ai_enabled` can only be true when `default.settings.enabled` is true.")
 	}
 }
 

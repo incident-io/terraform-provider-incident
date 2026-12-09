@@ -30,8 +30,12 @@ If you need to regenerate the client, you first need to copy the following file 
 
 ```
 # If your core repository is one level up, this would be:
-cp ../core/server/lib/openapi/public-schema-v3-including-secret-endpoints.json internal/apischema
+jq 'del(."x-webhooks")' ../core/server/lib/openapi/public-schema-v3-including-secret-endpoints.json \
+  > internal/apischema/public-schema-v3-including-secret-endpoints.json
 ```
+
+This drops the webhook definitions, which the client doesn't use. Don't copy
+`public-schema-v3-no-webhooks.json` instead: it leaves out endpoints the provider calls.
 
 And then run `go generate ./internal/client`
 
@@ -92,6 +96,10 @@ For example, a Slack channel ID or a Team catalog type. Set these up using these
 ```
 export TF_ACC_CHANNEL_ID=C07U7JMC29J
 export TF_TEAM_TYPE_NAME=Team
+# A standalone status page the structure test can take over. It puts the page's own
+# components back when it is done, but pick one nothing else depends on. CI gives each
+# matrix leg its own page: see .github/workflows/test.yml.
+export TF_ACC_STATUS_PAGE_ID=01M48NHQQ881GJN79WWXHX7Q9K
 ```
 
 ## Running the provider locally

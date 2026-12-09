@@ -1,6 +1,73 @@
 ## Unreleased
 
-- Fix `incident_alert_route` rejecting every update with `When_alert_joins_group cannot be set when grouping is disabled` on a route whose grouping is off, once an earlier apply had left a `when_alert_joins_group` mode in state. A refresh now clears it; no configuration change is needed. (#633)
+## v7.14.0
+
+- Deprecate escalation priority and notification urgency on `incident_escalation_path` and `incident_escalation_path_template`. Priority on escalations has been replaced with escalation urgency, and notification urgency has been renamed to interruption level. Accordingly, `priority_one_of` on branches and (notification) `urgency` on targets have been deprecated. Configs that use them keep working unchanged. See the docs for [`incident_escalation_path`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path) and [`incident_escalation_path_template`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/escalation_path_template). (#712, #717)
+  - Replace `priority_one_of` with `urgency_one_of` on branches. Any priorities created before the switch to escalation urgency will have a corresponding urgency with the same ID.
+  - Replace (notification) `urgency` on targets with `interruption_level`. It accepts the same `high` / `low` values.
+  - The above changes must be applied to each escalation path or template all at once, a path or template which mixes them will be rejected.
+  - The `incident_escalation_path` and `incident_escalation_path_template` data sources set `urgency_one_of` for a path or template that branches on urgency, and set `interruption_level` on every target.
+- Deprecate notification urgency on `incident_policy`. Notification urgency has been renamed to interruption level. Accordingly, `high_urgency` and `low_urgency` in `on_call_readiness` have been deprecated. Configs that use them keep working unchanged. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/policy). (#723)
+  - Replace `high_urgency` with `high_interruption_level`, and `low_urgency` with `low_interruption_level`. They take the same rules.
+
+## v7.13.0
+
+- Add `alertmanager_options` to the `incident_alert_source` resource and data source. Its `one_alert_per_group` sets whether an Alertmanager source creates one alert per Alertmanager group, or one alert for each alert that fires. Leave the block out to keep the setting chosen in the dashboard. A new source groups alerts. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_source). (#711)
+- Fix `incident_schedule_rotation` changing who is on call when you edit another attribute, like `name`, after a phased `rollout`: an update now leaves `first_interval_starts_at` out unless you changed it. (#709)
+- Fix `incident_escalation_path` and `incident_escalation_path_template` rejecting a branch whose `then` names a sequence with no nodes, which is how an imported path that stops when the condition matches is written. Such a sequence now ends the escalation path. (#708)
+
+## v7.12.0
+
+- Fix `incident_status_page_structure` failing to plan with a "Value Conversion Error" when `items`, or a group's `components`, is built from a variable. (#701)
+- Add the `incident_alert_grouping_preference` resource, which manages the organisation's default alert grouping or one team's, including branches that group alerts differently by condition. It replaces `incident_team_grouping_preference`, which is now deprecated: move to it with a `moved` block. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_grouping_preference). (#691)
+- Add the `incident_alert_rules` resource, which manages an organisation's required or default alert rules, or one team's. Import existing required and default rules to manage them: destroying one empties it and hands it back to the dashboard. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#688)
+- Internal: Update `golang.org/x/sync` to 0.25.0 (#677) and `actions/setup-go` to 7.1.0 (#692).
+
+## v7.11.0
+
+- Add `ai_titles_enabled` to the `incident_alert_source` resource and data source, which gives alerts from the source an AI-improved title. Leave it unset to keep the current value. A new source has AI titles off. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_source). (#689)
+- Add `ai_instructions` to `incident_alert_route`'s `grouping_config.default` and `incident_team_grouping_preference`'s `default.settings`, which tells AI grouping how to group alerts. AI grouping instructions are in beta, so contact us if you'd like them turned on. Leave it out to have no instructions: removing it clears any instructions set in the dashboard. See the docs for [alert routes](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route) and [team grouping preferences](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/team_grouping_preference). (#689)
+
+## v7.10.0
+
+- Add `expires_at` to the `incident_api_key` resource and data source, which gives a key an expiry date. Changing it on an existing key needs a change to `token_version` in the same plan, because incident.io only changes a key's expiry when it rotates the key. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/api_key). (#694)
+
+## v7.9.0
+
+- Add `sns_options` to the `incident_alert_source` resource and data source, which sets how an SNS alert source deduplicates messages into alerts: `message_id` (one alert per message), `automatic` (one alert per CloudWatch alarm, Inspector or GuardDuty finding, or AWS Health event) or `custom` (a JSON path into the payload, set with `deduplication_key_path`). Leave the block out to keep the strategy chosen in the dashboard. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_source). (#676)
+
+## v7.8.0
+
+- Add `incident_catalog_entry_aliases` and `incident_catalog_entry_attribute_value`, which add custom aliases and your own attribute values to a catalog entry that something else owns, such as one incident.io syncs for a schedule, escalation path or user. Neither ever creates or deletes the entry. See the docs for [`incident_catalog_entry_aliases`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/catalog_entry_aliases) and [`incident_catalog_entry_attribute_value`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/catalog_entry_attribute_value). (#668)
+- `incident_catalog_type_attribute` no longer fails an apply when someone changes the same catalog type's schema at the same time, for example in the dashboard. (#668)
+- Update dependencies: `oapi-codegen/runtime` 1.8.0 (#663), `oapi-codegen/v2` 2.8.1 (#665), `kin-openapi` 0.152.0 (#664) and `goreleaser-action` 7.3.0 (#657).
+
+## v7.7.1
+
+- Build with Go 1.27.3, which fixes CVE-2026-111943 in `crypto/x509`.
+
+## v7.7.0
+
+- Add the `incident_alert_route` data source, which reads an alert route by `id` or `name`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/alert_route). (#645)
+- Add the `incident_escalation_path_template` data source, which reads an escalation path template by `id` or `name`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/escalation_path_template). (#646)
+- Add the `incident_maintenance_window` data source, which reads a maintenance window by `id` or `name`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/maintenance_window). (#647)
+
+## v7.6.1
+
+- Add `auto_run_mode` to the `incident_workflow` resource and data source. Set it to `confirm_before_running` to make a workflow ask for confirmation in the incident channel before it runs. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#650)
+
+## v7.6.0
+
+- Add the `incident_incident_form` resource, which manages an incident form as one resource: its elements in display order, with their conditions and defaults, and the expressions they reference. The organisation's default forms can't be created or deleted, so import one to manage it. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/incident_incident_form). (#637)
+- Add the `incident_incident_form` data source, which reads a form by `id`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/incident_incident_form). (#637)
+
+## v7.5.0
+
+- Add the `incident_status_page_component` resource, which manages a status page component: something a page reports the status of, placed on pages with `incident_status_page_structure`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/status_page_component). (#635)
+- Add the `incident_status_page_component` data source, which looks up a component by `id`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/status_page_component). (#635)
+- Add the `incident_status_page_structure` resource, which manages which components a standalone status page shows, in what order, how they are grouped, and how each is displayed. A group keeps its ID while it keeps its name. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/status_page_structure). (#639, #641)
+- Add the `shift_conflict` block to `incident_policy`, which makes a shift-conflict policy that flags anyone on call in two or more places at once. Like `vacation_conflict` it takes no configuration, so set it to `{}`, and its reminders go in `assignment_rules` without `bindings`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/policy). (#629)
+- Add `ai_enabled` to `incident_alert_route`'s `grouping_config.default` and `incident_team_grouping_preference`'s `default.settings`, which groups similar looking alerts with AI. AI alert grouping is in beta, so contact support for access; it defaults to `false`, and needs the team alert attribute as the only grouping key; see the docs for [alert routes](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route) and [team grouping preferences](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/team_grouping_preference). (#631)
 
 ## v7.4.0
 

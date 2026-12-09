@@ -24,8 +24,8 @@ resource "incident_escalation_path_template" "team_oncall" {
         {
           level = {
             targets = [{
-              type    = "schedule"
-              urgency = "high"
+              type               = "schedule"
+              interruption_level = "high"
               # Bound per templated path, from the param of that name.
               binding = { value_reference = "primary_schedule" }
             }]
@@ -35,9 +35,9 @@ resource "incident_escalation_path_template" "team_oncall" {
         {
           level = {
             targets = [{
-              type    = "user"
-              urgency = "high"
-              binding = { value_reference = "backup" }
+              type               = "user"
+              interruption_level = "high"
+              binding            = { value_reference = "backup" }
             }]
             time_to_ack_seconds = 600
           }
@@ -115,10 +115,10 @@ resource "incident_escalation_path_template" "primary_rotation" {
         {
           level = {
             targets = [{
-              type          = "schedule"
-              urgency       = "high"
-              schedule_mode = "currently_on_call_for_rota"
-              binding       = { expression_ref = "primary_rotation" }
+              type               = "schedule"
+              interruption_level = "high"
+              schedule_mode      = "currently_on_call_for_rota"
+              binding            = { expression_ref = "primary_rotation" }
             }]
             time_to_ack_seconds = 300
           }

@@ -23,14 +23,16 @@ import (
 // shared sequence conversions.
 
 // escalationPathTemplateTarget is a target on a template node: either a concrete id, as on
-// an escalation path, or a binding the template resolves per templated path.
+// an escalation path, or a binding the template resolves per templated path. Like a path's
+// target, it sets one of Urgency and InterruptionLevel.
 type escalationPathTemplateTarget struct {
-	ID             types.String                       `tfsdk:"id"`
-	Type           types.String                       `tfsdk:"type"`
-	Urgency        types.String                       `tfsdk:"urgency"`
-	ScheduleMode   types.String                       `tfsdk:"schedule_mode"`
-	SelectedRotaID types.String                       `tfsdk:"selected_rota_id"`
-	Binding        *models.IncidentEngineParamBinding `tfsdk:"binding"`
+	ID                types.String                       `tfsdk:"id"`
+	Type              types.String                       `tfsdk:"type"`
+	Urgency           types.String                       `tfsdk:"urgency"`
+	InterruptionLevel types.String                       `tfsdk:"interruption_level"`
+	ScheduleMode      types.String                       `tfsdk:"schedule_mode"`
+	SelectedRotaID    types.String                       `tfsdk:"selected_rota_id"`
+	Binding           *models.IncidentEngineParamBinding `tfsdk:"binding"`
 }
 
 func escalationPathTemplateTargetAttrTypes() map[string]attr.Type {
@@ -82,8 +84,13 @@ func escalationPathTemplateTargetsAttribute(docType string) schema.ListNestedAtt
 					Required:            true,
 				},
 				"urgency": schema.StringAttribute{
-					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV2", "urgency"),
-					Required:            true,
+					MarkdownDescription: targetUrgencyDescription,
+					DeprecationMessage:  targetUrgencyDeprecation,
+					Optional:            true,
+				},
+				"interruption_level": schema.StringAttribute{
+					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV3", "interruption_level") + " Required.",
+					Optional:            true,
 				},
 				"schedule_mode": schema.StringAttribute{
 					MarkdownDescription: EnumValuesDescription("EscalationPathTargetWithBindingV2", "schedule_mode"),
@@ -138,11 +145,12 @@ func validateEscalationPathTemplateTarget(target escalationPathTemplateTarget, d
 	// rotations, so a rota-scoped mode doesn't need selected_rota_id.
 	if !hasBinding || !rotaRequiredScheduleModes[target.ScheduleMode.ValueString()] {
 		validateEscalationPathTarget(IncidentEscalationPathTarget{
-			ID:             target.ID,
-			Type:           target.Type,
-			Urgency:        target.Urgency,
-			ScheduleMode:   target.ScheduleMode,
-			SelectedRotaID: target.SelectedRotaID,
+			ID:                target.ID,
+			Type:              target.Type,
+			Urgency:           target.Urgency,
+			InterruptionLevel: target.InterruptionLevel,
+			ScheduleMode:      target.ScheduleMode,
+			SelectedRotaID:    target.SelectedRotaID,
 		}, diags)
 	}
 
@@ -191,11 +199,12 @@ func escalationPathTemplateTargetsToPayload(ctx context.Context, list types.List
 func escalationPathTemplateTargetsFromAPI(ctx context.Context, targets []client.EscalationPathTargetWithBindingV2, diags *diag.Diagnostics) types.List {
 	targetModels := lo.Map(targets, func(target client.EscalationPathTargetWithBindingV2, _ int) escalationPathTemplateTarget {
 		out := escalationPathTemplateTarget{
-			ID:             types.StringNull(),
-			Type:           types.StringValue(string(target.Type)),
-			Urgency:        types.StringValue(string(target.Urgency)),
-			ScheduleMode:   types.StringNull(),
-			SelectedRotaID: types.StringNull(),
+			ID:                types.StringNull(),
+			Type:              types.StringValue(string(target.Type)),
+			Urgency:           types.StringValue(string(target.Urgency)),
+			InterruptionLevel: types.StringNull(),
+			ScheduleMode:      types.StringNull(),
+			SelectedRotaID:    types.StringNull(),
 		}
 		if target.Id != nil && *target.Id != "" {
 			out.ID = types.StringValue(*target.Id)
@@ -215,6 +224,35 @@ func escalationPathTemplateTargetsFromAPI(ctx context.Context, targets []client.
 	list, d := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: escalationPathTemplateTargetAttrTypes()}, targetModels)
 	diags.Append(d...)
 	return list
+}
+
+// escalationPathTemplateTargetsFromAPIV3 is escalationPathTemplateTargetsFromAPI for a
+// template read through V3, which calls the high/low setting interruption_level.
+func escalationPathTemplateTargetsFromAPIV3(ctx context.Context, targets []client.EscalationPathTargetWithBindingV3, diags *diag.Diagnostics) types.List {
+	// Everything but the high/low setting is the same in both versions, so read it as V2
+	// and move the setting across.
+	list := escalationPathTemplateTargetsFromAPI(ctx, models.ConvertAPIType[[]client.EscalationPathTargetWithBindingV2](targets), diags)
+
+	converted := decodeTemplateTargets(ctx, list, diags)
+	for index, target := range targets {
+		converted[index].Urgency = types.StringNull()
+		converted[index].InterruptionLevel = types.StringValue(string(target.InterruptionLevel))
+	}
+
+	out, d := types.ListValueFrom(ctx, types.ObjectType{AttrTypes: escalationPathTemplateTargetAttrTypes()}, converted)
+	diags.Append(d...)
+	return out
+}
+
+// escalationPathTemplateTargetsToPayloadV3 is escalationPathTemplateTargetsToPayload for a
+// template written through V3.
+func escalationPathTemplateTargetsToPayloadV3(ctx context.Context, list types.List, diags *diag.Diagnostics) []client.EscalationPathTargetWithBindingPayloadV3 {
+	targets := decodeTemplateTargets(ctx, list, diags)
+	out := models.ConvertAPIType[[]client.EscalationPathTargetWithBindingPayloadV3](escalationPathTemplateTargetsToPayload(ctx, list, diags))
+	for index, target := range targets {
+		out[index].InterruptionLevel = client.EscalationPathTargetWithBindingPayloadV3InterruptionLevel(target.InterruptionLevel.ValueString())
+	}
+	return out
 }
 
 // The level and notify_channel conversions below reuse the escalation path's for everything

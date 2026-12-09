@@ -3,8 +3,12 @@
 page_title: "incident_team_grouping_preference Resource - terraform-provider-incident"
 subcategory: ""
 description: |-
+  ~> Deprecated: use incident_alert_grouping_preference with kind = "team", which also manages the
+  team's grouping branches. This resource keeps working. That resource's page explains how to move a preference
+  over with a moved block.
   Manage how each team's alerts are grouped, on every alert route.
   A team's grouping preference takes priority over the default grouping of any alert route its alerts match. A team without one groups by each route's own settings.
+  This API manages a preference's default only, and an update keeps its branches. Use the Alert Grouping Preferences API to manage branches.
   A team has at most one preference, and it cannot move to another team: changing team_id destroys the
   preference and creates one for the new team. The settings use the field names of an alert route's
   grouping_config, so a team's preference can be written by copying the route block it replaces.
@@ -14,9 +18,15 @@ description: |-
 
 # incident_team_grouping_preference (Resource)
 
+~> **Deprecated:** use `incident_alert_grouping_preference` with `kind = "team"`, which also manages the
+team's grouping branches. This resource keeps working. That resource's page explains how to move a preference
+over with a `moved` block.
+
 Manage how each team's alerts are grouped, on every alert route.
 
 A team's grouping preference takes priority over the default grouping of any alert route its alerts match. A team without one groups by each route's own settings.
+
+This API manages a preference's default only, and an update keeps its branches. Use the Alert Grouping Preferences API to manage branches.
 
 A team has at most one preference, and it cannot move to another team: changing `team_id` destroys the
 preference and creates one for the new team. The settings use the field names of an alert route's
@@ -100,18 +110,24 @@ resource "incident_team_grouping_preference" "payments" {
 
 Required:
 
-- `settings` (Attributes) How a team's alerts are grouped together, on every alert route (see [below for nested schema](#nestedatt--default--settings))
+- `settings` (Attributes) How alerts are grouped together (see [below for nested schema](#nestedatt--default--settings))
 
 <a id="nestedatt--default--settings"></a>
 ### Nested Schema for `default.settings`
 
 Required:
 
-- `enabled` (Boolean) Whether the team's alerts are grouped. When false, none of the team's alerts are grouped, regardless of any alert route grouping config.
+- `enabled` (Boolean) Whether these alerts are grouped. When false, none of them are grouped.
 
 Optional:
 
-- `grouping_keys` (Attributes Set) Which alert attributes the team's alerts are grouped by. Only set when grouping is enabled. (see [below for nested schema](#nestedatt--default--settings--grouping_keys))
+- `ai_enabled` (Boolean) Use AI to group similar looking alerts. AI alert grouping can only group alerts that are attributed to the same team, so grouping keys must be empty or only contain the team alert attribute. Private alerts are not grouped unless AI incident access allows private incidents and alerts. Omit it on an update to keep the current value.
+- `ai_instructions` (String) Optional instructions the model follows when AI groups these alerts, such as how the systems you run relate to each other. Up to 2000 characters.
+
+AI grouping instructions are in beta. Contact us if you'd like them turned on for your organisation.
+
+Leave the attribute out to have no instructions. Removing it clears any instructions the route or team has, including ones set in the dashboard.
+- `grouping_keys` (Attributes Set) Which alert attributes these alerts are grouped by. Only set when grouping is enabled. (see [below for nested schema](#nestedatt--default--settings--grouping_keys))
 - `window_seconds` (Number) How long the grouping window is, in seconds. Must be between 60 (1 minute) and 172800 (48 hours). Only set when grouping is enabled.
 - `window_type` (String) How the grouping window behaves. 'rolling' keeps the window open for window_seconds after the most recent alert, so the group stays open as long as alerts keep arriving. 'fixed' opens the window when the first alert arrives and always closes window_seconds later. Only set when grouping is enabled. Possible values are: `rolling`, `fixed`.
 

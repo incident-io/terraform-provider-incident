@@ -231,10 +231,14 @@ resource "incident_alert_source" "security_scanner" {
 ### Required
 
 - `name` (String) The name of this alert source, for the user's reference
-- `source_type` (String) Type of alert source. Possible values are: `alertmanager`, `app_optics`, `azure_monitor`, `azure_devops`, `big_panda`, `bugsnag`, `checkly`, `chronosphere`, `cloudwatch`, `cloudflare`, `coralogix`, `cronitor`, `crowdstrike_falcon`, `dash0`, `datadog`, `dynatrace`, `elasticsearch`, `email`, `expel`, `github_issue`, `google_cloud`, `google_secops`, `grafana`, `heartbeat`, `http`, `http_custom`, `honeycomb`, `icinga2`, `incoming_calls`, `jira`, `jsm`, `logzio`, `monte_carlo`, `nagios`, `new_relic`, `opsgenie`, `prtg`, `pager_duty`, `panther`, `pingdom`, `posthog`, `runscope`, `sns`, `salesforce_case`, `sentry`, `sentry_metric`, `service_now`, `splunk`, `status_cake`, `status_page_views`, `sumo_logic`, `uptime`, `vercel`, `wiz`, `zendesk`.
+- `source_type` (String) Type of alert source. Possible values are: `alertmanager`, `app_optics`, `azure_monitor`, `azure_devops`, `big_panda`, `bugsnag`, `checkly`, `chronosphere`, `cloudwatch`, `cloudflare`, `coralogix`, `cronitor`, `crowdstrike_falcon`, `dash0`, `datadog`, `dynatrace`, `elasticsearch`, `email`, `expel`, `git_guardian`, `github_issue`, `google_cloud`, `google_secops`, `grafana`, `heartbeat`, `http`, `http_custom`, `honeycomb`, `icinga2`, `incoming_calls`, `jira`, `jsm`, `logzio`, `monte_carlo`, `nagios`, `new_relic`, `opsgenie`, `prtg`, `pager_duty`, `panther`, `pingdom`, `posthog`, `runscope`, `sns`, `salesforce_case`, `sentry`, `sentry_metric`, `service_now`, `splunk`, `status_cake`, `status_page_views`, `sumo_logic`, `uptime`, `upwind`, `vercel`, `wiz`, `zendesk`.
 
 ### Optional
 
+- `ai_titles_enabled` (Boolean) Whether to improve the titles of alerts from this source with AI. We create one title format for each kind of alert and reuse it, so the same alert gets a consistent title each time it fires.
+
+Leave the attribute unset to keep the current value, so AI titles turned on in the dashboard stay on after an unrelated apply. A new source created without it has AI titles off.
+- `alertmanager_options` (Attributes) (see [below for nested schema](#nestedatt--alertmanager_options))
 - `auto_resolve_incident_alerts` (Boolean) Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
 - `auto_resolve_timeout_minutes` (Number) How long to wait before automatically resolving alerts from this source
 - `description` (Attributes) (see [below for nested schema](#nestedatt--description))
@@ -252,6 +256,7 @@ Only heartbeat sources can be paused, and only once one has received its first p
 - `owning_team_ids` (Set of String) IDs of the teams that own this alert source
 - `priority` (Attributes) (see [below for nested schema](#nestedatt--priority))
 - `rate_limit_sharding` (Attributes) Controls how this source's ingest rate limit is split into buckets. (see [below for nested schema](#nestedatt--rate_limit_sharding))
+- `sns_options` (Attributes) (see [below for nested schema](#nestedatt--sns_options))
 - `title` (Attributes) (see [below for nested schema](#nestedatt--title))
 - `unlock_in_dashboard` (Boolean) Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
 - `visible_to_teams` (Attributes) (see [below for nested schema](#nestedatt--visible_to_teams))
@@ -263,6 +268,14 @@ Only heartbeat sources can be paused, and only once one has received its first p
 - `id` (String) Unique identifier for this alert source
 - `secret_token` (String, Sensitive) The token to use when sending alerts to this source. Only returned to callers with permission to update the source.
 - `version` (Number) The source's current version, which increments on every write. Pass it back as expected_version to reject a write built from a stale read.
+
+<a id="nestedatt--alertmanager_options"></a>
+### Nested Schema for `alertmanager_options`
+
+Required:
+
+- `one_alert_per_group` (Boolean) Whether to create one alert per evaluation group or one alert per series within a group
+
 
 <a id="nestedatt--description"></a>
 ### Nested Schema for `description`
@@ -1246,6 +1259,18 @@ Optional:
 Required:
 
 - `rate_limit_shard_key_path` (String) JSON path to a value that splits this source's rate limit into per-value buckets.
+
+
+<a id="nestedatt--sns_options"></a>
+### Nested Schema for `sns_options`
+
+Required:
+
+- `deduplication_strategy` (String) How messages are grouped into alerts. message_id: every SNS message makes its own alert (Grafana notifications are grouped by their group key). automatic: CloudWatch alarms are grouped by alarm name, as the CloudWatch source does by default, and Inspector, GuardDuty and AWS Health events by the finding or event they are about. Every other message makes its own alert. custom: messages are grouped by the value at deduplication_key_path. New sources start on automatic. Possible values are: `message_id`, `automatic`, `custom`.
+
+Optional:
+
+- `deduplication_key_path` (String) For the custom strategy, a JSON path into the SNS payload that gives the deduplication key. When the path doesn't resolve, the message makes its own alert.
 
 
 <a id="nestedatt--title"></a>
