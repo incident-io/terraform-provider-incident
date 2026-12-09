@@ -122,6 +122,26 @@ func (d *IncidentWorkflowDataSource) Schema(ctx context.Context, req datasource.
 					},
 				},
 			},
+			"failure_notification_config": schema.SingleNestedAttribute{
+				MarkdownDescription: "Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults.",
+				Computed:            true,
+				Attributes: map[string]schema.Attribute{
+					"chat_channel_ids": schema.SetAttribute{
+						MarkdownDescription: apischema.Docstring("WorkflowFailureNotificationConfigV2", "chat_channel_ids"),
+						Computed:            true,
+						ElementType:         types.StringType,
+					},
+					"email_addresses": schema.SetAttribute{
+						MarkdownDescription: apischema.Docstring("WorkflowFailureNotificationConfigV2", "email_addresses"),
+						Computed:            true,
+						ElementType:         types.StringType,
+					},
+					"notify_admins_and_owners": schema.BoolAttribute{
+						MarkdownDescription: apischema.Docstring("WorkflowFailureNotificationConfigV2", "notify_admins_and_owners"),
+						Computed:            true,
+					},
+				},
+			},
 			"runs_on_incidents": schema.StringAttribute{
 				MarkdownDescription: EnumValuesDescription("WorkflowV2", "runs_on_incidents"),
 				Computed:            true,
