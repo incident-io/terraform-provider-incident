@@ -62,7 +62,7 @@ func GroupingPreferenceBlocks() map[string]schema.Block {
 						},
 					},
 					"condition_groups": conditionGroups,
-					"settings":         groupingSettingsAttribute(),
+					"settings":         groupingSettingsAttribute(false),
 				},
 			},
 		},

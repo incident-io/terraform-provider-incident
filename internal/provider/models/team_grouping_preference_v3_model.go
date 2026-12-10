@@ -42,12 +42,24 @@ func GroupingDefaultAttribute(description string) schema.SingleNestedAttribute {
 		Required:            true,
 		MarkdownDescription: description,
 		Attributes: map[string]schema.Attribute{
-			"settings": groupingSettingsAttribute(),
+			"settings": groupingSettingsAttribute(true),
 		},
 	}
 }
 
-func groupingSettingsAttribute() schema.SingleNestedAttribute {
+// groupingSettingsAttribute is one branch's settings. keepAIEnabled is for the default,
+// where AI grouping runs: a conditional branch only serves alert rules, which never AI-group.
+func groupingSettingsAttribute(keepAIEnabled bool) schema.SingleNestedAttribute {
+	aiEnabled := schema.BoolAttribute{
+		Optional:            true,
+		Computed:            true,
+		Default:             booldefault.StaticBool(false),
+		MarkdownDescription: apischema.Docstring("AlertGroupingSettingsV3", "ai_enabled"),
+	}
+	if keepAIEnabled {
+		aiEnabled = AIEnabledAttribute(apischema.Docstring("AlertGroupingSettingsV3", "ai_enabled"))
+	}
+
 	return schema.SingleNestedAttribute{
 		Required:            true,
 		MarkdownDescription: apischema.Docstring("AlertGroupingDefaultBranchV3", "settings"),
@@ -56,12 +68,7 @@ func groupingSettingsAttribute() schema.SingleNestedAttribute {
 				Required:            true,
 				MarkdownDescription: apischema.Docstring("AlertGroupingSettingsV3", "enabled"),
 			},
-			"ai_enabled": schema.BoolAttribute{
-				Optional:            true,
-				Computed:            true,
-				Default:             booldefault.StaticBool(false),
-				MarkdownDescription: apischema.Docstring("AlertGroupingSettingsV3", "ai_enabled"),
-			},
+			"ai_enabled":      aiEnabled,
 			"ai_instructions": AIInstructionsAttribute(apischema.Docstring("AlertGroupingSettingsV3", "ai_instructions")),
 			"grouping_keys": schema.SetNestedAttribute{
 				Optional:            true,
@@ -184,7 +191,7 @@ func (s *TeamGroupingPreferenceSettingsModel) toPayload() client.AlertGroupingSe
 		return client.GroupingKeyV3{Reference: key.Reference.ValueString()}
 	})
 	settings.GroupingKeys = &keys
-	settings.AiEnabled = lo.ToPtr(s.AIEnabled.ValueBool())
+	settings.AiEnabled = AIEnabledPointer(s.AIEnabled)
 	if !s.WindowSeconds.IsNull() {
 		settings.WindowSeconds = lo32(s.WindowSeconds.ValueInt64())
 	}
