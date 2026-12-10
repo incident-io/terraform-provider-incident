@@ -140,6 +140,11 @@ func (r *IncidentTeamGroupingPreferenceResource) Create(ctx context.Context, req
 		return
 	}
 
+	resp.Diagnostics.Append(plan.Default.UseConfigAIEnabled(ctx, req.Config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
 	result, err := r.client.TeamGroupingPreferencesV3CreateWithResponse(ctx, plan.ToCreatePayload())
 	if err != nil {
 		if isAPINotYetAvailable(err) {
@@ -205,6 +210,11 @@ func (r *IncidentTeamGroupingPreferenceResource) Update(ctx context.Context, req
 	if !found {
 		tflog.Warn(ctx, fmt.Sprintf("Team grouping preference with ID %s not found: removing from state.", plan.ID.ValueString()))
 		resp.State.RemoveResource(ctx)
+		return
+	}
+
+	resp.Diagnostics.Append(plan.Default.UseConfigAIEnabled(ctx, req.Config)...)
+	if resp.Diagnostics.HasError() {
 		return
 	}
 
