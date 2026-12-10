@@ -34,6 +34,7 @@ type AlertRuleSetResourceModel struct {
 
 type AlertRuleBlockModel struct {
 	ID              types.String           `tfsdk:"id"`
+	Enabled         types.Bool             `tfsdk:"enabled"`
 	MessageTemplate *Binding               `tfsdk:"message_template"`
 	Branches        []AlertRuleBranchModel `tfsdk:"branch"`
 }
@@ -92,7 +93,14 @@ func AlertRuleSetBlocks() map[string]schema.Block {
 			MarkdownDescription: apischema.Docstring("AlertRuleSetV3", "blocks"),
 			NestedObject: schema.NestedBlockObject{
 				Attributes: map[string]schema.Attribute{
-					"id":               alertRuleIDAttribute("AlertRuleBlockV3"),
+					"id": alertRuleIDAttribute("AlertRuleBlockV3"),
+					"enabled": schema.BoolAttribute{
+						Optional: true,
+						Computed: true,
+						MarkdownDescription: "Whether the block runs. A disabled block is kept, but never matches an alert. " +
+							"A new block starts enabled. Removing `enabled` from the config does not re-enable a block: " +
+							"set `enabled = true` to turn it back on.",
+					},
 					"message_template": BindingAttribute("The alert message template for this block, in place of the set's: its ID, or a reference. Leave it out to use the set's template."),
 				},
 				Blocks: map[string]schema.Block{
@@ -262,7 +270,7 @@ func (m AlertRuleSetResourceModel) expressionsToPayload() ([]client.ExpressionPa
 	return expressions, err
 }
 
-func alertRuleBlocksToPayload(blocks []AlertRuleBlockModel) ([]client.AlertRuleBlockV3, error) {
+func alertRuleBlocksToPayload(blocks []AlertRuleBlockModel) ([]client.AlertRuleBlockPayloadV3, error) {
 	var errs []error
 	actionsToPayload := func(branchID types.String, actions []AlertRuleActionV3Model) []client.AlertRuleActionV3 {
 		payload, err := AlertRuleActionsV3ToPayload(actions)
@@ -272,9 +280,11 @@ func alertRuleBlocksToPayload(blocks []AlertRuleBlockModel) ([]client.AlertRuleB
 		return payload
 	}
 
-	payload := lo.Map(blocks, func(block AlertRuleBlockModel, _ int) client.AlertRuleBlockV3 {
-		out := client.AlertRuleBlockV3{
+	payload := lo.Map(blocks, func(block AlertRuleBlockModel, _ int) client.AlertRuleBlockPayloadV3 {
+		out := client.AlertRuleBlockPayloadV3{
 			Id: block.ID.ValueString(),
+			// Unknown when the plan couldn't resolve it: left out, the API keeps the block's state.
+			Enabled: lo.Ternary(block.Enabled.IsUnknown(), nil, block.Enabled.ValueBoolPointer()),
 			Branches: lo.Map(block.Branches, func(branch AlertRuleBranchModel, _ int) client.AlertRuleBranchV3 {
 				payload := client.AlertRuleBranchV3{
 					Id:              branch.ID.ValueString(),
@@ -356,6 +366,7 @@ func (AlertRuleSetResourceModel) FromAPI(set client.AlertRuleSetV3, prior *Alert
 	result.Blocks = lo.Map(set.Blocks, func(block client.AlertRuleBlockV3, _ int) AlertRuleBlockModel {
 		return AlertRuleBlockModel{
 			ID:              types.StringValue(block.Id),
+			Enabled:         types.BoolValue(block.Enabled),
 			MessageTemplate: ReconcileBinding(priorBlockTemplates[block.Id], block.MessageTemplate),
 			Branches: lo.Map(block.Branches, func(branch client.AlertRuleBranchV3, _ int) AlertRuleBranchModel {
 				return AlertRuleBranchModel{
