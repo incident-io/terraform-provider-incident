@@ -42,6 +42,7 @@ func TestAccIncidentAlertGroupingPreferenceResource(t *testing.T) {
 				),
 				ConfigStateChecks: []statecheck.StateCheck{
 					branchID.AddStateValue(groupingPreferenceAddress, tfjsonpath.New("branch").AtSliceIndex(0).AtMapKey("id")),
+					statecheck.ExpectIdentityValueMatchesState(groupingPreferenceAddress, tfjsonpath.New("id")),
 				},
 			},
 			// Refresh and ensure there's no perpetual diff.
@@ -58,6 +59,11 @@ func TestAccIncidentAlertGroupingPreferenceResource(t *testing.T) {
 				ResourceName:      groupingPreferenceAddress,
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+			{
+				ResourceName:    groupingPreferenceAddress,
+				ImportState:     true,
+				ImportStateKind: resource.ImportBlockWithResourceIdentity,
 			},
 			{
 				Config: testAccIncidentAlertGroupingPreferenceConfig(true),
