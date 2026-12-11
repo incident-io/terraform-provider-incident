@@ -1628,3 +1628,123 @@ resource "incident_workflow" "example" {
 }
 `, struct{ Block string }{Block: block})
 }
+
+// TestAccIncidentWorkflowResourceAgentAccess checks that leaving agent_access out leaves the
+// workflow's agent access alone, that grants give the workflow its own access, and that an
+// empty grants set moves it back to the Workflows agent's access.
+func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
+	ownAccess := `
+  agent_access = {
+    grants = [
+      {
+        resource   = { type = "organization" }
+        privileges = ["documents.view", "chatbots.use", "incidents.view"]
+      }
+    ]
+  }`
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			// Left out: the workflow uses the Workflows agent's access.
+			{
+				Config: testAccIncidentWorkflowConfigAgentAccess(""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_access.grants.#"),
+				),
+			},
+			// Grants give the workflow its own access, in any order.
+			{
+				Config: testAccIncidentWorkflowConfigAgentAccess(ownAccess),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "1"),
+					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.0.resource.type", "organization"),
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_access.grants.0.resource.id"),
+					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.0.privileges.#", "3"),
+				),
+			},
+			{
+				ResourceName:      "incident_workflow.example",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			// Left out again: Terraform stops managing it, and the access stays.
+			{
+				Config: testAccIncidentWorkflowConfigAgentAccess(""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "1"),
+				),
+			},
+			// No grants: back to the Workflows agent's access.
+			{
+				Config: testAccIncidentWorkflowConfigAgentAccess(`
+  agent_access = { grants = [] }`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "0"),
+				),
+			},
+		},
+	})
+}
+
+// TestAccIncidentWorkflowResourceAgentAccessOrganizationID checks that a grant naming an
+// ID for the organization is refused at plan time.
+func TestAccIncidentWorkflowResourceAgentAccessOrganizationID(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccIncidentWorkflowConfigAgentAccess(`
+  agent_access = {
+    grants = [
+      {
+        resource   = { type = "organization", id = "01FCNDV6P870EA6S7TK1DSYDG0" }
+        privileges = ["chatbots.use", "incidents.view"]
+      }
+    ]
+  }`),
+				ExpectError: regexp.MustCompile("Organization grant names an ID"),
+			},
+		},
+	})
+}
+
+func testAccIncidentWorkflowConfigAgentAccess(agentAccess string) string {
+	return testRunTemplate("incident_workflow_agent_access", `
+resource "incident_workflow" "example" {
+  name    = {{ stableSuffix "Agent access workflow" | quote }}
+  trigger = "incident.updated"
+  condition_groups = [
+    {
+      conditions = [
+        {
+          subject        = "incident.status.category"
+          operation      = "one_of"
+          param_bindings = [{ array_value = [{ literal = "open" }] }]
+        }
+      ]
+    }
+  ]
+  steps = [
+    {
+      id   = "01HXVEA7Y0VWQBJB4F2X8WNRW6"
+      name = "incident.create_follow_ups"
+      param_bindings = [
+        { value = { reference = "incident" } },
+        { array_value = [{ literal = "Write postmortem" }] },
+        {}
+      ]
+    }
+  ]
+  expressions            = []
+  once_for               = ["incident"]
+  continue_on_step_error = false
+  runs_on_incidents      = "newly_created"
+  runs_on_incident_modes = ["standard"]
+  state                  = "draft"
+  {{ .AgentAccess }}
+}
+`, struct{ AgentAccess string }{AgentAccess: agentAccess})
+}
