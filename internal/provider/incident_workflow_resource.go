@@ -580,7 +580,9 @@ func agentAccessAttribute() schema.SingleNestedAttribute {
 		MarkdownDescription: apischema.Docstring("WorkflowV2", "agent_access") +
 			"\n\nLeave it out to leave the workflow's agent access as it is, and not manage it in Terraform. " +
 			"Set `grants = []` to move the workflow back to the Workflows agent's access. " +
-			"Grants must include the Workflows agent's locked privileges: they aren't added for you.",
+			"Grants must include the Workflows agent's locked privileges: they aren't added for you. " +
+			"To manage it, the API key needs `access_grants.view` as well as `access_grants.update`: " +
+			"the API leaves `agent_access` out for a key without `access_grants.view`.",
 		Optional: true,
 		Computed: true,
 		PlanModifiers: []planmodifier.Object{

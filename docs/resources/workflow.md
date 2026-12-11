@@ -642,7 +642,7 @@ resource "incident_workflow" "subscribe_csms" {
 
 - `agent_access` (Attributes) A workflow's own access for its agent steps
 
-Leave it out to leave the workflow's agent access as it is, and not manage it in Terraform. Set `grants = []` to move the workflow back to the Workflows agent's access. Grants must include the Workflows agent's locked privileges: they aren't added for you. (see [below for nested schema](#nestedatt--agent_access))
+Leave it out to leave the workflow's agent access as it is, and not manage it in Terraform. Set `grants = []` to move the workflow back to the Workflows agent's access. Grants must include the Workflows agent's locked privileges: they aren't added for you. To manage it, the API key needs `access_grants.view` as well as `access_grants.update`: the API leaves `agent_access` out for a key without `access_grants.view`. (see [below for nested schema](#nestedatt--agent_access))
 - `auto_run_mode` (String) Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
 - `delay` (Attributes) Configuration controlling workflow delay behaviour (see [below for nested schema](#nestedatt--delay))
 - `failure_notification_config` (Attributes) Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner. (see [below for nested schema](#nestedatt--failure_notification_config))
