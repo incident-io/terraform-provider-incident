@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)
+
 ## v7.15.0
 
 - Fix `incident_alert_route`, `incident_alert_grouping_preference` and `incident_team_grouping_preference` turning AI grouping off on every apply when the config leaves `ai_enabled` out, which undid AI grouping turned on in the dashboard. Leaving it out now keeps the current value. A new route or preference still has AI grouping off. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route). (#745)
