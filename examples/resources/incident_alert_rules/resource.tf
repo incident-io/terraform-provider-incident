@@ -79,11 +79,18 @@ resource "incident_alert_rules" "required" {
   kind = "required"
 
   block {
-    id = "investigate"
+    id = "post-every-alert"
 
     branch {
-      id      = "always"
-      actions = [{ id = "start-investigation", type = "investigate" }]
+      id = "always"
+      actions = [{
+        id   = "post-to-alerts-channel"
+        type = "post_slack"
+        post_slack = {
+          channels = { values = ["C07654321"] }
+          mode     = "per_alert"
+        }
+      }]
     }
   }
 }

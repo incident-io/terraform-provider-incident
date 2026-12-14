@@ -169,3 +169,94 @@ func TestAlertRulesModifyPlan(t *testing.T) {
 		assert.Zero(t, *requests)
 	})
 }
+
+// planBlocksEnabled plans config over a prior state, where a nil prior is a create, and returns
+// each planned block's enabled. A block is an id and its enabled, null where the config omits it.
+func planBlocksEnabled(t *testing.T, prior, config []models.AlertRuleBlockModel) []types.Bool {
+	t.Helper()
+
+	r := &IncidentAlertRulesResource{}
+	s := declaredResourceSchema(t.Context(), r)
+	value := func(blocks []models.AlertRuleBlockModel) tftypes.Value {
+		plan := tfsdk.Plan{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(t.Context()), nil)}
+		if blocks != nil {
+			require.False(t, plan.Set(t.Context(), &models.AlertRuleSetResourceModel{
+				ID:                types.StringValue("01EXISTING"),
+				UnlockInDashboard: types.BoolNull(),
+				Kind:              types.StringValue("default"),
+				TeamID:            types.StringNull(),
+				Version:           types.Int64Null(),
+				Blocks:            blocks,
+			}).HasError())
+		}
+		return plan.Raw
+	}
+	// Terraform plans a computed attribute the config omits as unknown.
+	planned := lo.Map(config, func(block models.AlertRuleBlockModel, _ int) models.AlertRuleBlockModel {
+		if block.Enabled.IsNull() {
+			block.Enabled = types.BoolUnknown()
+		}
+		return block
+	})
+
+	resp := resource.ModifyPlanResponse{Plan: tfsdk.Plan{Schema: s, Raw: value(planned)}}
+	r.ModifyPlan(t.Context(), resource.ModifyPlanRequest{
+		Config: tfsdk.Config{Schema: s, Raw: value(config)},
+		Plan:   tfsdk.Plan{Schema: s, Raw: value(planned)},
+		State:  tfsdk.State{Schema: s, Raw: value(prior)},
+	}, &resp)
+	require.False(t, resp.Diagnostics.HasError(), "%v", resp.Diagnostics)
+
+	var got models.AlertRuleSetResourceModel
+	require.False(t, resp.Plan.Get(t.Context(), &got).HasError())
+
+	return lo.Map(got.Blocks, func(block models.AlertRuleBlockModel, _ int) types.Bool { return block.Enabled })
+}
+
+func TestAlertRulesModifyPlanBlockEnabled(t *testing.T) {
+	block := func(id string, enabled types.Bool) models.AlertRuleBlockModel {
+		return models.AlertRuleBlockModel{ID: types.StringValue(id), Enabled: enabled}
+	}
+	on, off, omitted := types.BoolValue(true), types.BoolValue(false), types.BoolNull()
+
+	t.Run("a create plans omitted blocks as enabled", func(t *testing.T) {
+		got := planBlocksEnabled(t, nil, []models.AlertRuleBlockModel{block("a", omitted), block("b", off)})
+		assert.Equal(t, []types.Bool{on, off}, got)
+	})
+
+	t.Run("a reorder keeps each block's state by id", func(t *testing.T) {
+		got := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", off), block("b", on)},
+			[]models.AlertRuleBlockModel{block("b", omitted), block("a", omitted)})
+		assert.Equal(t, []types.Bool{on, off}, got)
+	})
+
+	t.Run("an inserted block starts enabled", func(t *testing.T) {
+		got := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", off), block("b", off)},
+			[]models.AlertRuleBlockModel{block("a", omitted), block("new", omitted), block("b", omitted)})
+		assert.Equal(t, []types.Bool{off, on, off}, got)
+	})
+
+	t.Run("toggling plans the configured value", func(t *testing.T) {
+		disabled := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", on)}, []models.AlertRuleBlockModel{block("a", off)})
+		assert.Equal(t, []types.Bool{off}, disabled)
+
+		enabled := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", off)}, []models.AlertRuleBlockModel{block("a", on)})
+		assert.Equal(t, []types.Bool{on}, enabled)
+	})
+
+	t.Run("removing enabled from the config keeps the state's value", func(t *testing.T) {
+		got := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", off)}, []models.AlertRuleBlockModel{block("a", omitted)})
+		assert.Equal(t, []types.Bool{off}, got)
+	})
+
+	t.Run("state written before blocks had enabled is left for the API", func(t *testing.T) {
+		got := planBlocksEnabled(t,
+			[]models.AlertRuleBlockModel{block("a", omitted)}, []models.AlertRuleBlockModel{block("a", omitted)})
+		assert.Equal(t, []types.Bool{types.BoolUnknown()}, got)
+	})
+}
