@@ -1,5 +1,7 @@
 ## Unreleased
 
+## v7.16.0
+
 - Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)
 - Add `is_private` to `escalate` actions on `incident_alert_rules`, to page privately. It defaults to `false`, so leaving it out of the config pages publicly. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#720)
 - Remove `investigate` from the `type` values of an action on `incident_alert_rules`. The API no longer accepts it, so a config that names it now fails at plan rather than at apply: remove the action. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules). (#720)
