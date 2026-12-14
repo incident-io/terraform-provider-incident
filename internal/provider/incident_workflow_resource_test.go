@@ -1537,3 +1537,94 @@ resource "incident_workflow" "example" {
 }
 `, struct{ Name, AutoRunMode string }{Name: name, AutoRunMode: autoRunMode})
 }
+
+// TestAccIncidentWorkflowResourceFailureNotificationConfig checks that a custom failure
+// notification config round-trips, and that removing the block puts the workflow back on
+// the organization's defaults. The API keeps the current config when the field is left
+// out, so the provider has to ask for the defaults explicitly.
+func TestAccIncidentWorkflowResourceFailureNotificationConfig(t *testing.T) {
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccIncidentWorkflowConfigFailureNotifications(""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "failure_notification_config"),
+				),
+			},
+			{
+				Config: testAccIncidentWorkflowConfigFailureNotifications(`failure_notification_config = {
+    email_addresses          = ["ops@example.com"]
+    notify_admins_and_owners = false
+  }`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_workflow.example", "failure_notification_config.email_addresses.#", "1"),
+					resource.TestCheckTypeSetElemAttr("incident_workflow.example", "failure_notification_config.email_addresses.*", "ops@example.com"),
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "failure_notification_config.chat_channel_ids"),
+					resource.TestCheckResourceAttr("incident_workflow.example", "failure_notification_config.notify_admins_and_owners", "false"),
+				),
+			},
+			{
+				ResourceName:      "incident_workflow.example",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			// An empty block emails only admins and owners, the default for that field.
+			{
+				Config: testAccIncidentWorkflowConfigFailureNotifications(`failure_notification_config = {}`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "failure_notification_config.email_addresses"),
+					resource.TestCheckResourceAttr("incident_workflow.example", "failure_notification_config.notify_admins_and_owners", "true"),
+				),
+			},
+			{
+				Config: testAccIncidentWorkflowConfigFailureNotifications(""),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("incident_workflow.example", "failure_notification_config"),
+				),
+			},
+		},
+	})
+}
+
+// testAccIncidentWorkflowConfigFailureNotifications renders a workflow with the given
+// failure_notification_config block spliced in (empty string omits it).
+func testAccIncidentWorkflowConfigFailureNotifications(block string) string {
+	return testRunTemplate("incident_workflow_failure_notifications", `
+resource "incident_workflow" "example" {
+  name    = {{ stableSuffix "Failure notifications workflow" | quote }}
+  trigger = "incident.updated"
+  condition_groups = [
+    {
+      conditions = [
+        {
+          subject        = "incident.status.category"
+          operation      = "one_of"
+          param_bindings = [{ array_value = [{ literal = "open" }] }]
+        }
+      ]
+    }
+  ]
+  steps = [
+    {
+      id   = "01HXVEA7Y0VWQBJB4F2X8WNRW6"
+      name = "incident.create_follow_ups"
+      param_bindings = [
+        { value = { reference = "incident" } },
+        { array_value = [{ literal = "Write postmortem" }] },
+        {}
+      ]
+    }
+  ]
+  expressions            = []
+  once_for               = ["incident"]
+  {{ .Block }}
+  private_incident_scope = "none"
+  continue_on_step_error = false
+  runs_on_incidents      = "newly_created"
+  runs_on_incident_modes = ["standard"]
+  state                  = "draft"
+}
+`, struct{ Block string }{Block: block})
+}

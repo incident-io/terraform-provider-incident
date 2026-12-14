@@ -39,6 +39,7 @@ output "autoassign_incident_lead_steps" {
 - `continue_on_step_error` (Boolean) Whether to continue executing the workflow if a step fails
 - `delay` (Attributes) Configuration controlling workflow delay behaviour (see [below for nested schema](#nestedatt--delay))
 - `expressions` (Attributes Set) Expressions that make variables available in the scope (see [below for nested schema](#nestedatt--expressions))
+- `failure_notification_config` (Attributes) Who we notify when a run of this workflow fails. Null when the workflow uses your organization's defaults. (see [below for nested schema](#nestedatt--failure_notification_config))
 - `folder` (String) Folder to display the workflow in
 - `form_fields` (Attributes List) User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
 
@@ -393,6 +394,16 @@ Read-Only:
 
 
 
+
+
+<a id="nestedatt--failure_notification_config"></a>
+### Nested Schema for `failure_notification_config`
+
+Read-Only:
+
+- `chat_channel_ids` (Set of String) Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+- `email_addresses` (Set of String) Email addresses to notify, up to 20
+- `notify_admins_and_owners` (Boolean) Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
 
 
 <a id="nestedatt--form_fields"></a>

@@ -210,6 +210,11 @@ func (r *IncidentAlertGroupingPreferenceResource) Create(ctx context.Context, re
 		return
 	}
 
+	resp.Diagnostics.Append(plan.Default.UseConfigAIEnabled(ctx, req.Config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
 	payload, err := plan.ToCreatePayload(plan.Kind.ValueString(), plan.TeamID.ValueStringPointer())
 	if err != nil {
 		resp.Diagnostics.AddError("Invalid grouping preference", err.Error())
@@ -272,6 +277,11 @@ func (r *IncidentAlertGroupingPreferenceResource) Update(ctx context.Context, re
 		return
 	}
 	id := prior.ID.ValueString()
+
+	resp.Diagnostics.Append(plan.Default.UseConfigAIEnabled(ctx, req.Config)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 
 	payload, err := plan.ToUpdatePayload()
 	if err != nil {

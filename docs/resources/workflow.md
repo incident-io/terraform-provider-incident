@@ -642,6 +642,7 @@ resource "incident_workflow" "subscribe_csms" {
 
 - `auto_run_mode` (String) Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
 - `delay` (Attributes) Configuration controlling workflow delay behaviour (see [below for nested schema](#nestedatt--delay))
+- `failure_notification_config` (Attributes) Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner. (see [below for nested schema](#nestedatt--failure_notification_config))
 - `folder` (String) Folder to display the workflow in
 - `form_fields` (Attributes List) User-configured form fields available in the workflow scope. Allowed on manually-triggered workflows, and on workflows with an `auto_run_mode` of `confirm_before_running`.
 
@@ -1044,6 +1045,16 @@ Required:
 
 - `conditions_apply_over_delay` (Boolean) If this workflow is delayed, whether the conditions should be rechecked between trigger firing and execution
 - `for_seconds` (Number) Delay in seconds between trigger firing and running the workflow
+
+
+<a id="nestedatt--failure_notification_config"></a>
+### Nested Schema for `failure_notification_config`
+
+Optional:
+
+- `chat_channel_ids` (Set of String) Slack channel IDs to post to, up to 10. An empty list posts to no channel.
+- `email_addresses` (Set of String) Email addresses to notify, up to 20. Write each address in lowercase.
+- `notify_admins_and_owners` (Boolean) Whether we email every admin and owner. Defaults to true. On a private incident, we only email the admins and owners who can see it.
 
 
 <a id="nestedatt--form_fields"></a>

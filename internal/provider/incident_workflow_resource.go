@@ -40,27 +40,28 @@ func NewIncidentWorkflowResource() resource.Resource {
 }
 
 type IncidentWorkflowResourceModel struct {
-	ID                        types.String                         `tfsdk:"id"`
-	UnlockInDashboard         types.Bool                           `tfsdk:"unlock_in_dashboard"`
-	Name                      types.String                         `tfsdk:"name"`
-	Folder                    types.String                         `tfsdk:"folder"`
-	Shortform                 types.String                         `tfsdk:"shortform"`
-	Trigger                   types.String                         `tfsdk:"trigger"`
-	ConditionGroups           models.IncidentEngineConditionGroups `tfsdk:"condition_groups"`
-	Steps                     []IncidentWorkflowStep               `tfsdk:"steps"`
-	Expressions               models.IncidentEngineExpressions     `tfsdk:"expressions"`
-	OnceFor                   []types.String                       `tfsdk:"once_for"`
-	IncludePrivateIncidents   types.Bool                           `tfsdk:"include_private_incidents"`
-	PrivateIncidentScope      types.String                         `tfsdk:"private_incident_scope"`
-	IncludePrivateEscalations types.Bool                           `tfsdk:"include_private_escalations"`
-	OwningTeamIDs             types.Set                            `tfsdk:"owning_team_ids"`
-	ContinueOnStepError       types.Bool                           `tfsdk:"continue_on_step_error"`
-	Delay                     *IncidentWorkflowDelay               `tfsdk:"delay"`
-	RunsOnIncidents           types.String                         `tfsdk:"runs_on_incidents"`
-	RunsOnIncidentModes       types.Set                            `tfsdk:"runs_on_incident_modes"`
-	State                     types.String                         `tfsdk:"state"`
-	AutoRunMode               types.String                         `tfsdk:"auto_run_mode"`
-	FormFields                []IncidentWorkflowFormField          `tfsdk:"form_fields"`
+	ID                        types.String                               `tfsdk:"id"`
+	UnlockInDashboard         types.Bool                                 `tfsdk:"unlock_in_dashboard"`
+	Name                      types.String                               `tfsdk:"name"`
+	Folder                    types.String                               `tfsdk:"folder"`
+	Shortform                 types.String                               `tfsdk:"shortform"`
+	Trigger                   types.String                               `tfsdk:"trigger"`
+	ConditionGroups           models.IncidentEngineConditionGroups       `tfsdk:"condition_groups"`
+	Steps                     []IncidentWorkflowStep                     `tfsdk:"steps"`
+	Expressions               models.IncidentEngineExpressions           `tfsdk:"expressions"`
+	OnceFor                   []types.String                             `tfsdk:"once_for"`
+	IncludePrivateIncidents   types.Bool                                 `tfsdk:"include_private_incidents"`
+	PrivateIncidentScope      types.String                               `tfsdk:"private_incident_scope"`
+	IncludePrivateEscalations types.Bool                                 `tfsdk:"include_private_escalations"`
+	OwningTeamIDs             types.Set                                  `tfsdk:"owning_team_ids"`
+	ContinueOnStepError       types.Bool                                 `tfsdk:"continue_on_step_error"`
+	Delay                     *IncidentWorkflowDelay                     `tfsdk:"delay"`
+	RunsOnIncidents           types.String                               `tfsdk:"runs_on_incidents"`
+	RunsOnIncidentModes       types.Set                                  `tfsdk:"runs_on_incident_modes"`
+	State                     types.String                               `tfsdk:"state"`
+	AutoRunMode               types.String                               `tfsdk:"auto_run_mode"`
+	FormFields                []IncidentWorkflowFormField                `tfsdk:"form_fields"`
+	FailureNotificationConfig *IncidentWorkflowFailureNotificationConfig `tfsdk:"failure_notification_config"`
 }
 
 // IncidentWorkflowFormField represents a form field presented to the user when
@@ -215,6 +216,7 @@ We'd generally recommend building workflows in our [web dashboard](https://app.i
 					stringplanmodifier.UseStateForUnknown(),
 				},
 			},
+			"failure_notification_config": failureNotificationConfigAttribute(),
 			"form_fields": schema.ListNestedAttribute{
 				MarkdownDescription: apischema.Docstring("WorkflowV2", "form_fields") +
 					"\n\nThe order of the list is the order the fields appear in the form. " +
@@ -297,6 +299,8 @@ func (r *IncidentWorkflowResource) Create(ctx context.Context, req resource.Crea
 		State:               lo.ToPtr(client.WorkflowsCreateWorkflowPayloadV2State(data.State.ValueString())),
 		FormFields:          toPayloadFormFields(data.FormFields),
 		Annotations:         workflowAnnotations(data.UnlockInDashboard, r.terraformVersion),
+
+		FailureNotificationConfig: toPayloadFailureNotificationConfig(data.FailureNotificationConfig),
 	}
 
 	// Forward whichever privacy fields and auto_run_mode the user set in config
@@ -390,6 +394,8 @@ func (r *IncidentWorkflowResource) Update(ctx context.Context, req resource.Upda
 		FormFields:          toPayloadFormFields(data.FormFields),
 		Annotations:         workflowAnnotations(data.UnlockInDashboard, r.terraformVersion),
 		SkipStepUpgrades:    lo.ToPtr(true),
+
+		FailureNotificationConfig: toPayloadFailureNotificationConfig(data.FailureNotificationConfig),
 	}
 
 	// Forward whichever privacy fields and auto_run_mode the user set in config
