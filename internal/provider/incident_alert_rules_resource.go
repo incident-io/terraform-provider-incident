@@ -172,8 +172,8 @@ func planBlockEnabled(ctx context.Context, req resource.ModifyPlanRequest, resp 
 
 // planEscalateIsPrivate plans is_private where the config leaves it out of an escalate action:
 // the prior state's value for the action with the same id, or for an action without an id, the
-// one at the same place in the same branch, which after an import holds the server's id.
-// Anything else stays unknown and is sent without it, so the API starts a new action public.
+// one at the same place in the same branch. Anything else stays unknown and is sent without it,
+// so the API keeps its value for a known id and starts a new action public.
 func planEscalateIsPrivate(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
 	var prior []models.AlertRuleBlockModel
 	if !req.State.Raw.IsNull() {
@@ -190,8 +190,9 @@ func planEscalateIsPrivate(ctx context.Context, req resource.ModifyPlanRequest, 
 			if action.Escalate == nil {
 				continue
 			}
-			byPlace[fmt.Sprintf("%s#%d", branch, idx)] = action.Escalate.IsPrivate
-			if !action.ID.IsNull() {
+			if action.ID.IsNull() {
+				byPlace[fmt.Sprintf("%s#%d", branch, idx)] = action.Escalate.IsPrivate
+			} else {
 				byID[action.ID.ValueString()] = action.Escalate.IsPrivate
 			}
 		}

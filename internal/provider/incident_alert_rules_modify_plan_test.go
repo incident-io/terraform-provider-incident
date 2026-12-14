@@ -345,13 +345,6 @@ func TestAlertRulesModifyPlanEscalateIsPrivate(t *testing.T) {
 		assert.Equal(t, []types.Bool{private}, got)
 	})
 
-	t.Run("an imported action, whose config has no id, keeps the value at its place", func(t *testing.T) {
-		got := planEscalatesPrivate(t,
-			[]models.AlertRuleActionV3Model{escalate("01SERVER", private)},
-			[]models.AlertRuleActionV3Model{escalate("", omitted)})
-		assert.Equal(t, []types.Bool{private}, got)
-	})
-
 	t.Run("an action inserted before one without an id doesn't hand its value on", func(t *testing.T) {
 		got := planEscalatesPrivate(t,
 			[]models.AlertRuleActionV3Model{escalate("", private)},
