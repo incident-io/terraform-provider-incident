@@ -275,7 +275,10 @@ func TestGroupingPreferenceImportFindsTheKind(t *testing.T) {
 	} {
 		t.Run(tc.wantKind, func(t *testing.T) {
 			api := &fakeGroupingAPI{preferences: groupingPreferencesAPI()}
-			resp := resource.ImportStateResponse{State: tfsdk.State{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(ctx), nil)}}
+			resp := resource.ImportStateResponse{
+				State:    tfsdk.State{Schema: s, Raw: tftypes.NewValue(s.Type().TerraformType(ctx), nil)},
+				Identity: testIdentity(ctx, ""),
+			}
 			api.resource(t).ImportState(ctx, resource.ImportStateRequest{ID: tc.id}, &resp)
 			require.False(t, resp.Diagnostics.HasError(), "%v", resp.Diagnostics)
 

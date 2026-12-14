@@ -19,18 +19,18 @@ resource "incident_escalation_path" "urgent_support" {
   # that is an update to your own state, not a change to the path.
   #
   # The first plan will still propose an update, for the node ids v6 minted for
-  # the nodes it wasn't told the names of. That one can't be written around: apply
-  # it once and it settles. See the guide.
+  # the nodes it wasn't told the names of: apply it once and it settles. A config
+  # that named every node plans no such update. See the guide.
   start = "main"
 
   sequences = {
     main = {
       nodes = [
         {
-          # Keep an id on the nodes something loops back to, and leave it off the
-          # rest: an unnamed node gets one derived from its position, which is
-          # stable across applies. A node your v6 config named keeps its name, so
-          # this is the id a loop can still rely on after the upgrade.
+          # Keep every id your v6 config gave a node: removing one plans it away.
+          # Leave it off the nodes that had none and the nodes you add: an
+          # unnamed node gets one derived from its position, which is stable
+          # across applies. A loop can rely on a name kept from v6.
           id = "start"
           branch = {
             # The raw engine condition becomes one attribute per thing an
@@ -50,7 +50,10 @@ resource "incident_escalation_path" "urgent_support" {
     main_then = {
       nodes = [
         {
+          # type, if_else and repeat are gone from nodes.
           level = {
+            # urgency is now interruption_level, with the same values. Change
+            # every target on the path at once.
             targets = [{
               type               = "user"
               id                 = data.incident_user.on_call.id

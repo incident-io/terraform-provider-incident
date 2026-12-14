@@ -1,6 +1,8 @@
 ## Unreleased
 
 - Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)
+- Add resource identity to `incident_alert_rules` and `incident_alert_grouping_preference`, so on Terraform 1.12 or later an `import` block can name one with `identity = { id = "..." }` as well as `id`. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules#import) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_grouping_preference#import). (#719)
+- Fix the deprecation warning on `incident_schedule_beta`, `incident_schedule_rotation_beta`, `incident_escalation_path_beta`, `incident_alert_source_beta` and `incident_alert_source_attribute_beta`. Its `moved` block named an example resource rather than yours, so pasting it planned a destroy and a create instead of a rename; it now names `<name>` for you to replace. (#719)
 
 ## v7.15.0
 

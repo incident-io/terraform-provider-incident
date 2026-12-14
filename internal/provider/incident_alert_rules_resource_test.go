@@ -7,6 +7,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/statecheck"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
 const alertRulesAddress = "incident_alert_rules.test"
@@ -37,6 +39,9 @@ func TestAccIncidentAlertRulesResource(t *testing.T) {
 					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.1.post_slack.channel_visibility", "private"),
 					resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.branch.0.id", "has-description"),
 				),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectIdentityValueMatchesState(alertRulesAddress, tfjsonpath.New("id")),
+				},
 			},
 			// Refresh and ensure there's no perpetual diff.
 			{
@@ -52,6 +57,11 @@ func TestAccIncidentAlertRulesResource(t *testing.T) {
 				ResourceName:      alertRulesAddress,
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+			{
+				ResourceName:    alertRulesAddress,
+				ImportState:     true,
+				ImportStateKind: resource.ImportBlockWithResourceIdentity,
 			},
 			// Changing a condition and an action is an update in place, and writes the next version.
 			{
