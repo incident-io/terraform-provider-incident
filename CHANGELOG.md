@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Add resource identity to `incident_alert_rules` and `incident_alert_grouping_preference`, so on Terraform 1.12 or later an `import` block can name one with `identity = { id = "..." }` as well as `id`. See the docs for [`incident_alert_rules`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_rules#import) and [`incident_alert_grouping_preference`](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_grouping_preference#import). (#719)
+- Fix the deprecation warning on `incident_schedule_beta`, `incident_schedule_rotation_beta`, `incident_escalation_path_beta`, `incident_alert_source_beta` and `incident_alert_source_attribute_beta`. Its `moved` block named an example resource rather than yours, so pasting it planned a destroy and a create instead of a rename; it now names `<name>` for you to replace. (#719)
+
 ## v7.15.0
 
 - Fix `incident_alert_route`, `incident_alert_grouping_preference` and `incident_team_grouping_preference` turning AI grouping off on every apply when the config leaves `ai_enabled` out, which undid AI grouping turned on in the dashboard. Leaving it out now keeps the current value. A new route or preference still has AI grouping off. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route). (#745)

@@ -26,6 +26,7 @@ var (
 	_ resource.ResourceWithValidateConfig = &IncidentAlertGroupingPreferenceResource{}
 	_ resource.ResourceWithModifyPlan     = &IncidentAlertGroupingPreferenceResource{}
 	_ resource.ResourceWithMoveState      = &IncidentAlertGroupingPreferenceResource{}
+	_ resource.ResourceWithIdentity       = &IncidentAlertGroupingPreferenceResource{}
 )
 
 type IncidentAlertGroupingPreferenceResource struct {
@@ -103,6 +104,10 @@ wrote them, but this one manages them: declare any the team has, or the next app
 		},
 		Blocks: models.GroupingPreferenceBlocks(),
 	}
+}
+
+func (r *IncidentAlertGroupingPreferenceResource) IdentitySchema(_ context.Context, _ resource.IdentitySchemaRequest, resp *resource.IdentitySchemaResponse) {
+	resp.IdentitySchema = idIdentitySchema
 }
 
 func (r *IncidentAlertGroupingPreferenceResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
@@ -234,6 +239,7 @@ func (r *IncidentAlertGroupingPreferenceResource) Create(ctx context.Context, re
 	tflog.Trace(ctx, fmt.Sprintf("created a grouping preference with id=%s", state.ID.ValueString()))
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), state.ID)...)
 }
 
 func (r *IncidentAlertGroupingPreferenceResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
@@ -254,6 +260,7 @@ func (r *IncidentAlertGroupingPreferenceResource) Read(ctx context.Context, req 
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, newState)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), newState.ID)...)
 }
 
 func (r *IncidentAlertGroupingPreferenceResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
@@ -301,6 +308,7 @@ func (r *IncidentAlertGroupingPreferenceResource) Update(ctx context.Context, re
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), state.ID)...)
 }
 
 // Delete removes a team's preference. The organisation default always exists once saved, so
@@ -319,26 +327,32 @@ func (r *IncidentAlertGroupingPreferenceResource) Delete(ctx context.Context, re
 	}
 }
 
-// ImportState takes the preference's ID, for a team's preference and the organisation
-// default alike.
+// ImportState takes the preference's ID, as an ID or an identity, for a team's preference and
+// the organisation default alike.
 func (r *IncidentAlertGroupingPreferenceResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	state, found := r.show(ctx, req.ID, nil, resp.Diagnostics.AddError)
+	id := importID(ctx, req, &resp.Diagnostics)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	state, found := r.show(ctx, id, nil, resp.Diagnostics.AddError)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 	if !found {
 		resp.Diagnostics.AddError("Grouping Preference Not Found",
-			fmt.Sprintf("No alert grouping preference with ID %q exists.", req.ID))
+			fmt.Sprintf("No alert grouping preference with ID %q exists.", id))
 		return
 	}
 
-	claimResourceOnImport(ctx, r.client, req.ID, &resp.Diagnostics,
+	claimResourceOnImport(ctx, r.client, id, &resp.Diagnostics,
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAlertGroupingPreference, r.terraformVersion, r.markImportedAsManaged)
 	if resp.Diagnostics.HasError() {
 		return
 	}
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, state)...)
+	resp.Diagnostics.Append(resp.Identity.SetAttribute(ctx, path.Root("id"), state.ID)...)
 }
 
 // MoveState takes the state of an incident_team_grouping_preference, which this resource

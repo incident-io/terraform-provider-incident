@@ -25,10 +25,13 @@ description: |-
     id = "01ABC123DEF456GHI789JKL:01MNO456PQR789STU012VWX"
   }
   
-  Because the refresh reads title and description back in the API's spelling
-  rather than yours — equivalent JSON, different bytes — expect the first plan to ask to
-  rewrite both. Applying it writes what your configuration already says, and it settles. Run
-  terraform plan before you apply.
+  The refresh reads title and description back as the {{ }} template the
+  stored document spells, such as "{{title}}" and "{{description}}" for a
+  source that passes the alert's own through, or as the document itself where no template can
+  spell it. Write what the read gives and the first plan has nothing to rewrite. Write it any
+  other way, such as the jsonencoded document v6 took, and the first plan asks to
+  rewrite it: applying that writes what your configuration already says, and it settles. The
+  plan shows the form the read gives, so copy it from there rather than working it out.
   If you were already using incident_alert_source_beta, none of this applies: that name
   still works in v7, and renaming it to this one is a moved block whenever you want to
   make it.
@@ -65,10 +68,13 @@ import {
 }
 ```
 
-Because the refresh reads `title` and `description` back in the API's spelling
-rather than yours — equivalent JSON, different bytes — expect the first plan to ask to
-rewrite both. Applying it writes what your configuration already says, and it settles. Run
-`terraform plan` before you apply.
+The refresh reads `title` and `description` back as the `{{ }}` template the
+stored document spells, such as `"{{title}}"` and `"{{description}}"` for a
+source that passes the alert's own through, or as the document itself where no template can
+spell it. Write what the read gives and the first plan has nothing to rewrite. Write it any
+other way, such as the `jsonencode`d document v6 took, and the first plan asks to
+rewrite it: applying that writes what your configuration already says, and it settles. The
+plan shows the form the read gives, so copy it from there rather than working it out.
 
 If you were already using `incident_alert_source_beta`, none of this applies: that name
 still works in v7, and renaming it to this one is a `moved` block whenever you want to

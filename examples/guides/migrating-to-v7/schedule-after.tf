@@ -36,8 +36,9 @@ resource "incident_schedule_rotation" "primary" {
 # The rotation is the one thing that needs claiming: it was part of the schedule
 # in v6 and is its own resource now, so there is no state under this address to
 # carry over. A rotation is identified by its schedule as well as itself, and its
-# own ID is the one the old configuration chose - "primary", here - because the
-# old resource sent it.
+# own ID is the one the old resource held for it: the one the old configuration
+# chose - "primary", here - or one incident.io generated, if the configuration
+# was exported from the dashboard.
 import {
   to = incident_schedule_rotation.primary
   id = "01ABC123DEF456GHI789JKL:primary"

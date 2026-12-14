@@ -23,9 +23,10 @@ resource "incident_alert_source" "prometheus" {
 
   is_private = false
 
-  # template.expressions becomes expression and named_expression blocks, and
-  # template.visible_to_teams becomes visible_to_teams. An expression feeding a
-  # single attribute belongs on that attribute's resource.
+  # A Priority binding becomes priority = { value_literal = "..." } here, with no
+  # merge_strategy. template.visible_to_teams becomes visible_to_teams, with a
+  # list of teams as values. template.expressions becomes named_expression
+  # blocks on the resource that uses each one.
 }
 
 # Each entry of template.attributes becomes one of these. The binding's value
