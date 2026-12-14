@@ -275,28 +275,38 @@ resource "incident_alert_rules" "test" {
 }
 
 // TestAccIncidentAlertRulesEscalatePrivate checks is_private on an escalate action is set as
-// configured, and that removing it from the config plans it back to false.
+// configured, that removing it from the config keeps the current value, and that setting it
+// to false turns it off. The action has no id, so the server gives it a new one on every write
+// and only the provider can carry the value over.
 func TestAccIncidentAlertRulesEscalatePrivate(t *testing.T) {
 	if os.Getenv("TF_ACC_ALERT_RULES") == "" {
 		t.Skip("No TF_ACC_ALERT_RULES environment variable set, skipping")
 	}
 
+	const isPrivate = "block.0.branch.0.actions.0.escalate.is_private"
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
 				Config: testAccIncidentAlertRulesEscalateConfig("true"),
-				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "true"),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "true"),
 			},
 			{
 				Config: testAccIncidentAlertRulesEscalateConfig(""),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "true"),
+			},
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig("false"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(alertRulesAddress, plancheck.ResourceActionUpdate),
 					},
 				},
-				Check: resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "false"),
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "false"),
 			},
 			{
 				RefreshState: true,
@@ -351,7 +361,6 @@ resource "incident_alert_rules" "test" {
     branch {
       id = "always"
       actions = [{
-        id   = "page-path"
         type = "escalate"
         escalate = {
           escalation_paths = { values = [incident_escalation_path.test.id] }

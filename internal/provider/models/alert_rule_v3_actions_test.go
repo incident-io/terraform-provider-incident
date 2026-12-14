@@ -244,6 +244,29 @@ func TestAlertRuleActionRoundTrip(t *testing.T) {
 	}
 }
 
+// A new action's is_private is unknown, and goes unsent so the API starts it public.
+func TestAlertRuleEscalateIsPrivate(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		planned types.Bool
+		want    *bool
+	}{
+		{"unknown sends nothing", types.BoolUnknown(), nil},
+		{"true sends true", types.BoolValue(true), lo.ToPtr(true)},
+		{"false sends false", types.BoolValue(false), lo.ToPtr(false)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			payload, err := escalateAction(AlertRuleEscalateActionV3Model{
+				Users:     v3Values("U1"),
+				Mode:      types.StringValue("on_each_new_alert"),
+				IsPrivate: tc.planned,
+			}).ToPayload()
+			require.NoError(t, err)
+			assert.Equal(t, tc.want, payload.Escalate.IsPrivate)
+		})
+	}
+}
+
 // Leaving urgency out is how a rule pages at the alert priority's default urgency, so it
 // must reach the API as no urgency at all, not as an empty one.
 func TestAlertRuleEscalateUrgency(t *testing.T) {
