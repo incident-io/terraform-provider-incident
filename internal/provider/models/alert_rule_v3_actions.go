@@ -40,6 +40,7 @@ type AlertRuleEscalateActionV3Model struct {
 	Mode               types.String `tfsdk:"mode"`
 	GracePeriodSeconds types.Int64  `tfsdk:"grace_period_seconds"`
 	AutoCancel         types.Bool   `tfsdk:"auto_cancel"`
+	IsPrivate          types.Bool   `tfsdk:"is_private"`
 }
 
 type AlertRulePostActionV3Model struct {
@@ -80,7 +81,7 @@ func AlertRuleActionAttributes() map[string]schema.Attribute {
 		"type": schema.StringAttribute{
 			Required: true,
 			MarkdownDescription: apischema.DescribeEnumValues(
-				"Which action to take. Set the attribute of the same name with its parameters. `investigate` has none.",
+				"Which action to take. Set the attribute of the same name with its parameters.",
 				"AlertRuleActionV3", "type"),
 			Validators: []validator.String{
 				stringvalidator.OneOf(apischema.EnumValues("AlertRuleActionV3", "type")...),
@@ -117,6 +118,16 @@ func AlertRuleActionAttributes() map[string]schema.Attribute {
 					Computed:            true,
 					Default:             booldefault.StaticBool(false),
 					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "auto_cancel"),
+				},
+				"is_private": schema.BoolAttribute{
+					Optional: true,
+					Computed: true,
+					Default:  booldefault.StaticBool(false),
+					MarkdownDescription: "Whether to page privately. A private escalation notifies only private Slack channels. " +
+						"Only the people it pages, and people who can see its private incident, can see it. " +
+						"A private alert always pages privately. A later escalation linked to a public incident is public. " +
+						"Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, " +
+						"the escalation pages publicly, even if someone made it private in the dashboard.",
 				},
 			},
 		},
@@ -338,6 +349,7 @@ func (m *AlertRuleEscalateActionV3Model) toPayload() (*client.AlertRuleEscalateA
 	payload := &client.AlertRuleEscalateActionV3{
 		Mode:       (*client.AlertRuleEscalateActionV3Mode)(m.Mode.ValueStringPointer()),
 		AutoCancel: m.AutoCancel.ValueBoolPointer(),
+		IsPrivate:  m.IsPrivate.ValueBoolPointer(),
 	}
 	if !m.GracePeriodSeconds.IsNull() {
 		payload.GracePeriodSeconds = lo32(m.GracePeriodSeconds.ValueInt64())
@@ -467,6 +479,7 @@ func escalateActionFromAPI(escalate *client.AlertRuleEscalateActionV3, prior *Al
 		Mode:               types.StringNull(),
 		GracePeriodSeconds: types.Int64Null(),
 		AutoCancel:         types.BoolPointerValue(escalate.AutoCancel),
+		IsPrivate:          types.BoolPointerValue(escalate.IsPrivate),
 	}
 	if escalate.Mode != nil {
 		model.Mode = types.StringValue(string(*escalate.Mode))
