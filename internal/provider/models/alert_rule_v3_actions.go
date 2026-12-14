@@ -10,7 +10,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/booldefault"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/int64default"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringdefault"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -120,10 +122,13 @@ func AlertRuleActionAttributes() map[string]schema.Attribute {
 					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "auto_cancel"),
 				},
 				"is_private": schema.BoolAttribute{
-					Optional:            true,
-					Computed:            true,
-					Default:             booldefault.StaticBool(false),
-					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "is_private"),
+					Optional: true,
+					Computed: true,
+					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "is_private") +
+						" Removing `is_private` from the config keeps the current value: set `is_private = false` to page publicly.",
+					// The API keeps it by action id, and an action without one gets a new id on every
+					// write, so the stored value is planned and sent.
+					PlanModifiers: []planmodifier.Bool{boolplanmodifier.UseStateForUnknown()},
 				},
 			},
 		},
@@ -345,7 +350,8 @@ func (m *AlertRuleEscalateActionV3Model) toPayload() (*client.AlertRuleEscalateA
 	payload := &client.AlertRuleEscalateActionV3{
 		Mode:       (*client.AlertRuleEscalateActionV3Mode)(m.Mode.ValueStringPointer()),
 		AutoCancel: m.AutoCancel.ValueBoolPointer(),
-		IsPrivate:  m.IsPrivate.ValueBoolPointer(),
+		// Unknown only for a new action: omitted, the API starts it public.
+		IsPrivate: lo.Ternary(m.IsPrivate.IsUnknown(), nil, m.IsPrivate.ValueBoolPointer()),
 	}
 	if !m.GracePeriodSeconds.IsNull() {
 		payload.GracePeriodSeconds = lo32(m.GracePeriodSeconds.ValueInt64())

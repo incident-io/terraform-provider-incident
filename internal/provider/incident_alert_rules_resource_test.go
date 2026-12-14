@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
-	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
@@ -228,39 +227,54 @@ func TestAccIncidentAlertRulesBlockEnabled(t *testing.T) {
 	})
 }
 
-// TestAccIncidentAlertRulesEscalatePrivate checks an escalate action pages privately when set,
-// and that removing is_private plans it back to false, since the provider always sends it.
+// TestAccIncidentAlertRulesEscalatePrivate checks is_private on an escalate action is set as
+// configured, that removing it from the config keeps the current value, and that setting it
+// to false turns it off. The action has no id, so the server gives it a new one on every write
+// and only the provider can carry the value over.
 func TestAccIncidentAlertRulesEscalatePrivate(t *testing.T) {
 	if os.Getenv("TF_ACC_ALERT_RULES") == "" {
 		t.Skip("No TF_ACC_ALERT_RULES environment variable set, skipping")
 	}
 	email := testAccUniqueActiveUserEmail(t)
 
+	const isPrivate = "block.0.branch.0.actions.0.escalate.is_private"
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccIncidentAlertRulesEscalateConfig(email, true),
-				Check:  resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "true"),
+				Config: testAccIncidentAlertRulesEscalateConfig(email, "true"),
+				Check:  resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "true"),
 			},
 			{
-				Config: testAccIncidentAlertRulesEscalateConfig(email, false),
+				Config: testAccIncidentAlertRulesEscalateConfig(email, ""),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "true"),
+			},
+			{
+				Config: testAccIncidentAlertRulesEscalateConfig(email, "false"),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
-						plancheck.ExpectKnownValue(alertRulesAddress,
-							tfjsonpath.New("block").AtSliceIndex(0).AtMapKey("branch").AtSliceIndex(0).
-								AtMapKey("actions").AtSliceIndex(0).AtMapKey("escalate").AtMapKey("is_private"),
-							knownvalue.Bool(false)),
+						plancheck.ExpectResourceAction(alertRulesAddress, plancheck.ResourceActionUpdate),
 					},
 				},
-				Check: resource.TestCheckResourceAttr(alertRulesAddress, "block.0.branch.0.actions.0.escalate.is_private", "false"),
+				Check: resource.TestCheckResourceAttr(alertRulesAddress, isPrivate, "false"),
+			},
+			{
+				RefreshState: true,
+				PlanOnly:     true,
+				RefreshPlanChecks: resource.RefreshPlanChecks{
+					PostRefresh: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
+				},
 			},
 		},
 	})
 }
 
-func testAccIncidentAlertRulesEscalateConfig(email string, isPrivate bool) string {
+// testAccIncidentAlertRulesEscalateConfig leaves is_private out of the config when it is empty.
+func testAccIncidentAlertRulesEscalateConfig(email, isPrivate string) string {
 	return testRunTemplate("incident_alert_rules_escalate", `
 data "incident_catalog_type" "team" {
   name = {{ .TeamTypeName | quote }}
@@ -288,12 +302,11 @@ resource "incident_alert_rules" "test" {
     branch {
       id = "always"
       actions = [{
-        id   = "page-user"
         type = "escalate"
         escalate = {
           users = { values = [data.incident_user.pager.id] }
-{{- if .IsPrivate }}
-          is_private = true
+{{- with .IsPrivate }}
+          is_private = {{ . }}
 {{- end }}
         }
       }]
@@ -304,7 +317,7 @@ resource "incident_alert_rules" "test" {
 		TeamTypeName string
 		TeamName     string
 		Email        string
-		IsPrivate    bool
+		IsPrivate    string
 	}{
 		TeamTypeName: teamTypeName(),
 		TeamName:     StableSuffix("tf-acceptance-test-alert-rules-escalate-team"),
