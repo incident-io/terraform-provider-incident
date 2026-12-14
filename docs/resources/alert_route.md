@@ -10,6 +10,8 @@ description: |-
 
 # incident_alert_route (Resource)
 
+Moving to alert rules? Replace each route with a `removed` block that doesn't destroy it, as [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) describes.
+
 Configure your alert routes in incident.io.
 
 Alert routes define how alerts from different sources are processed, grouped, and routed to the right teams and people.
