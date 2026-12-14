@@ -645,7 +645,7 @@ func (m AlertRouteResourceModel) ToCreatePayloadV3() client.AlertRoutesCreatePay
 				})
 			}
 			groupingDefault.GroupingKeys = &groupKeys
-			groupingDefault.AiEnabled = lo.ToPtr(m.GroupingConfig.Default.AIEnabled.ValueBool())
+			groupingDefault.AiEnabled = AIEnabledPointer(m.GroupingConfig.Default.AIEnabled)
 			if !m.GroupingConfig.Default.WindowSeconds.IsNull() {
 				groupingDefault.WindowSeconds = lo32(m.GroupingConfig.Default.WindowSeconds.ValueInt64())
 			}

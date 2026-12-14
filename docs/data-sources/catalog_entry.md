@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   This data source provides information about a catalog entry.
   It can be used to look up a catalog entry by providing the catalog_type_id and an identifier.
-  The API will automatically match the identifier against names, external IDs, and aliases.
+  The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or use_name_as_identifier on incident_catalog_type).
 ---
 
 # incident_catalog_entry (Data Source)
@@ -13,7 +13,7 @@ description: |-
 This data source provides information about a catalog entry.
 It can be used to look up a catalog entry by providing the catalog_type_id and an identifier.
 
-The API will automatically match the identifier against names, external IDs, and aliases.
+The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or `use_name_as_identifier` on `incident_catalog_type`).
 
 
 
@@ -23,7 +23,7 @@ The API will automatically match the identifier against names, external IDs, and
 ### Required
 
 - `catalog_type_id` (String) ID of this catalog type
-- `identifier` (String) The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.
+- `identifier` (String) The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `use_name_as_identifier` turned on.
 
 ### Read-Only
 

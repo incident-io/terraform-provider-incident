@@ -43,7 +43,7 @@ func (i *IncidentCatalogEntryDataSource) Schema(ctx context.Context, req datasou
 		MarkdownDescription: `This data source provides information about a catalog entry.
 It can be used to look up a catalog entry by providing the catalog_type_id and an identifier.
 
-The API will automatically match the identifier against names, external IDs, and aliases.`,
+The identifier must exactly match the entry's external ID or one of its aliases. It matches the entry's name only when the catalog type references entries by name ("Reference entries by name" in the dashboard, or ` + "`use_name_as_identifier`" + ` on ` + "`incident_catalog_type`" + `).`,
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				MarkdownDescription: "The ID of the catalog entry",
@@ -54,7 +54,7 @@ The API will automatically match the identifier against names, external IDs, and
 				Required:            true,
 			},
 			"identifier": schema.StringAttribute{
-				MarkdownDescription: "The identifier to use for finding the catalog entry. This can be a name, external ID, or alias.",
+				MarkdownDescription: "The identifier to use for finding the catalog entry: its external ID or one of its aliases, or its name when the catalog type has `use_name_as_identifier` turned on.",
 				Required:            true,
 			},
 			"name": schema.StringAttribute{

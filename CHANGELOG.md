@@ -1,6 +1,10 @@
 ## Unreleased
 
 - Add the `incident_agent_access` resource, which sets an agent's default access by its `kind`. Destroying it stops Terraform managing that access and leaves it in place. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/agent_access). (#743)
+
+## v7.15.0
+
+- Fix `incident_alert_route`, `incident_alert_grouping_preference` and `incident_team_grouping_preference` turning AI grouping off on every apply when the config leaves `ai_enabled` out, which undid AI grouping turned on in the dashboard. Leaving it out now keeps the current value. A new route or preference still has AI grouping off. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route). (#745)
 - Add `failure_notification_config` to the `incident_workflow` resource and data source. It sets which Slack channels and email addresses are told when a run fails, and whether admins and owners are emailed. Leave it out to use your organization's defaults. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#742)
 
 ## v7.14.0
