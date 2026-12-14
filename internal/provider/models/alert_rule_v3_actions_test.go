@@ -9,6 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/defaults"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -228,15 +229,6 @@ func TestAlertRuleActionRoundTrip(t *testing.T) {
 				}
 			}`,
 		},
-		{
-			name: "investigate",
-			plan: AlertRuleActionV3Model{
-				ID:   types.StringNull(),
-				Type: types.StringValue("investigate"),
-			},
-			payload:  `{"type": "investigate"}`,
-			response: `{"id": "01SERVERASSIGNED", "type": "investigate"}`,
-		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			payload, err := tc.plan.ToPayload()
@@ -351,7 +343,11 @@ func TestAlertRuleActionDefaultsMatchTheServer(t *testing.T) {
 // The server assigns an id the config left out, and a new one on every write, so it can only
 // be kept when nothing says the config left it out: an import, or an action new to the list.
 func TestAlertRuleActionServerAssignedID(t *testing.T) {
-	response := decodeAction(t, `{"id": "01SERVERASSIGNED", "type": "investigate"}`)
+	response := decodeAction(t, `{
+		"id": "01SERVERASSIGNED",
+		"type": "create_incident",
+		"create_incident": {"auto_decline": false, "is_private": false}
+	}`)
 
 	for _, tc := range []struct {
 		name  string
@@ -428,10 +424,6 @@ func TestValidateAlertRuleActions(t *testing.T) {
 			action: AlertRuleActionV3Model{Type: types.StringValue("escalate"), Escalate: &AlertRuleEscalateActionV3Model{Users: users}},
 		},
 		{
-			name:   "investigate needs nothing",
-			action: AlertRuleActionV3Model{Type: types.StringValue("investigate")},
-		},
-		{
 			name:   "the type's attribute is missing",
 			action: AlertRuleActionV3Model{Type: types.StringValue("escalate")},
 			want:   []path.Path{at.AtName("escalate")},
@@ -439,7 +431,8 @@ func TestValidateAlertRuleActions(t *testing.T) {
 		{
 			name: "another type's attribute is set",
 			action: AlertRuleActionV3Model{
-				Type:      types.StringValue("investigate"),
+				Type:      types.StringValue("escalate"),
+				Escalate:  &AlertRuleEscalateActionV3Model{Users: users},
 				PostSlack: &AlertRulePostActionV3Model{Channels: v3Values("C1"), Mode: types.StringValue("per_alert")},
 			},
 			want: []path.Path{at.AtName("post_slack")},
@@ -611,6 +604,18 @@ func TestValidateAlertRuleActions(t *testing.T) {
 			assert.Equal(t, tc.want, got)
 		})
 	}
+}
+
+// The API refuses an investigate action, so planning one has to fail.
+func TestAlertRuleActionTypeRejectsInvestigate(t *testing.T) {
+	typeAttribute, ok := AlertRuleActionAttributes()["type"].(schema.StringAttribute)
+	require.True(t, ok)
+
+	var resp validator.StringResponse
+	for _, v := range typeAttribute.Validators {
+		v.ValidateString(t.Context(), validator.StringRequest{ConfigValue: types.StringValue("investigate")}, &resp)
+	}
+	assert.True(t, resp.Diagnostics.HasError())
 }
 
 // The schema has to load, and every attribute has to match a field of the model: a mismatch

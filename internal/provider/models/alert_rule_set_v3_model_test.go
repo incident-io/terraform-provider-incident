@@ -49,8 +49,9 @@ func requireSameState(t *testing.T, want, got AlertRuleSetResourceModel) {
 	}
 }
 
-// alertRuleSetResponse answers a write the way the API does, in its stored shape.
-func alertRuleSetResponse(t *testing.T, kind string, teamID *string, blocks []client.AlertRuleBlockV3, expressions []client.ExpressionPayloadV3) client.AlertRuleSetV3 {
+// alertRuleSetResponse answers a write the way the API does, in its stored shape. A block that
+// leaves enabled out is new to these tests, so it starts enabled.
+func alertRuleSetResponse(t *testing.T, kind string, teamID *string, blocks []client.AlertRuleBlockPayloadV3, expressions []client.ExpressionPayloadV3) client.AlertRuleSetV3 {
 	t.Helper()
 
 	raw, err := json.Marshal(blocks)
@@ -74,6 +75,7 @@ func alertRuleSetResponse(t *testing.T, kind string, teamID *string, blocks []cl
 		return lo.CoalesceSliceOrEmpty(groups)
 	}
 	for bi := range stored {
+		stored[bi].Enabled = lo.FromPtrOr(blocks[bi].Enabled, true)
 		for ri := range stored[bi].Branches {
 			branch := &stored[bi].Branches[ri]
 			branch.ConditionGroups = asStored(branch.ConditionGroups)
@@ -128,7 +130,14 @@ func conditionGroup(subject, operation string, bindings ...IncidentEngineParamBi
 	}}}
 }
 
+// alertRuleSetModel plans a block that leaves enabled out as enabled, as ModifyPlan does for a new block.
 func alertRuleSetModel(kind string, teamID types.String, blocks ...AlertRuleBlockModel) AlertRuleSetResourceModel {
+	for idx := range blocks {
+		if blocks[idx].Enabled.IsNull() {
+			blocks[idx].Enabled = types.BoolValue(true)
+		}
+	}
+
 	return AlertRuleSetResourceModel{
 		ID:                types.StringUnknown(),
 		UnlockInDashboard: types.BoolNull(),
@@ -161,6 +170,12 @@ func pageOnHighPriority() AlertRuleBlockModel {
 			},
 		},
 	}
+}
+
+func pageAction(id types.String) AlertRuleActionV3Model {
+	action := escalateAction(AlertRuleEscalateActionV3Model{Users: v3Values("U1")})
+	action.ID = id
+	return action
 }
 
 func TestAlertRuleSetSchemaIsValid(t *testing.T) {
@@ -217,8 +232,8 @@ func TestAlertRuleSetRoundTrip(t *testing.T) {
 					ID:      types.StringValue("always"),
 					Actions: []AlertRuleActionV3Model{escalateAction(AlertRuleEscalateActionV3Model{Users: v3Values("U1")})},
 					Branches: []AlertRuleNestedBranchModel{{
-						ID:      types.StringValue("investigate"),
-						Actions: []AlertRuleActionV3Model{{ID: types.StringValue("look"), Type: types.StringValue("investigate")}},
+						ID:      types.StringValue("nested"),
+						Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("look"))},
 					}},
 				}}},
 			),
@@ -248,6 +263,7 @@ func TestAlertRuleSetCreatePayload(t *testing.T) {
 		"expressions": [],
 		"blocks": [{
 			"id": "page-owning-team",
+			"enabled": true,
 			"branches": [
 				{
 					"id": "high-priority",
@@ -290,6 +306,36 @@ func TestAlertRuleSetUpdatePayload(t *testing.T) {
 	payload, err := alertRuleSetModel("team", types.StringValue("01TEAM")).ToUpdatePayload(4)
 	require.NoError(t, err)
 	assert.JSONEq(t, `{"version": 4, "blocks": [], "expressions": []}`, string(lo.Must(json.Marshal(payload))))
+}
+
+func TestAlertRuleSetBlockEnabled(t *testing.T) {
+	block := func(id string, enabled types.Bool) AlertRuleBlockModel {
+		return AlertRuleBlockModel{ID: types.StringValue(id), Enabled: enabled, Branches: []AlertRuleBranchModel{
+			{ID: types.StringValue(id + "-always"), Branches: []AlertRuleNestedBranchModel{}},
+		}}
+	}
+	plan := alertRuleSetModel("required", types.StringNull(),
+		block("on", types.BoolValue(true)), block("off", types.BoolValue(false)))
+
+	payload, err := plan.ToUpdatePayload(2)
+	require.NoError(t, err)
+	assert.Equal(t, []*bool{lo.ToPtr(true), lo.ToPtr(false)},
+		lo.Map(payload.Blocks, func(b client.AlertRuleBlockPayloadV3, _ int) *bool { return b.Enabled }))
+	requireSameState(t, applied(plan), applyAlertRuleSet(t, plan))
+
+	t.Run("an unknown value is left for the API", func(t *testing.T) {
+		unknown := alertRuleSetModel("required", types.StringNull(), block("new", types.BoolUnknown()))
+		payload, err := unknown.ToCreatePayload()
+		require.NoError(t, err)
+		assert.Nil(t, payload.Blocks[0].Enabled)
+	})
+
+	t.Run("import reads the API's value", func(t *testing.T) {
+		response := alertRuleSetResponse(t, "required", nil, payload.Blocks, nil)
+		imported := AlertRuleSetResourceModel{}.FromAPI(response, nil)
+		assert.Equal(t, []types.Bool{types.BoolValue(true), types.BoolValue(false)},
+			lo.Map(imported.Blocks, func(b AlertRuleBlockModel, _ int) types.Bool { return b.Enabled }))
+	})
 }
 
 func TestAlertRuleSetEmptyConditionGroups(t *testing.T) {
@@ -545,12 +591,12 @@ func TestValidateAlertRuleSet(t *testing.T) {
 		{
 			name: "action ids share one namespace with blocks and branches",
 			model: alertRuleSetModel("required", types.StringNull(),
-				block("investigate", AlertRuleBranchModel{
+				block("page", AlertRuleBranchModel{
 					ID:      types.StringValue("always"),
-					Actions: []AlertRuleActionV3Model{{ID: types.StringValue("investigate"), Type: types.StringValue("investigate")}},
+					Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("page"))},
 					Branches: []AlertRuleNestedBranchModel{{
 						ID:      types.StringValue("nested"),
-						Actions: []AlertRuleActionV3Model{{ID: types.StringValue("always"), Type: types.StringValue("investigate")}},
+						Actions: []AlertRuleActionV3Model{pageAction(types.StringValue("always"))},
 					}},
 				}),
 			),
@@ -566,11 +612,11 @@ func TestValidateAlertRuleSet(t *testing.T) {
 				block("page", AlertRuleBranchModel{
 					ID: types.StringValue("always"),
 					Actions: []AlertRuleActionV3Model{
-						{ID: types.StringValue("investigate"), Type: types.StringValue("investigate")},
-						{ID: types.StringUnknown(), Type: types.StringValue("investigate")},
-						{ID: types.StringUnknown(), Type: types.StringValue("investigate")},
-						{ID: types.StringNull(), Type: types.StringValue("investigate")},
-						{ID: types.StringNull(), Type: types.StringValue("investigate")},
+						pageAction(types.StringValue("notify")),
+						pageAction(types.StringUnknown()),
+						pageAction(types.StringUnknown()),
+						pageAction(types.StringNull()),
+						pageAction(types.StringNull()),
 					},
 				}),
 			),
