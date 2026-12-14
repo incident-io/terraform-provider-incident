@@ -44,10 +44,10 @@ func (r *IncidentAgentAccessResource) Schema(_ context.Context, _ resource.Schem
 	resp.Schema = schema.Schema{
 		MarkdownDescription: apischema.TagDocstring("Agents V2") + `
 
-This resource manages one agent's default access: the grants it holds unless something gives it
-its own, such as an ` + "`incident_workflow`" + ` with ` + "`agent_access`" + `. Each organization has one agent of
-each kind, so there is nothing to create: applying this resource replaces that agent's grants with
-the ones in the config.
+This resource manages one agent's default access: the grants it always holds. Something with its
+own access, such as an ` + "`incident_workflow`" + ` with ` + "`agent_access`" + `, holds this default as well,
+so a change here reaches it too. Each organization has one agent of each kind, so there is nothing
+to create: applying this resource replaces that agent's grants with the ones in the config.
 
 The grants must include the agent's locked privileges on the organization. They aren't added for
 you, and the API refuses a save that leaves one out.
