@@ -31,10 +31,11 @@ and your routes leave Terraform without being destroyed.
 
 ## Steps
 
-### 1. Upgrade to 7.12.0 or later
+### 1. Upgrade to 7.16.0 or later
 
 `incident_alert_rules` and `incident_alert_grouping_preference` are in 7.12.0
-and later. Coming from an earlier major version, follow
+and later, but the export can set `is_private` on an escalate action or
+`enabled` on a block, which need 7.16.0. Coming from an earlier major version, follow
 [Migrating to v7](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-to-v7)
 first, and apply the upgrade before you go on.
 
