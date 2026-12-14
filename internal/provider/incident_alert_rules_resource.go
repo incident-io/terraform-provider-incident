@@ -82,7 +82,6 @@ func (r *IncidentAlertRulesResource) ModifyPlan(ctx context.Context, req resourc
 	}
 
 	planBlockEnabled(ctx, req, resp)
-	planEscalateIsPrivate(ctx, req, resp)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -167,117 +166,6 @@ func planBlockEnabled(ctx context.Context, req resource.ModifyPlanRequest, resp 
 			continue
 		}
 		resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, at.AtName("enabled"), enabled)...)
-	}
-}
-
-// planEscalateIsPrivate plans is_private where the config leaves it out of an escalate action:
-// the prior state's value for the action with the same id, or for an action without an id, the
-// one at the same place in the same branch. Anything else stays unknown and is sent without it,
-// so the API keeps its value for a known id and starts a new action public.
-func planEscalateIsPrivate(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
-	var prior []models.AlertRuleBlockModel
-	if !req.State.Raw.IsNull() {
-		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("block"), &prior)...)
-	}
-	if resp.Diagnostics.HasError() {
-		return
-	}
-
-	byID := map[string]types.Bool{}
-	byPlace := map[string]types.Bool{}
-	record := func(branch string, actions []models.AlertRuleActionV3Model) {
-		for idx, action := range actions {
-			if action.Escalate == nil {
-				continue
-			}
-			if action.ID.IsNull() {
-				byPlace[fmt.Sprintf("%s#%d", branch, idx)] = action.Escalate.IsPrivate
-			} else {
-				byID[action.ID.ValueString()] = action.Escalate.IsPrivate
-			}
-		}
-	}
-	for _, block := range prior {
-		for _, branch := range block.Branches {
-			key := block.ID.ValueString() + "/" + branch.ID.ValueString()
-			record(key, branch.Actions)
-			for _, nested := range branch.Branches {
-				record(key+"/"+nested.ID.ValueString(), nested.Actions)
-			}
-		}
-	}
-
-	planActions := func(at path.Path, branch string) {
-		var actions types.List
-		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, at, &actions)...)
-		if resp.Diagnostics.HasError() || actions.IsNull() || actions.IsUnknown() {
-			return
-		}
-		for idx := range actions.Elements() {
-			action := at.AtListIndex(idx)
-			var planned, configured types.Object
-			var id types.String
-			resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, action.AtName("escalate"), &planned)...)
-			resp.Diagnostics.Append(req.Config.GetAttribute(ctx, action.AtName("escalate"), &configured)...)
-			resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, action.AtName("id"), &id)...)
-			// With nothing else changing, Terraform plans the stored value: fill in only what it marked unknown.
-			if resp.Diagnostics.HasError() || planned.IsNull() || planned.IsUnknown() || id.IsUnknown() ||
-				!planned.Attributes()["is_private"].IsUnknown() {
-				continue
-			}
-			if configured.IsUnknown() || (!configured.IsNull() && !configured.Attributes()["is_private"].IsNull()) {
-				continue
-			}
-
-			value, found := byPlace[fmt.Sprintf("%s#%d", branch, idx)]
-			if !id.IsNull() {
-				value, found = byID[id.ValueString()]
-			}
-			if !found || value.IsNull() {
-				value = types.BoolUnknown()
-			}
-			resp.Diagnostics.Append(resp.Plan.SetAttribute(ctx, action.AtName("escalate").AtName("is_private"), value)...)
-		}
-	}
-
-	var blocks types.List
-	resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("block"), &blocks)...)
-	if resp.Diagnostics.HasError() || blocks.IsUnknown() {
-		return
-	}
-	for blockIdx := range blocks.Elements() {
-		block := path.Root("block").AtListIndex(blockIdx)
-		var blockID types.String
-		var branches types.List
-		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, block.AtName("id"), &blockID)...)
-		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, block.AtName("branch"), &branches)...)
-		if resp.Diagnostics.HasError() || blockID.IsUnknown() || branches.IsUnknown() {
-			continue
-		}
-		for branchIdx := range branches.Elements() {
-			branch := block.AtName("branch").AtListIndex(branchIdx)
-			var branchID types.String
-			var nestedBranches types.List
-			resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, branch.AtName("id"), &branchID)...)
-			resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, branch.AtName("branch"), &nestedBranches)...)
-			if resp.Diagnostics.HasError() || branchID.IsUnknown() {
-				continue
-			}
-			key := blockID.ValueString() + "/" + branchID.ValueString()
-			planActions(branch.AtName("actions"), key)
-			if nestedBranches.IsUnknown() {
-				continue
-			}
-			for nestedIdx := range nestedBranches.Elements() {
-				nested := branch.AtName("branch").AtListIndex(nestedIdx)
-				var nestedID types.String
-				resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, nested.AtName("id"), &nestedID)...)
-				if resp.Diagnostics.HasError() || nestedID.IsUnknown() {
-					continue
-				}
-				planActions(nested.AtName("actions"), key+"/"+nestedID.ValueString())
-			}
-		}
 	}
 }
 
