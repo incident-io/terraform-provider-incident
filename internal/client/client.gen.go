@@ -899,13 +899,13 @@ func (e AccessGrantPrincipalV2Type) Valid() bool {
 
 // Defines values for AccessGrantResourceV2Type.
 const (
-	Organization AccessGrantResourceV2Type = "organization"
+	AccessGrantResourceV2TypeOrganization AccessGrantResourceV2Type = "organization"
 )
 
 // Valid indicates whether the value is a known member of the AccessGrantResourceV2Type enum.
 func (e AccessGrantResourceV2Type) Valid() bool {
 	switch e {
-	case Organization:
+	case AccessGrantResourceV2TypeOrganization:
 		return true
 	default:
 		return false
@@ -1176,6 +1176,60 @@ func (e ActivityIncidentVisibilityChangedV2PreviousVisibility) Valid() bool {
 	case ActivityIncidentVisibilityChangedV2PreviousVisibilityPrivate:
 		return true
 	case ActivityIncidentVisibilityChangedV2PreviousVisibilityPublic:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentGrantResourceV2Type.
+const (
+	AgentGrantResourceV2TypeCodeRepository      AgentGrantResourceV2Type = "code_repository"
+	AgentGrantResourceV2TypeDocumentSet         AgentGrantResourceV2Type = "document_set"
+	AgentGrantResourceV2TypeGithubOrganisation  AgentGrantResourceV2Type = "github_organisation"
+	AgentGrantResourceV2TypeGitlabGroup         AgentGrantResourceV2Type = "gitlab_group"
+	AgentGrantResourceV2TypeOrganization        AgentGrantResourceV2Type = "organization"
+	AgentGrantResourceV2TypeTelemetryDataSource AgentGrantResourceV2Type = "telemetry_data_source"
+)
+
+// Valid indicates whether the value is a known member of the AgentGrantResourceV2Type enum.
+func (e AgentGrantResourceV2Type) Valid() bool {
+	switch e {
+	case AgentGrantResourceV2TypeCodeRepository:
+		return true
+	case AgentGrantResourceV2TypeDocumentSet:
+		return true
+	case AgentGrantResourceV2TypeGithubOrganisation:
+		return true
+	case AgentGrantResourceV2TypeGitlabGroup:
+		return true
+	case AgentGrantResourceV2TypeOrganization:
+		return true
+	case AgentGrantResourceV2TypeTelemetryDataSource:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentV2Kind.
+const (
+	AgentV2KindCodeReview     AgentV2Kind = "code_review"
+	AgentV2KindInvestigations AgentV2Kind = "investigations"
+	AgentV2KindRollout        AgentV2Kind = "rollout"
+	AgentV2KindWorkflows      AgentV2Kind = "workflows"
+)
+
+// Valid indicates whether the value is a known member of the AgentV2Kind enum.
+func (e AgentV2Kind) Valid() bool {
+	switch e {
+	case AgentV2KindCodeReview:
+		return true
+	case AgentV2KindInvestigations:
+		return true
+	case AgentV2KindRollout:
+		return true
+	case AgentV2KindWorkflows:
 		return true
 	default:
 		return false
@@ -12654,6 +12708,54 @@ func (e ActionsV2ListParamsIncidentMode) Valid() bool {
 	}
 }
 
+// Defines values for AgentsV2ShowParamsKind.
+const (
+	AgentsV2ShowParamsKindCodeReview     AgentsV2ShowParamsKind = "code_review"
+	AgentsV2ShowParamsKindInvestigations AgentsV2ShowParamsKind = "investigations"
+	AgentsV2ShowParamsKindRollout        AgentsV2ShowParamsKind = "rollout"
+	AgentsV2ShowParamsKindWorkflows      AgentsV2ShowParamsKind = "workflows"
+)
+
+// Valid indicates whether the value is a known member of the AgentsV2ShowParamsKind enum.
+func (e AgentsV2ShowParamsKind) Valid() bool {
+	switch e {
+	case AgentsV2ShowParamsKindCodeReview:
+		return true
+	case AgentsV2ShowParamsKindInvestigations:
+		return true
+	case AgentsV2ShowParamsKindRollout:
+		return true
+	case AgentsV2ShowParamsKindWorkflows:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentsV2UpdateAccessParamsKind.
+const (
+	AgentsV2UpdateAccessParamsKindCodeReview     AgentsV2UpdateAccessParamsKind = "code_review"
+	AgentsV2UpdateAccessParamsKindInvestigations AgentsV2UpdateAccessParamsKind = "investigations"
+	AgentsV2UpdateAccessParamsKindRollout        AgentsV2UpdateAccessParamsKind = "rollout"
+	AgentsV2UpdateAccessParamsKindWorkflows      AgentsV2UpdateAccessParamsKind = "workflows"
+)
+
+// Valid indicates whether the value is a known member of the AgentsV2UpdateAccessParamsKind enum.
+func (e AgentsV2UpdateAccessParamsKind) Valid() bool {
+	switch e {
+	case AgentsV2UpdateAccessParamsKindCodeReview:
+		return true
+	case AgentsV2UpdateAccessParamsKindInvestigations:
+		return true
+	case AgentsV2UpdateAccessParamsKindRollout:
+		return true
+	case AgentsV2UpdateAccessParamsKindWorkflows:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FollowUpsV2ListParamsIncidentMode.
 const (
 	FollowUpsV2ListParamsIncidentModeRetrospective FollowUpsV2ListParamsIncidentMode = "retrospective"
@@ -14142,6 +14244,112 @@ type AfterPaginationMetaResultV2 struct {
 	//
 	// Example: abc123
 	AfterUrl string `json:"after_url"`
+}
+
+// AgentGrantResourceV2 The resource an agent holds privileges on
+//
+// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
+type AgentGrantResourceV2 struct {
+	// Id The resource's ID. Leave it out for the organization, which comes from your API key.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id *string `json:"id,omitempty"`
+
+	// Type The kind of resource. organization means the whole organization.
+	//
+	// Example: organization
+	Type AgentGrantResourceV2Type `json:"type"`
+}
+
+// AgentGrantResourceV2Type The kind of resource. organization means the whole organization.
+//
+// Example: organization
+type AgentGrantResourceV2Type string
+
+// AgentGrantV2 Privileges an agent holds on one resource
+//
+// Example: {"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+type AgentGrantV2 struct {
+	// Privileges Privileges the agent holds on the resource
+	//
+	// Example: ["chatbots.use","incidents.view"]
+	Privileges []string `json:"privileges"`
+
+	// Resource The resource an agent holds privileges on
+	//
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
+	Resource AgentGrantResourceV2 `json:"resource"`
+}
+
+// AgentV2 One of the organization's agents, with its default access. Each kind of agent
+// appears once. An agent uses this access unless something gives it its own, such as a
+// workflow with its own agent access.
+//
+// Example: {"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}
+type AgentV2 struct {
+	// Description What the agent does
+	//
+	// Example: Investigates incidents and alerts to find what went wrong.
+	Description string `json:"description"`
+
+	// Grants Every grant the agent holds, the organization included
+	//
+	// Example: [{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
+	Grants []AgentGrantV2 `json:"grants"`
+
+	// Kind What the agent does
+	//
+	// Example: investigations
+	Kind AgentV2Kind `json:"kind"`
+
+	// LockedPrivileges Privileges the agent always holds on the organization. Every update must include them.
+	//
+	// Example: ["chatbots.use","incidents.view"]
+	LockedPrivileges []string `json:"locked_privileges"`
+
+	// Name The agent's name
+	//
+	// Example: Investigations
+	Name string `json:"name"`
+}
+
+// AgentV2Kind What the agent does
+//
+// Example: investigations
+type AgentV2Kind string
+
+// AgentsListResultV2 Example: {"agents":[{"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}]}
+type AgentsListResultV2 struct {
+	// Agents Example: [{"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}]
+	Agents []AgentV2 `json:"agents"`
+}
+
+// AgentsShowResultV2 Example: {"agent":{"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}}
+type AgentsShowResultV2 struct {
+	// Agent One of the organization's agents, with its default access. Each kind of agent
+	// appears once. An agent uses this access unless something gives it its own, such as a
+	// workflow with its own agent access.
+	//
+	// Example: {"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}
+	Agent AgentV2 `json:"agent"`
+}
+
+// AgentsUpdateAccessPayloadV2 Example: {"grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+type AgentsUpdateAccessPayloadV2 struct {
+	// Grants Every grant the agent holds, the organization included
+	//
+	// Example: [{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
+	Grants []AgentGrantV2 `json:"grants"`
+}
+
+// AgentsUpdateAccessResultV2 Example: {"agent":{"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}}
+type AgentsUpdateAccessResultV2 struct {
+	// Agent One of the organization's agents, with its default access. Each kind of agent
+	// appears once. An agent uses this access unless something gives it its own, such as a
+	// workflow with its own agent access.
+	//
+	// Example: {"description":"Investigates incidents and alerts to find what went wrong.","grants":[{"privileges":["chatbots.use","incidents.view"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"kind":"investigations","locked_privileges":["chatbots.use","incidents.view"],"name":"Investigations"}
+	Agent AgentV2 `json:"agent"`
 }
 
 // AlertActorV2 Example: {"id":"01GW2G3V0S59R238FAHPDS1R66","title":"*errors.withMessage: PG::Error failed to connect"}
@@ -37717,6 +37925,12 @@ type ActionsV2ListParams struct {
 // ActionsV2ListParamsIncidentMode defines parameters for ActionsV2List.
 type ActionsV2ListParamsIncidentMode string
 
+// AgentsV2ShowParamsKind defines parameters for AgentsV2Show.
+type AgentsV2ShowParamsKind string
+
+// AgentsV2UpdateAccessParamsKind defines parameters for AgentsV2UpdateAccess.
+type AgentsV2UpdateAccessParamsKind string
+
 // AlertAttachmentsV2ListParams defines parameters for AlertAttachmentsV2List.
 type AlertAttachmentsV2ListParams struct {
 	// AlertId ID of the alert to list attachments for. Provide exactly one of alert_id or alert_group_id.
@@ -38725,6 +38939,9 @@ type ActionsV2CreateJSONRequestBody = ActionsCreatePayloadV2
 //
 // Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type ActionsV2UpdateJSONRequestBody = ActionsUpdatePayloadV2
+
+// AgentsV2UpdateAccessJSONRequestBody defines body for AgentsV2UpdateAccess for application/json ContentType.
+type AgentsV2UpdateAccessJSONRequestBody = AgentsUpdateAccessPayloadV2
 
 // AlertAttachmentsV2CreateJSONRequestBody defines body for AlertAttachmentsV2Create for application/json ContentType.
 type AlertAttachmentsV2CreateJSONRequestBody = AlertAttachmentsCreatePayloadV2
@@ -40488,6 +40705,46 @@ type ClientInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ActionsV2Update(ctx context.Context, id string, body ActionsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentsV2List List Agents V2
+	//
+	// List your organization's agents, each with its default access.
+	//
+	// Corresponds with GET /v2/agents (the `AgentsV2List` operationId).
+	AgentsV2List(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentsV2Show Show Agents V2
+	//
+	// Show one agent and its default access.
+	//
+	// Corresponds with GET /v2/agents/{kind} (the `AgentsV2Show` operationId).
+	AgentsV2Show(ctx context.Context, kind AgentsV2ShowParamsKind, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentsV2UpdateAccessWithBody UpdateAccess Agents V2
+	//
+	// Set an agent's default access. The grants replace every grant the agent holds,
+	// so a resource you leave out loses its grant.
+	//
+	// The organization grant must include the agent's locked privileges. Only privileges that
+	// agents can hold are accepted.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+	AgentsV2UpdateAccessWithBody(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AgentsV2UpdateAccess UpdateAccess Agents V2
+	//
+	// Set an agent's default access. The grants replace every grant the agent holds,
+	// so a resource you leave out loses its grant.
+	//
+	// The organization grant must include the agent's locked privileges. Only privileges that
+	// agents can hold are accepted.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+	AgentsV2UpdateAccess(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, body AgentsV2UpdateAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AlertAttachmentsV2List List Alert Attachments V2
 	//
@@ -48924,6 +49181,86 @@ func (c *Client) ActionsV2UpdateWithBody(ctx context.Context, id string, content
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) ActionsV2Update(ctx context.Context, id string, body ActionsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewActionsV2UpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentsV2List List Agents V2
+//
+// List your organization's agents, each with its default access.
+//
+// Corresponds with GET /v2/agents (the `AgentsV2List` operationId).
+func (c *Client) AgentsV2List(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentsV2ListRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentsV2Show Show Agents V2
+//
+// Show one agent and its default access.
+//
+// Corresponds with GET /v2/agents/{kind} (the `AgentsV2Show` operationId).
+func (c *Client) AgentsV2Show(ctx context.Context, kind AgentsV2ShowParamsKind, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentsV2ShowRequest(c.Server, kind)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentsV2UpdateAccessWithBody UpdateAccess Agents V2
+//
+// Set an agent's default access. The grants replace every grant the agent holds,
+// so a resource you leave out loses its grant.
+//
+// The organization grant must include the agent's locked privileges. Only privileges that
+// agents can hold are accepted.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+func (c *Client) AgentsV2UpdateAccessWithBody(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentsV2UpdateAccessRequestWithBody(c.Server, kind, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AgentsV2UpdateAccess UpdateAccess Agents V2
+//
+// Set an agent's default access. The grants replace every grant the agent holds,
+// so a resource you leave out loses its grant.
+//
+// The organization grant must include the agent's locked privileges. Only privileges that
+// agents can hold are accepted.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+func (c *Client) AgentsV2UpdateAccess(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, body AgentsV2UpdateAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAgentsV2UpdateAccessRequest(c.Server, kind, body)
 	if err != nil {
 		return nil, err
 	}
@@ -63814,6 +64151,114 @@ func NewActionsV2UpdateRequestWithBody(server string, id string, contentType str
 	}
 
 	operationPath := fmt.Sprintf("/v2/actions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAgentsV2ListRequest constructs an http.Request for the AgentsV2List method
+func NewAgentsV2ListRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/agents")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAgentsV2ShowRequest constructs an http.Request for the AgentsV2Show method
+func NewAgentsV2ShowRequest(server string, kind AgentsV2ShowParamsKind) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "kind", kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/agents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAgentsV2UpdateAccessRequest calls the generic AgentsV2UpdateAccess builder with application/json body
+func NewAgentsV2UpdateAccessRequest(server string, kind AgentsV2UpdateAccessParamsKind, body AgentsV2UpdateAccessJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAgentsV2UpdateAccessRequestWithBody(server, kind, "application/json", bodyReader)
+}
+
+// NewAgentsV2UpdateAccessRequestWithBody constructs an http.Request for the AgentsV2UpdateAccess method, with any body, and a specified content type
+func NewAgentsV2UpdateAccessRequestWithBody(server string, kind AgentsV2UpdateAccessParamsKind, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "kind", kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/agents/%s/access", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -81916,6 +82361,50 @@ type ClientWithResponsesInterface interface {
 	//
 	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ActionsV2UpdateWithResponse(ctx context.Context, id string, body ActionsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ActionsV2UpdateResponse, error)
+
+	// AgentsV2ListWithResponse List Agents V2
+	//
+	// List your organization's agents, each with its default access.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/agents (the `AgentsV2List` operationId).
+	AgentsV2ListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AgentsV2ListResponse, error)
+
+	// AgentsV2ShowWithResponse Show Agents V2
+	//
+	// Show one agent and its default access.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/agents/{kind} (the `AgentsV2Show` operationId).
+	AgentsV2ShowWithResponse(ctx context.Context, kind AgentsV2ShowParamsKind, reqEditors ...RequestEditorFn) (*AgentsV2ShowResponse, error)
+
+	// AgentsV2UpdateAccessWithBodyWithResponse UpdateAccess Agents V2
+	//
+	// Set an agent's default access. The grants replace every grant the agent holds,
+	// so a resource you leave out loses its grant.
+	//
+	// The organization grant must include the agent's locked privileges. Only privileges that
+	// agents can hold are accepted.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+	AgentsV2UpdateAccessWithBodyWithResponse(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentsV2UpdateAccessResponse, error)
+
+	// AgentsV2UpdateAccessWithResponse UpdateAccess Agents V2
+	//
+	// Set an agent's default access. The grants replace every grant the agent holds,
+	// so a resource you leave out loses its grant.
+	//
+	// The organization grant must include the agent's locked privileges. Only privileges that
+	// agents can hold are accepted.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+	AgentsV2UpdateAccessWithResponse(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, body AgentsV2UpdateAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentsV2UpdateAccessResponse, error)
 
 	// AlertAttachmentsV2ListWithResponse List Alert Attachments V2
 	//
@@ -100179,6 +100668,423 @@ func (r ActionsV2UpdateResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ActionsV2UpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgentsV2ListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentsListResultV2
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgentsV2ListResponse) GetJSON200() *AgentsListResultV2 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AgentsV2ListResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgentsV2ListResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r AgentsV2ListResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AgentsV2ListResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AgentsV2ListResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r AgentsV2ListResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r AgentsV2ListResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r AgentsV2ListResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AgentsV2ListResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r AgentsV2ListResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r AgentsV2ListResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgentsV2ListResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AgentsV2ListResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgentsV2ListResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgentsV2ListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgentsV2ListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgentsV2ListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgentsV2ListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgentsV2ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentsShowResultV2
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON200() *AgentsShowResultV2 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgentsV2ShowResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgentsV2ShowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgentsV2ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgentsV2ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgentsV2ShowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AgentsV2UpdateAccessResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentsUpdateAccessResultV2
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON200() *AgentsUpdateAccessResultV2 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AgentsV2UpdateAccessResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AgentsV2UpdateAccessResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AgentsV2UpdateAccessResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AgentsV2UpdateAccessResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AgentsV2UpdateAccessResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -147916,6 +148822,74 @@ func (c *ClientWithResponses) ActionsV2UpdateWithResponse(ctx context.Context, i
 	return ParseActionsV2UpdateResponse(rsp)
 }
 
+// AgentsV2ListWithResponse List Agents V2
+//
+// List your organization's agents, each with its default access.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/agents (the `AgentsV2List` operationId).
+func (c *ClientWithResponses) AgentsV2ListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*AgentsV2ListResponse, error) {
+	rsp, err := c.AgentsV2List(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentsV2ListResponse(rsp)
+}
+
+// AgentsV2ShowWithResponse Show Agents V2
+//
+// Show one agent and its default access.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/agents/{kind} (the `AgentsV2Show` operationId).
+func (c *ClientWithResponses) AgentsV2ShowWithResponse(ctx context.Context, kind AgentsV2ShowParamsKind, reqEditors ...RequestEditorFn) (*AgentsV2ShowResponse, error) {
+	rsp, err := c.AgentsV2Show(ctx, kind, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentsV2ShowResponse(rsp)
+}
+
+// AgentsV2UpdateAccessWithBodyWithResponse UpdateAccess Agents V2
+//
+// Set an agent's default access. The grants replace every grant the agent holds,
+// so a resource you leave out loses its grant.
+//
+// The organization grant must include the agent's locked privileges. Only privileges that
+// agents can hold are accepted.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+func (c *ClientWithResponses) AgentsV2UpdateAccessWithBodyWithResponse(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AgentsV2UpdateAccessResponse, error) {
+	rsp, err := c.AgentsV2UpdateAccessWithBody(ctx, kind, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentsV2UpdateAccessResponse(rsp)
+}
+
+// AgentsV2UpdateAccessWithResponse UpdateAccess Agents V2
+//
+// Set an agent's default access. The grants replace every grant the agent holds,
+// so a resource you leave out loses its grant.
+//
+// The organization grant must include the agent's locked privileges. Only privileges that
+// agents can hold are accepted.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v2/agents/{kind}/access (the `AgentsV2UpdateAccess` operationId).
+func (c *ClientWithResponses) AgentsV2UpdateAccessWithResponse(ctx context.Context, kind AgentsV2UpdateAccessParamsKind, body AgentsV2UpdateAccessJSONRequestBody, reqEditors ...RequestEditorFn) (*AgentsV2UpdateAccessResponse, error) {
+	rsp, err := c.AgentsV2UpdateAccess(ctx, kind, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAgentsV2UpdateAccessResponse(rsp)
+}
+
 // AlertAttachmentsV2ListWithResponse List Alert Attachments V2
 //
 // List the attachments on an alert or alert group, newest first. Provide exactly one of alert_id or alert_group_id. Listing by alert_id returns only what is attached to that alert, not what is attached to its alert group.
@@ -167772,6 +168746,378 @@ func ParseActionsV2UpdateResponse(rsp *http.Response) (*ActionsV2UpdateResponse,
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgentsV2ListResponse parses an HTTP response from a AgentsV2ListWithResponse call
+func ParseAgentsV2ListResponse(rsp *http.Response) (*AgentsV2ListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgentsV2ListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentsListResultV2
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgentsV2ShowResponse parses an HTTP response from a AgentsV2ShowWithResponse call
+func ParseAgentsV2ShowResponse(rsp *http.Response) (*AgentsV2ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgentsV2ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentsShowResultV2
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAgentsV2UpdateAccessResponse parses an HTTP response from a AgentsV2UpdateAccessWithResponse call
+func ParseAgentsV2UpdateAccessResponse(rsp *http.Response) (*AgentsV2UpdateAccessResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AgentsV2UpdateAccessResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentsUpdateAccessResultV2
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
 		var dest ErrorResponse
