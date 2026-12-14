@@ -34,7 +34,7 @@ output "autoassign_incident_lead_steps" {
 
 ### Read-Only
 
-- `agent_access` (Attributes) A workflow's own access for its agent steps (see [below for nested schema](#nestedatt--agent_access))
+- `agent_access` (Attributes) A workflow's own access for its agent steps, which adds to the Workflows agent's (see [below for nested schema](#nestedatt--agent_access))
 - `auto_run_mode` (String) Whether the workflow is configured to run immediately or ask for confirmation in the incident channel. Possible values are: `run_automatically`, `confirm_before_running`.
 - `condition_groups` (Attributes List) The condition groups to apply in this filter. Only one group needs to be satisfied for the filter to pass. (see [below for nested schema](#nestedatt--condition_groups))
 - `continue_on_step_error` (Boolean) Whether to continue executing the workflow if a step fails
@@ -64,7 +64,7 @@ The order of the list is the order the fields appear in the form. (see [below fo
 
 Read-Only:
 
-- `grants` (Attributes Set) Every grant the agent steps hold, the organization included (see [below for nested schema](#nestedatt--agent_access--grants))
+- `grants` (Attributes Set) Every grant of the workflow's own, the organization included. The agent steps also hold the Workflows agent's access (see [below for nested schema](#nestedatt--agent_access--grants))
 
 <a id="nestedatt--agent_access--grants"></a>
 ### Nested Schema for `agent_access.grants`
@@ -80,7 +80,7 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The resource's ID. Leave it out for the organization, which comes from your API key.
-- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`, `telemetry_data_source`, `github_organisation`, `gitlab_group`, `code_repository`, `document_set`.
+- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`, `telemetry_data_source`, `github_organisation`, `gitlab_group`, `code_repository`, `document_set`, `connector_tool`.
 
 
 

@@ -640,9 +640,9 @@ resource "incident_workflow" "subscribe_csms" {
 
 ### Optional
 
-- `agent_access` (Attributes) A workflow's own access for its agent steps
+- `agent_access` (Attributes) A workflow's own access for its agent steps, which adds to the Workflows agent's
 
-Leave it out to leave the workflow's agent access as it is, and not manage it in Terraform. Set `grants = []` to move the workflow back to the Workflows agent's access. Grants must include the Workflows agent's locked privileges: they aren't added for you. To manage it, the API key needs `access_grants.view` as well as `access_grants.update`: the API leaves `agent_access` out for a key without `access_grants.view`. (see [below for nested schema](#nestedatt--agent_access))
+Leave it out to leave the workflow's agent access as it is, and not manage it in Terraform. The agent steps hold these grants as well as the Workflows agent's access, so list only what they need on top of it. Set `grants = []` to move the workflow back to only the Workflows agent's access. To manage it, the API key needs `access_grants.view` as well as `access_grants.update`: the API leaves `agent_access` out for a key without `access_grants.view`. (see [below for nested schema](#nestedatt--agent_access))
 - `auto_run_mode` (String) Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode. Possible values are: `run_automatically`, `confirm_before_running`.
 - `delay` (Attributes) Configuration controlling workflow delay behaviour (see [below for nested schema](#nestedatt--delay))
 - `failure_notification_config` (Attributes) Who we notify when a run of this workflow fails. Leave it out to use your organization's defaults: the default failure notification channel, and an email to every admin and owner. (see [below for nested schema](#nestedatt--failure_notification_config))
@@ -1046,7 +1046,7 @@ Optional:
 
 Required:
 
-- `grants` (Attributes Set) Every grant the agent steps hold, the organization included (see [below for nested schema](#nestedatt--agent_access--grants))
+- `grants` (Attributes Set) Every grant of the workflow's own, the organization included. The agent steps also hold the Workflows agent's access (see [below for nested schema](#nestedatt--agent_access--grants))
 
 <a id="nestedatt--agent_access--grants"></a>
 ### Nested Schema for `agent_access.grants`
@@ -1061,7 +1061,7 @@ Required:
 
 Required:
 
-- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`, `telemetry_data_source`, `github_organisation`, `gitlab_group`, `code_repository`, `document_set`.
+- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`, `telemetry_data_source`, `github_organisation`, `gitlab_group`, `code_repository`, `document_set`, `connector_tool`.
 
 Optional:
 

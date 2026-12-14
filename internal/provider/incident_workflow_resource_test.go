@@ -1631,7 +1631,7 @@ resource "incident_workflow" "example" {
 
 // TestAccIncidentWorkflowResourceAgentAccess checks that leaving agent_access out leaves the
 // workflow's agent access alone, that grants give the workflow its own access, and that an
-// empty grants set moves it back to the Workflows agent's access.
+// empty grants set moves it back to only the Workflows agent's access.
 func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
 	ownAccess := `
   agent_access = {
@@ -1647,7 +1647,7 @@ func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
-			// Left out: the workflow uses the Workflows agent's access.
+			// Left out: the workflow uses only the Workflows agent's access.
 			{
 				Config: testAccIncidentWorkflowConfigAgentAccess(""),
 				Check: resource.ComposeAggregateTestCheckFunc(
@@ -1676,7 +1676,7 @@ func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
 					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "1"),
 				),
 			},
-			// No grants: back to the Workflows agent's access.
+			// No grants: back to only the Workflows agent's access.
 			{
 				Config: testAccIncidentWorkflowConfigAgentAccess(`
   agent_access = { grants = [] }`),

@@ -16,8 +16,8 @@ import (
 // resource ID: the API takes the organisation from the API key.
 const AgentGrantResourceOrganization = "organization"
 
-// WorkflowAgentAccess is the access a workflow's agent steps have when the workflow has
-// its own, rather than the Workflows agent's.
+// WorkflowAgentAccess is a workflow's own access for its agent steps. They hold it as
+// well as the Workflows agent's access.
 type WorkflowAgentAccess struct {
 	Grants []AgentGrant `tfsdk:"grants"`
 }
@@ -49,7 +49,7 @@ var (
 )
 
 // WorkflowAgentAccessToState maps the API's agent access onto state. The API leaves
-// agent_access out when the workflow uses the Workflows agent's access, which is also
+// agent_access out when the workflow uses only the Workflows agent's access, which is also
 // what `agent_access = { grants = [] }` asks for. So when planned holds no grants and the
 // API has none, planned is returned, or Terraform reports an inconsistent result.
 //

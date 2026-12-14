@@ -11994,6 +11994,7 @@ func (e WeekdayIntervalV3Weekday) Valid() bool {
 // Defines values for WorkflowAgentGrantResourceV2Type.
 const (
 	WorkflowAgentGrantResourceV2TypeCodeRepository      WorkflowAgentGrantResourceV2Type = "code_repository"
+	WorkflowAgentGrantResourceV2TypeConnectorTool       WorkflowAgentGrantResourceV2Type = "connector_tool"
 	WorkflowAgentGrantResourceV2TypeDocumentSet         WorkflowAgentGrantResourceV2Type = "document_set"
 	WorkflowAgentGrantResourceV2TypeGithubOrganisation  WorkflowAgentGrantResourceV2Type = "github_organisation"
 	WorkflowAgentGrantResourceV2TypeGitlabGroup         WorkflowAgentGrantResourceV2Type = "gitlab_group"
@@ -12005,6 +12006,8 @@ const (
 func (e WorkflowAgentGrantResourceV2Type) Valid() bool {
 	switch e {
 	case WorkflowAgentGrantResourceV2TypeCodeRepository:
+		return true
+	case WorkflowAgentGrantResourceV2TypeConnectorTool:
 		return true
 	case WorkflowAgentGrantResourceV2TypeDocumentSet:
 		return true
@@ -36585,21 +36588,21 @@ type WorkflowActorV2 struct {
 
 // WorkflowAgentAccessPayloadV2 The access a workflow's agent steps have
 //
-// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 type WorkflowAgentAccessPayloadV2 struct {
-	// Grants Every grant the agent steps hold, the organization included. They must keep the Workflows agent's locked privileges. Leave it out to use the Workflows agent's access.
+	// Grants Every grant of the workflow's own, the organization included. They add to the Workflows agent's access, so list only what the agent steps need on top of it. Leave it out to use only the Workflows agent's access.
 	//
-	// Example: [{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
+	// Example: [{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
 	Grants *[]WorkflowAgentGrantV2 `json:"grants,omitempty"`
 }
 
-// WorkflowAgentAccessV2 A workflow's own access for its agent steps
+// WorkflowAgentAccessV2 A workflow's own access for its agent steps, which adds to the Workflows agent's
 //
-// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 type WorkflowAgentAccessV2 struct {
-	// Grants Every grant the agent steps hold, the organization included
+	// Grants Every grant of the workflow's own, the organization included. The agent steps also hold the Workflows agent's access
 	//
-	// Example: [{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
+	// Example: [{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
 	Grants []WorkflowAgentGrantV2 `json:"grants"`
 }
 
@@ -36625,11 +36628,11 @@ type WorkflowAgentGrantResourceV2Type string
 
 // WorkflowAgentGrantV2 Privileges a workflow's agent steps hold on one resource
 //
-// Example: {"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+// Example: {"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 type WorkflowAgentGrantV2 struct {
 	// Privileges Privileges the agent steps hold on the resource
 	//
-	// Example: ["incidents.view","chatbots.use"]
+	// Example: ["telemetry.query_restricted"]
 	Privileges []string `json:"privileges"`
 
 	// Resource The resource a workflow's agent steps hold privileges on
@@ -37042,9 +37045,9 @@ type WorkflowSlimV2State string
 
 // WorkflowV2 Example: {"agent_access":{"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]},"auto_run_mode":"confirm_before_running","condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"continue_on_step_error":true,"delay":{"conditions_apply_over_delay":false,"for_seconds":60},"expressions":[{"else_branch":{"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}},"label":"Team Slack channel","operations":[{"branches":{"branches":[{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}],"result":{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}}],"returns":{"array":true,"type":"IncidentStatus"}},"cast":{"returns":{"array":true,"type":"IncidentStatus"}},"concatenate":{"reference":"1235","reference_label":"Teams"},"filter":{"condition_groups":[{"conditions":[{"operation":{"label":"Lawrence Jones","value":"01FCQSP07Z74QMMYPDDGQB9FTG"},"param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}],"subject":{"label":"Incident Severity","reference":"incident.severity"}}]}]},"navigate":{"reference":"1235","reference_label":"Teams"},"operation_type":"navigate","parse":{"returns":{"array":true,"type":"IncidentStatus"},"source":"metadata.annotations[\"github.com/repo\"]"},"returns":{"array":true,"type":"IncidentStatus"}}],"reference":"abc123","returns":{"array":true,"type":"IncidentStatus"},"root_reference":"incident.status"}],"failure_notification_config":{"chat_channel_ids":["C02AW36C1M5"],"email_addresses":["ops@example.com"],"notify_admins_and_owners":true,"use_organization_defaults":false},"folder":"My folder 01","form_fields":[{"array":true,"description":"The customer affected by this incident","id":"01FCNDV6P870EA6S7TK1DSYDG0","key":"affected_customer","required":true,"title":"Affected customer","type":"User"}],"id":"01FCNDV6P870EA6S7TK1DSYDG0","include_private_escalations":true,"include_private_incidents":true,"name":"My little workflow","once_for":[{"array":false,"key":"incident.custom_field[\"01FCNDV6P870EA6S7TK1DSYDG0\"]","label":"Incident -\u003e Affected Team","type":"IncidentSeverity"}],"owning_team_ids":["01G0J1EXE7AXZ2C93K61WBPYEH"],"private_incident_scope":"owning_teams","runs_from":"2021-08-17T13:28:57.801578Z","runs_on_incident_modes":["standard","test","retrospective"],"runs_on_incidents":"newly_created","shortform":"page-the-ceo","state":"active","steps":[{"for_each":"abc123","id":"abc123","label":"PagerDuty Escalate","name":"pagerduty.escalate","param_bindings":[{"array_value":[{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}],"value":{"label":"Lawrence Jones","literal":"SEV123","reference":"incident.severity"}}]}],"trigger":{"label":"Incident Updated","name":"incident.updated"},"version":3}
 type WorkflowV2 struct {
-	// AgentAccess A workflow's own access for its agent steps
+	// AgentAccess A workflow's own access for its agent steps, which adds to the Workflows agent's
 	//
-	// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+	// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 	AgentAccess *WorkflowAgentAccessV2 `json:"agent_access,omitempty"`
 
 	// AutoRunMode Whether the workflow is configured to run immediately or ask for confirmation in the incident channel
@@ -37186,7 +37189,7 @@ type WorkflowV2State string
 type WorkflowsCreateWorkflowPayloadV2 struct {
 	// AgentAccess The access a workflow's agent steps have
 	//
-	// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+	// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 	AgentAccess *WorkflowAgentAccessPayloadV2 `json:"agent_access,omitempty"`
 
 	// Annotations Annotations that track metadata about this resource
@@ -37342,7 +37345,7 @@ type WorkflowsShowWorkflowResultV2 struct {
 type WorkflowsUpdateWorkflowPayloadV2 struct {
 	// AgentAccess The access a workflow's agent steps have
 	//
-	// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+	// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 	AgentAccess *WorkflowAgentAccessPayloadV2 `json:"agent_access,omitempty"`
 
 	// Annotations Annotations that track metadata about this resource
@@ -37483,7 +37486,7 @@ type WorkflowsUpdateWorkflowResultV2 struct {
 type WorkflowsValidateWorkflowPayloadV2 struct {
 	// AgentAccess The access a workflow's agent steps have
 	//
-	// Example: {"grants":[{"privileges":["incidents.view","chatbots.use"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
+	// Example: {"grants":[{"privileges":["telemetry.query_restricted"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]}
 	AgentAccess *WorkflowAgentAccessPayloadV2 `json:"agent_access,omitempty"`
 
 	// AutoRunMode Whether the workflow runs immediately, or asks for confirmation in the incident channel first. Defaults to `run_automatically` on create. If omitted on update, the workflow keeps its current mode.
