@@ -7,11 +7,11 @@ resource "incident_agent_access" "investigations" {
   grants = [
     {
       resource   = { type = "organization" }
-      privileges = ["chatbots.use", "incidents.view", "documents.view"]
+      privileges = ["incidents.view", "custom_fields.view", "catalog.view", "chatbots.use", "documents.view"]
     },
     {
       resource   = { type = "telemetry_data_source", id = "01FCNDV6P870EA6S7TK1DSYDG0" }
-      privileges = ["telemetry.query"]
+      privileges = ["telemetry.view"]
     },
   ]
 }
