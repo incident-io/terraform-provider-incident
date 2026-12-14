@@ -120,10 +120,14 @@ func AlertRuleActionAttributes() map[string]schema.Attribute {
 					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "auto_cancel"),
 				},
 				"is_private": schema.BoolAttribute{
-					Optional:            true,
-					Computed:            true,
-					Default:             booldefault.StaticBool(false),
-					MarkdownDescription: apischema.Docstring("AlertRuleEscalateActionV3", "is_private"),
+					Optional: true,
+					Computed: true,
+					Default:  booldefault.StaticBool(false),
+					MarkdownDescription: "Whether to page privately. A private escalation notifies only private Slack channels. " +
+						"Only the people it pages, and people who can see its private incident, can see it. " +
+						"A private alert always pages privately. A later escalation linked to a public incident is public. " +
+						"Defaults to `false`. The provider always sends this value: if you leave `is_private` out, or remove it, " +
+						"the escalation pages publicly, even if someone made it private in the dashboard.",
 				},
 			},
 		},
