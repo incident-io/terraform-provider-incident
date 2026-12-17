@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add the `incident_agent_access` resource, which sets an agent's default access by its `kind`. Destroying it stops Terraform managing that access and leaves it in place. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/agent_access). (#743)
+
 ## v7.16.0
 
 - Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)

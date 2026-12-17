@@ -157,6 +157,7 @@ func (p *IncidentProvider) Resources(ctx context.Context) []func() resource.Reso
 	return []func() resource.Resource{
 		NewIncidentAccessGrantResource,
 		NewIncidentAccessGroupResource,
+		NewIncidentAgentAccessResource,
 		NewIncidentAlertAttributeResource,
 		NewIncidentAlertRouteResource,
 		NewIncidentAlertRulesResource,
