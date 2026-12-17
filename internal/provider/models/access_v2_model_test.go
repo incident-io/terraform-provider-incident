@@ -39,7 +39,7 @@ func TestAccessGrantModelRoundTrip(t *testing.T) {
 	grant := client.AccessGrantV2{
 		Id:         "01GRANT",
 		Principal:  client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAccessGroup, Id: "01GROUP"},
-		Resource:   client.AccessGrantResourceV2{Type: client.Organization},
+		Resource:   client.AccessGrantResourceV2{Type: client.AccessGrantResourceV2TypeOrganization},
 		Privileges: []string{"schedules.create", "rbac_roles.manage"},
 	}
 
