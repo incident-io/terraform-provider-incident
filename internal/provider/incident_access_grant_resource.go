@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -27,6 +28,7 @@ var (
 	_ resource.ResourceWithConfigure      = &IncidentAccessGrantResource{}
 	_ resource.ResourceWithImportState    = &IncidentAccessGrantResource{}
 	_ resource.ResourceWithValidateConfig = &IncidentAccessGrantResource{}
+	_ resource.ResourceWithModifyPlan     = &IncidentAccessGrantResource{}
 )
 
 type IncidentAccessGrantResource struct {
@@ -125,6 +127,62 @@ func (r *IncidentAccessGrantResource) ValidateConfig(ctx context.Context, req re
 	models.ValidateAccessGrantResource(grantResource, path.Root("resource"), &resp.Diagnostics)
 }
 
+// ModifyPlan fails the plan on a privilege that is neither the name nor an alias of a
+// privilege, so a typo shows up at plan rather than as a 422 part-way through an apply.
+// It checks only names the plan adds: one already in state was accepted when it was
+// applied, and a plan that changes nothing makes no request.
+func (r *IncidentAccessGrantResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() || r.client == nil {
+		return
+	}
+
+	var planned types.Set
+	if req.Plan.GetAttribute(ctx, path.Root("privileges"), &planned).HasError() || planned.IsNull() || planned.IsUnknown() {
+		return
+	}
+	var prior types.Set
+	if !req.State.Raw.IsNull() {
+		if req.State.GetAttribute(ctx, path.Root("privileges"), &prior).HasError() {
+			return
+		}
+	}
+
+	added := []string{}
+	for _, element := range planned.Elements() {
+		privilege, ok := element.(types.String)
+		if !ok || privilege.IsNull() || privilege.IsUnknown() {
+			continue
+		}
+		if !prior.IsNull() && !prior.IsUnknown() && slices.Contains(prior.Elements(), element) {
+			continue
+		}
+		added = append(added, privilege.ValueString())
+	}
+	if len(added) == 0 {
+		return
+	}
+
+	if r.accessPrivileges == nil {
+		r.accessPrivileges = &accessPrivilegeCatalog{}
+	}
+	known, err := r.accessPrivileges.load(ctx, r.client)
+	if err != nil {
+		// The API checks the names again at apply, so a failed lookup costs only the early
+		// warning.
+		resp.Diagnostics.AddWarning("Privileges not checked",
+			fmt.Sprintf("Unable to list access privileges to check this grant's privilege names, got error: %s", err))
+		return
+	}
+
+	for _, privilege := range added {
+		if _, ok := known[privilege]; !ok {
+			resp.Diagnostics.AddAttributeError(path.Root("privileges"), "Unknown privilege",
+				fmt.Sprintf("%q is not the name or alias of an access privilege. The incident_access_privileges "+
+					"data source lists the names you can grant.", privilege))
+		}
+	}
+}
+
 func (r *IncidentAccessGrantResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var data models.AccessGrantModel
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &data)...)
@@ -216,38 +274,36 @@ func (r *IncidentAccessGrantResource) Delete(ctx context.Context, req resource.D
 		return
 	}
 
-	// A base group must keep its privileges, so the API refuses to destroy its organization
-	// grant. Hand the grant back to the dashboard instead, which is what removing it from
-	// Terraform means for a grant that cannot stop existing. Its grants on single resources
-	// can be destroyed like any other.
-	if data.Principal != nil && data.Principal.Type.ValueString() == string(client.AccessGrantPrincipalV2TypeAccessGroup) &&
-		data.Resource != nil && data.Resource.Type.ValueString() == string(client.AccessGrantResourceV2TypeOrganization) {
-		isBase, err := r.principalIsBaseGroup(ctx, data.Principal.ID.ValueString())
-		if err != nil {
-			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read the access group this grant belongs to, got error: %s", err))
+	_, err := r.client.AccessGrantsV2DestroyWithResponse(ctx, data.ID.ValueString())
+	if err == nil {
+		return
+	}
+
+	httpErr := client.HTTPError{}
+	if errors.As(err, &httpErr) {
+		switch {
+		case httpErr.StatusCode == 404:
 			return
-		}
-		if isBase {
+
+		// Some organization grants can't stop existing: a base group always keeps some
+		// privileges, so the API refuses to destroy its grant. Hand the grant back to the
+		// dashboard instead, which is what removing it from Terraform means for a grant
+		// that has to stay.
+		case httpErr.StatusCode == 422 && data.Resource != nil &&
+			data.Resource.Type.ValueString() == string(client.AccessGrantResourceV2TypeOrganization):
 			unclaimResource(ctx, r.client, data.ID.ValueString(), &resp.Diagnostics,
 				client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant)
 			resp.Diagnostics.AddWarning(
-				"Base group privileges left in place",
-				fmt.Sprintf("Access grant %s belongs to a base access group, whose privileges cannot be removed. "+
-					"It is no longer managed by Terraform, and keeps its current privileges.", data.ID.ValueString()),
+				"Organization grant left in place",
+				fmt.Sprintf("incident.io refused to remove access grant %s, as it does for the grant of a base "+
+					"access group, which always keeps some privileges. The grant keeps its current privileges "+
+					"and is no longer managed by Terraform.\n\nThe API said: %s", data.ID.ValueString(), err),
 			)
 			return
 		}
 	}
 
-	_, err := r.client.AccessGrantsV2DestroyWithResponse(ctx, data.ID.ValueString())
-	if err != nil {
-		httpErr := client.HTTPError{}
-		if errors.As(err, &httpErr) && httpErr.StatusCode == 404 {
-			return
-		}
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to delete access grant, got error: %s", err))
-		return
-	}
+	resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to delete access grant, got error: %s", err))
 }
 
 func (r *IncidentAccessGrantResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
@@ -284,23 +340,4 @@ func (r *IncidentAccessGrantResource) show(ctx context.Context, id string) (*cli
 	}
 
 	return &result.JSON200.AccessGrant, false, nil
-}
-
-// principalIsBaseGroup reports whether the access group a grant belongs to is a base group.
-// A group that no longer exists is not one: its grant went with it, and destroying it
-// finds nothing to do.
-func (r *IncidentAccessGrantResource) principalIsBaseGroup(ctx context.Context, groupID string) (bool, error) {
-	result, err := r.client.AccessGroupsV2ShowWithResponse(ctx, groupID)
-	if err != nil {
-		httpErr := client.HTTPError{}
-		if errors.As(err, &httpErr) && httpErr.StatusCode == 404 {
-			return false, nil
-		}
-		return false, err
-	}
-	if result.JSON200 == nil {
-		return false, fmt.Errorf("unexpected response from API (status %s)", result.Status())
-	}
-
-	return result.JSON200.AccessGroup.Type == client.AccessGroupV2TypeBase, nil
 }
