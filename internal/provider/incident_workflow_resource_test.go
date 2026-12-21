@@ -1631,8 +1631,11 @@ resource "incident_workflow" "example" {
 
 // TestAccIncidentWorkflowResourceAgentAccess checks that leaving agent_access out leaves the
 // workflow's agent access alone, that grants give the workflow its own access, and that an
-// empty grants set moves it back to only the Workflows agent's access.
+// empty grants set moves it back to only the Workflows agent's access. Saving grants needs
+// the access_grants.update scope, so it is gated like the other access grant tests.
 func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
+	skipUnlessAccessGroups(t)
+
 	ownAccess := `
   agent_access = {
     grants = [
