@@ -22,7 +22,7 @@ var accessGrantResourceCases = []struct {
 	privilege    string
 }{
 	{"telemetry_data_source", "TF_ACC_ACCESS_TELEMETRY_DATA_SOURCE_ID", "telemetry.view"},
-	{"connector", "TF_ACC_ACCESS_CONNECTOR_ID", "read_connector_tools.use"},
+	{"connector", "TF_ACC_ACCESS_CONNECTOR_ID", "telemetry.view"},
 	{"connector_tool", "TF_ACC_ACCESS_CONNECTOR_TOOL_ID", "read_connector_tools.use"},
 	{"code_repository", "TF_ACC_ACCESS_CODE_REPOSITORY_ID", "code.view"},
 	{"github_organisation", "TF_ACC_ACCESS_GITHUB_ORGANISATION_ID", "code.view"},

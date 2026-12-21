@@ -18,7 +18,8 @@ resource "incident_access_grant" "responders" {
 }
 
 # A grant on one resource needs that resource's id. Use connector, not
-# telemetry_data_source, for a telemetry data source that is a connector.
+# telemetry_data_source, for a telemetry data source that is a connector. A connector
+# takes the privileges of a telemetry data source.
 resource "incident_access_grant" "responders_grafana" {
   principal = {
     type = "access_group"
@@ -29,7 +30,7 @@ resource "incident_access_grant" "responders_grafana" {
     id   = "01HXYZ0000000000000000GRAF"
   }
   privileges = [
-    "read_connector_tools.use",
+    "telemetry.view",
   ]
 }
 

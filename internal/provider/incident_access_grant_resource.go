@@ -47,8 +47,7 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 		// the organization, so this describes the resource in the provider's words.
 		MarkdownDescription: "An access grant gives a principal privileges on a resource: the whole " +
 			"organization, or one resource in it, such as a telemetry data source or a code repository.\n\n" +
-			"A principal holds at most one grant on each resource, so manage at most one " +
-			"`incident_access_grant` for each principal and resource. Creating a grant that already exists " +
+			"A principal holds at most one grant on each resource. Creating a grant that already exists " +
 			"adopts it and sets its privileges.\n\n" +
 			"You can manage the organization grants of the `admin` and `standard` base groups, but not of " +
 			"`owner`. A base group always keeps some privileges, so destroying the organization grant of a " +

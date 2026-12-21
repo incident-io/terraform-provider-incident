@@ -4,7 +4,7 @@ page_title: "incident_access_grant Resource - terraform-provider-incident"
 subcategory: ""
 description: |-
   An access grant gives a principal privileges on a resource: the whole organization, or one resource in it, such as a telemetry data source or a code repository.
-  A principal holds at most one grant on each resource, so manage at most one incident_access_grant for each principal and resource. Creating a grant that already exists adopts it and sets its privileges.
+  A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
   You can manage the organization grants of the admin and standard base groups, but not of owner. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
   Use the incident_access_privileges data source to see which privilege names you can grant.
 ---
@@ -13,7 +13,7 @@ description: |-
 
 An access grant gives a principal privileges on a resource: the whole organization, or one resource in it, such as a telemetry data source or a code repository.
 
-A principal holds at most one grant on each resource, so manage at most one `incident_access_grant` for each principal and resource. Creating a grant that already exists adopts it and sets its privileges.
+A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
 
 You can manage the organization grants of the `admin` and `standard` base groups, but not of `owner`. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
 
@@ -42,7 +42,8 @@ resource "incident_access_grant" "responders" {
 }
 
 # A grant on one resource needs that resource's id. Use connector, not
-# telemetry_data_source, for a telemetry data source that is a connector.
+# telemetry_data_source, for a telemetry data source that is a connector. A connector
+# takes the privileges of a telemetry data source.
 resource "incident_access_grant" "responders_grafana" {
   principal = {
     type = "access_group"
@@ -53,7 +54,7 @@ resource "incident_access_grant" "responders_grafana" {
     id   = "01HXYZ0000000000000000GRAF"
   }
   privileges = [
-    "read_connector_tools.use",
+    "telemetry.view",
   ]
 }
 
