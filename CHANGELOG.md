@@ -1,8 +1,8 @@
 ## Unreleased
 
-- Add the `incident_access_grant` resource, which gives an access group or agent principal privileges on the whole organization or on one resource in it, such as a connector or a code repository. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/access_grant). (#707, #PR_A)
-- Accept `code_viewer` in `role_names` on `incident_api_key`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/api_key). (#PR_A)
-- Accept `create_retro_incident_channel` as an `element_type` on the `incident_incident_form` resource and data source. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/incident_incident_form). (#PR_A)
+- Add the `incident_access_grant` resource, which gives an access group or agent principal privileges on the whole organization or on one resource in it, such as a connector or a code repository. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/access_grant). (#707, #752)
+- Accept `code_viewer` in `role_names` on `incident_api_key`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/api_key). (#752)
+- Accept `create_retro_incident_channel` as an `element_type` on the `incident_incident_form` resource and data source. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/incident_incident_form). (#752)
 - Add the `incident_agent_access` resource, which sets an agent's default access by its `kind`. Destroying it stops Terraform managing that access and leaves it in place. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/agent_access). (#743)
 
 ## v7.16.0
