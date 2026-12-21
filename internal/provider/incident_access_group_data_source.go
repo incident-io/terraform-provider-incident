@@ -60,6 +60,21 @@ func (d *IncidentAccessGroupDataSource) Schema(_ context.Context, _ datasource.S
 				MarkdownDescription: EnumValuesDescription("AccessGroupV2", "type"),
 				Computed:            true,
 			},
+			"principal": schema.SingleNestedAttribute{
+				Computed: true,
+				MarkdownDescription: "The principal that names this group in an `incident_access_grant`. Set a grant's " +
+					"`principal` to it, as in `principal = data.incident_access_group.example.principal`.",
+				Attributes: map[string]schema.Attribute{
+					"type": schema.StringAttribute{
+						Computed:            true,
+						MarkdownDescription: "Always `access_group`.",
+					},
+					"id": schema.StringAttribute{
+						Computed:            true,
+						MarkdownDescription: "The ID of this access group.",
+					},
+				},
+			},
 		},
 	}
 }

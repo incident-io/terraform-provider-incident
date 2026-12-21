@@ -3,6 +3,7 @@ package models
 import (
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -35,6 +36,17 @@ func TestAccessGroupModelCreatePayloadOmitsUnknownSlug(t *testing.T) {
 
 	model.Slug = types.StringValue("platform-team")
 	assert.Equal(t, lo.ToPtr("platform-team"), model.ToCreatePayload().Slug)
+}
+
+func TestAccessGroupModelPrincipal(t *testing.T) {
+	group := client.AccessGroupV2{Id: "01GROUP", Name: "Platform", Slug: "platform", Type: client.AccessGroupV2TypeCustom}
+	want := map[string]attr.Value{
+		"type": types.StringValue("access_group"),
+		"id":   types.StringValue("01GROUP"),
+	}
+
+	assert.Equal(t, want, AccessGroupModel{}.FromAPI(group, types.BoolNull()).Principal.Attributes())
+	assert.Equal(t, want, AccessGroupDataSourceModel{}.FromAPI(group).Principal.Attributes())
 }
 
 func TestAccessGrantModelRoundTrip(t *testing.T) {

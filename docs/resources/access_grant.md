@@ -26,13 +26,11 @@ resource "incident_access_group" "responders" {
   name = "Incident responders"
 }
 
-# A grant on the organization gives privileges across the whole organization. It takes no
-# resource id: the organization comes from your API key.
+# An access group's principal attribute names it as the principal of a grant. A grant on
+# the organization gives privileges across the whole organization. It takes no resource
+# id: the organization comes from your API key.
 resource "incident_access_grant" "responders" {
-  principal = {
-    type = "access_group"
-    id   = incident_access_group.responders.id
-  }
+  principal = incident_access_group.responders.principal
   resource = {
     type = "organization"
   }
@@ -45,10 +43,7 @@ resource "incident_access_grant" "responders" {
 # telemetry_data_source, for a telemetry data source that is a connector. A connector
 # takes the privileges of a telemetry data source.
 resource "incident_access_grant" "responders_grafana" {
-  principal = {
-    type = "access_group"
-    id   = incident_access_group.responders.id
-  }
+  principal = incident_access_group.responders.principal
   resource = {
     type = "connector"
     id   = "01HXYZ0000000000000000GRAF"
@@ -65,10 +60,7 @@ data "incident_access_group" "standard" {
 }
 
 resource "incident_access_grant" "standard" {
-  principal = {
-    type = "access_group"
-    id   = data.incident_access_group.standard.id
-  }
+  principal = data.incident_access_group.standard.principal
   resource = {
     type = "organization"
   }

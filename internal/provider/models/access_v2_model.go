@@ -22,6 +22,7 @@ type AccessGroupModel struct {
 	Description       types.String `tfsdk:"description"`
 	Slug              types.String `tfsdk:"slug"`
 	Type              types.String `tfsdk:"type"`
+	Principal         types.Object `tfsdk:"principal"`
 }
 
 // FromAPI converts an API access group into the Terraform model. UnlockInDashboard is
@@ -34,6 +35,7 @@ func (AccessGroupModel) FromAPI(group client.AccessGroupV2, unlockInDashboard ty
 		Description:       types.StringPointerValue(group.Description),
 		Slug:              types.StringValue(group.Slug),
 		Type:              types.StringValue(string(group.Type)),
+		Principal:         AccessGroupPrincipal(group.Id),
 	}
 }
 
@@ -68,6 +70,7 @@ type AccessGroupDataSourceModel struct {
 	Description types.String `tfsdk:"description"`
 	Slug        types.String `tfsdk:"slug"`
 	Type        types.String `tfsdk:"type"`
+	Principal   types.Object `tfsdk:"principal"`
 }
 
 // FromAPI converts an API access group into the data source model.
@@ -78,7 +81,24 @@ func (AccessGroupDataSourceModel) FromAPI(group client.AccessGroupV2) AccessGrou
 		Description: types.StringPointerValue(group.Description),
 		Slug:        types.StringValue(group.Slug),
 		Type:        types.StringValue(string(group.Type)),
+		Principal:   AccessGroupPrincipal(group.Id),
 	}
+}
+
+// AccessGroupPrincipalAttrTypes are the attributes of an access group's principal, the
+// same as a grant's principal so one can be assigned to the other.
+var AccessGroupPrincipalAttrTypes = map[string]attr.Type{
+	"type": types.StringType,
+	"id":   types.StringType,
+}
+
+// AccessGroupPrincipal is how an access group is named as the principal of a grant. The
+// API doesn't return it: an access group's principal is always the group's own ID.
+func AccessGroupPrincipal(groupID string) types.Object {
+	return types.ObjectValueMust(AccessGroupPrincipalAttrTypes, map[string]attr.Value{
+		"type": types.StringValue(string(client.AccessGrantPrincipalV2TypeAccessGroup)),
+		"id":   types.StringValue(groupID),
+	})
 }
 
 // AccessGrantModel is the Terraform model for an access grant: the privileges a principal

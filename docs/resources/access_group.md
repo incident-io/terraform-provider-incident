@@ -28,10 +28,7 @@ resource "incident_access_group" "platform" {
 
 # Give the group privileges with an access grant.
 resource "incident_access_grant" "platform" {
-  principal = {
-    type = "access_group"
-    id   = incident_access_group.platform.id
-  }
+  principal = incident_access_group.platform.principal
   resource = {
     type = "organization"
   }
@@ -58,7 +55,16 @@ resource "incident_access_grant" "platform" {
 ### Read-Only
 
 - `id` (String) Unique identifier for this access group
+- `principal` (Attributes) The principal that names this group in an `incident_access_grant`. Set a grant's `principal` to it, as in `principal = incident_access_group.example.principal`. (see [below for nested schema](#nestedatt--principal))
 - `type` (String) base for the groups every organisation has, which cannot be changed or deleted, or custom for groups you create. Possible values are: `base`, `custom`.
+
+<a id="nestedatt--principal"></a>
+### Nested Schema for `principal`
+
+Read-Only:
+
+- `id` (String) The ID of this access group.
+- `type` (String) Always `access_group`.
 
 ## Import
 
