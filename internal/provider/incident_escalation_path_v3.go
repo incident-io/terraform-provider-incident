@@ -88,7 +88,7 @@ func (pathSequenceCodecV3) Leaf(ctx context.Context, node client.EscalationPathN
 // fields plans a change.
 func showEscalationPath(ctx context.Context, apiClient *client.ClientWithResponses, id string, version escalationPathAPIVersion, prior *escalationPathModel, diags *diag.Diagnostics) (*escalationPathModel, error) {
 	if version == escalationPathAPIV2 {
-		result, err := apiClient.EscalationPathsV2ShowWithResponse(ctx, id)
+		result, err := apiClient.EscalationPathsV2ShowWithResponse(ctx, id) //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 		switch {
 		case isConflict(err):
 			tflog.Info(ctx, fmt.Sprintf("Escalation path %s branches on urgency, so V2 can't read it: reading it through V3.", id))

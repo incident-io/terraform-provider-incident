@@ -57,7 +57,7 @@ resource "incident_agent_access" "investigations" {
 ### Required
 
 - `grants` (Attributes Set) Every grant the agent holds, the organization included. These replace every grant the agent holds, so a resource left out loses its grant. (see [below for nested schema](#nestedatt--grants))
-- `kind` (String) What the agent does. Possible values are: `investigations`, `code_review`, `rollout`, `workflows`. Changing it manages a different agent.
+- `kind` (String) What the agent does. Possible values are: `investigations`, `alert_triage`, `code_review`, `rollout`, `workflows`. Changing it manages a different agent.
 
 <a id="nestedatt--grants"></a>
 ### Nested Schema for `grants`

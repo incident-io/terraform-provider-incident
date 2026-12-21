@@ -45,6 +45,7 @@ func TestAccIncidentAccessGroupResource(t *testing.T) {
 						"incident_access_group.test", "id",
 					),
 					resource.TestCheckResourceAttr("incident_access_grant.test", "resource.type", "organization"),
+					resource.TestCheckNoResourceAttr("incident_access_grant.test", "resource.id"),
 					resource.TestCheckResourceAttr("incident_access_grant.test", "privileges.#", "1"),
 					resource.TestCheckTypeSetElemAttr("incident_access_grant.test", "privileges.*", "catalog_types.create"),
 					captureAttr("incident_access_grant.test", "id", &grantID),

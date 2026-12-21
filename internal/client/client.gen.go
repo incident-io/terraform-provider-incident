@@ -27,6 +27,7 @@ const (
 	APIKeyRoleV1NameCallTranscriptsViewer               APIKeyRoleV1Name = "call_transcripts_viewer"
 	APIKeyRoleV1NameCatalogEditor                       APIKeyRoleV1Name = "catalog_editor"
 	APIKeyRoleV1NameCatalogViewer                       APIKeyRoleV1Name = "catalog_viewer"
+	APIKeyRoleV1NameCodeViewer                          APIKeyRoleV1Name = "code_viewer"
 	APIKeyRoleV1NameConnectorToolsUse                   APIKeyRoleV1Name = "connector_tools_use"
 	APIKeyRoleV1NameDocumentsViewer                     APIKeyRoleV1Name = "documents_viewer"
 	APIKeyRoleV1NameEscalationCreator                   APIKeyRoleV1Name = "escalation_creator"
@@ -94,6 +95,8 @@ func (e APIKeyRoleV1Name) Valid() bool {
 	case APIKeyRoleV1NameCatalogEditor:
 		return true
 	case APIKeyRoleV1NameCatalogViewer:
+		return true
+	case APIKeyRoleV1NameCodeViewer:
 		return true
 	case APIKeyRoleV1NameConnectorToolsUse:
 		return true
@@ -261,6 +264,7 @@ const (
 	APIKeysCreatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysCreatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysCreatePayloadV1RoleNamesCatalogEditor                       APIKeysCreatePayloadV1RoleNames = "catalog_editor"
 	APIKeysCreatePayloadV1RoleNamesCatalogViewer                       APIKeysCreatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysCreatePayloadV1RoleNamesCodeViewer                          APIKeysCreatePayloadV1RoleNames = "code_viewer"
 	APIKeysCreatePayloadV1RoleNamesConnectorToolsUse                   APIKeysCreatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysCreatePayloadV1RoleNamesDocumentsViewer                     APIKeysCreatePayloadV1RoleNames = "documents_viewer"
 	APIKeysCreatePayloadV1RoleNamesEscalationCreator                   APIKeysCreatePayloadV1RoleNames = "escalation_creator"
@@ -328,6 +332,8 @@ func (e APIKeysCreatePayloadV1RoleNames) Valid() bool {
 	case APIKeysCreatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysCreatePayloadV1RoleNamesCodeViewer:
 		return true
 	case APIKeysCreatePayloadV1RoleNamesConnectorToolsUse:
 		return true
@@ -495,6 +501,7 @@ const (
 	APIKeysUpdatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysUpdatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysUpdatePayloadV1RoleNamesCatalogEditor                       APIKeysUpdatePayloadV1RoleNames = "catalog_editor"
 	APIKeysUpdatePayloadV1RoleNamesCatalogViewer                       APIKeysUpdatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysUpdatePayloadV1RoleNamesCodeViewer                          APIKeysUpdatePayloadV1RoleNames = "code_viewer"
 	APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse                   APIKeysUpdatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysUpdatePayloadV1RoleNamesDocumentsViewer                     APIKeysUpdatePayloadV1RoleNames = "documents_viewer"
 	APIKeysUpdatePayloadV1RoleNamesEscalationCreator                   APIKeysUpdatePayloadV1RoleNames = "escalation_creator"
@@ -562,6 +569,8 @@ func (e APIKeysUpdatePayloadV1RoleNames) Valid() bool {
 	case APIKeysUpdatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysUpdatePayloadV1RoleNamesCodeViewer:
 		return true
 	case APIKeysUpdatePayloadV1RoleNamesConnectorToolsUse:
 		return true
@@ -729,6 +738,7 @@ const (
 	APIKeysValidatePayloadV1RoleNamesCallTranscriptsViewer               APIKeysValidatePayloadV1RoleNames = "call_transcripts_viewer"
 	APIKeysValidatePayloadV1RoleNamesCatalogEditor                       APIKeysValidatePayloadV1RoleNames = "catalog_editor"
 	APIKeysValidatePayloadV1RoleNamesCatalogViewer                       APIKeysValidatePayloadV1RoleNames = "catalog_viewer"
+	APIKeysValidatePayloadV1RoleNamesCodeViewer                          APIKeysValidatePayloadV1RoleNames = "code_viewer"
 	APIKeysValidatePayloadV1RoleNamesConnectorToolsUse                   APIKeysValidatePayloadV1RoleNames = "connector_tools_use"
 	APIKeysValidatePayloadV1RoleNamesDocumentsViewer                     APIKeysValidatePayloadV1RoleNames = "documents_viewer"
 	APIKeysValidatePayloadV1RoleNamesEscalationCreator                   APIKeysValidatePayloadV1RoleNames = "escalation_creator"
@@ -796,6 +806,8 @@ func (e APIKeysValidatePayloadV1RoleNames) Valid() bool {
 	case APIKeysValidatePayloadV1RoleNamesCatalogEditor:
 		return true
 	case APIKeysValidatePayloadV1RoleNamesCatalogViewer:
+		return true
+	case APIKeysValidatePayloadV1RoleNamesCodeViewer:
 		return true
 	case APIKeysValidatePayloadV1RoleNamesConnectorToolsUse:
 		return true
@@ -956,13 +968,16 @@ func (e APIKeysValidatePayloadV1TeamRoleNames) Valid() bool {
 
 // Defines values for AccessGrantPrincipalV2Type.
 const (
-	AccessGrantPrincipalV2TypeAccessGroup AccessGrantPrincipalV2Type = "access_group"
+	AccessGrantPrincipalV2TypeAccessGroup    AccessGrantPrincipalV2Type = "access_group"
+	AccessGrantPrincipalV2TypeAgentPrincipal AccessGrantPrincipalV2Type = "agent_principal"
 )
 
 // Valid indicates whether the value is a known member of the AccessGrantPrincipalV2Type enum.
 func (e AccessGrantPrincipalV2Type) Valid() bool {
 	switch e {
 	case AccessGrantPrincipalV2TypeAccessGroup:
+		return true
+	case AccessGrantPrincipalV2TypeAgentPrincipal:
 		return true
 	default:
 		return false
@@ -971,13 +986,34 @@ func (e AccessGrantPrincipalV2Type) Valid() bool {
 
 // Defines values for AccessGrantResourceV2Type.
 const (
-	AccessGrantResourceV2TypeOrganization AccessGrantResourceV2Type = "organization"
+	AccessGrantResourceV2TypeCodeRepository      AccessGrantResourceV2Type = "code_repository"
+	AccessGrantResourceV2TypeConnector           AccessGrantResourceV2Type = "connector"
+	AccessGrantResourceV2TypeConnectorTool       AccessGrantResourceV2Type = "connector_tool"
+	AccessGrantResourceV2TypeDocumentSet         AccessGrantResourceV2Type = "document_set"
+	AccessGrantResourceV2TypeGithubOrganisation  AccessGrantResourceV2Type = "github_organisation"
+	AccessGrantResourceV2TypeGitlabGroup         AccessGrantResourceV2Type = "gitlab_group"
+	AccessGrantResourceV2TypeOrganization        AccessGrantResourceV2Type = "organization"
+	AccessGrantResourceV2TypeTelemetryDataSource AccessGrantResourceV2Type = "telemetry_data_source"
 )
 
 // Valid indicates whether the value is a known member of the AccessGrantResourceV2Type enum.
 func (e AccessGrantResourceV2Type) Valid() bool {
 	switch e {
+	case AccessGrantResourceV2TypeCodeRepository:
+		return true
+	case AccessGrantResourceV2TypeConnector:
+		return true
+	case AccessGrantResourceV2TypeConnectorTool:
+		return true
+	case AccessGrantResourceV2TypeDocumentSet:
+		return true
+	case AccessGrantResourceV2TypeGithubOrganisation:
+		return true
+	case AccessGrantResourceV2TypeGitlabGroup:
+		return true
 	case AccessGrantResourceV2TypeOrganization:
+		return true
+	case AccessGrantResourceV2TypeTelemetryDataSource:
 		return true
 	default:
 		return false
@@ -1289,6 +1325,7 @@ func (e AgentGrantResourceV2Type) Valid() bool {
 
 // Defines values for AgentV2Kind.
 const (
+	AgentV2KindAlertTriage    AgentV2Kind = "alert_triage"
 	AgentV2KindCodeReview     AgentV2Kind = "code_review"
 	AgentV2KindInvestigations AgentV2Kind = "investigations"
 	AgentV2KindRollout        AgentV2Kind = "rollout"
@@ -1298,6 +1335,8 @@ const (
 // Valid indicates whether the value is a known member of the AgentV2Kind enum.
 func (e AgentV2Kind) Valid() bool {
 	switch e {
+	case AgentV2KindAlertTriage:
+		return true
 	case AgentV2KindCodeReview:
 		return true
 	case AgentV2KindInvestigations:
@@ -8097,6 +8136,7 @@ const (
 	IdentityV1RolesCallTranscriptsViewer               IdentityV1Roles = "call_transcripts_viewer"
 	IdentityV1RolesCatalogEditor                       IdentityV1Roles = "catalog_editor"
 	IdentityV1RolesCatalogViewer                       IdentityV1Roles = "catalog_viewer"
+	IdentityV1RolesCodeViewer                          IdentityV1Roles = "code_viewer"
 	IdentityV1RolesConnectorToolsUse                   IdentityV1Roles = "connector_tools_use"
 	IdentityV1RolesDocumentsViewer                     IdentityV1Roles = "documents_viewer"
 	IdentityV1RolesEscalationCreator                   IdentityV1Roles = "escalation_creator"
@@ -8164,6 +8204,8 @@ func (e IdentityV1Roles) Valid() bool {
 	case IdentityV1RolesCatalogEditor:
 		return true
 	case IdentityV1RolesCatalogViewer:
+		return true
+	case IdentityV1RolesCodeViewer:
 		return true
 	case IdentityV1RolesConnectorToolsUse:
 		return true
@@ -8378,6 +8420,7 @@ const (
 	ScribeAdded                                 IncidentActivityLogEntryV2Type = "scribe_added"
 	ScribeRemoved                               IncidentActivityLogEntryV2Type = "scribe_removed"
 	Scrub                                       IncidentActivityLogEntryV2Type = "scrub"
+	SlackDeclareThreadMessage                   IncidentActivityLogEntryV2Type = "slack_declare_thread_message"
 	SlackImage                                  IncidentActivityLogEntryV2Type = "slack_image"
 	SlackInferSentry                            IncidentActivityLogEntryV2Type = "slack_infer_sentry"
 	SlackMessage                                IncidentActivityLogEntryV2Type = "slack_message"
@@ -8501,6 +8544,8 @@ func (e IncidentActivityLogEntryV2Type) Valid() bool {
 		return true
 	case Scrub:
 		return true
+	case SlackDeclareThreadMessage:
+		return true
 	case SlackImage:
 		return true
 	case SlackInferSentry:
@@ -8618,31 +8663,34 @@ func (e IncidentDurationMetricWithValueV2Status) Valid() bool {
 
 // Defines values for IncidentFormLifecycleElementPayloadV3ElementType.
 const (
-	IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident IncidentFormLifecycleElementPayloadV3ElementType = "announce_retro_incident"
-	IncidentFormLifecycleElementPayloadV3ElementTypeCustomField           IncidentFormLifecycleElementPayloadV3ElementType = "custom_field"
-	IncidentFormLifecycleElementPayloadV3ElementTypeDivider               IncidentFormLifecycleElementPayloadV3ElementType = "divider"
-	IncidentFormLifecycleElementPayloadV3ElementTypeEnterPostIncidentFlow IncidentFormLifecycleElementPayloadV3ElementType = "enter_post_incident_flow"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentAttachments   IncidentFormLifecycleElementPayloadV3ElementType = "incident_attachments"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentRole          IncidentFormLifecycleElementPayloadV3ElementType = "incident_role"
-	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentType          IncidentFormLifecycleElementPayloadV3ElementType = "incident_type"
-	IncidentFormLifecycleElementPayloadV3ElementTypeInvestigationFeedback IncidentFormLifecycleElementPayloadV3ElementType = "investigation_feedback"
-	IncidentFormLifecycleElementPayloadV3ElementTypeName                  IncidentFormLifecycleElementPayloadV3ElementType = "name"
-	IncidentFormLifecycleElementPayloadV3ElementTypeNextUpdateIn          IncidentFormLifecycleElementPayloadV3ElementType = "next_update_in"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSeverity              IncidentFormLifecycleElementPayloadV3ElementType = "severity"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSlackChannel          IncidentFormLifecycleElementPayloadV3ElementType = "slack_channel"
-	IncidentFormLifecycleElementPayloadV3ElementTypeStatus                IncidentFormLifecycleElementPayloadV3ElementType = "status"
-	IncidentFormLifecycleElementPayloadV3ElementTypeSummary               IncidentFormLifecycleElementPayloadV3ElementType = "summary"
-	IncidentFormLifecycleElementPayloadV3ElementTypeText                  IncidentFormLifecycleElementPayloadV3ElementType = "text"
-	IncidentFormLifecycleElementPayloadV3ElementTypeTimestamp             IncidentFormLifecycleElementPayloadV3ElementType = "timestamp"
-	IncidentFormLifecycleElementPayloadV3ElementTypeTriage                IncidentFormLifecycleElementPayloadV3ElementType = "triage"
-	IncidentFormLifecycleElementPayloadV3ElementTypeUpdateMessage         IncidentFormLifecycleElementPayloadV3ElementType = "update_message"
-	IncidentFormLifecycleElementPayloadV3ElementTypeVisibility            IncidentFormLifecycleElementPayloadV3ElementType = "visibility"
+	IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident      IncidentFormLifecycleElementPayloadV3ElementType = "announce_retro_incident"
+	IncidentFormLifecycleElementPayloadV3ElementTypeCreateRetroIncidentChannel IncidentFormLifecycleElementPayloadV3ElementType = "create_retro_incident_channel"
+	IncidentFormLifecycleElementPayloadV3ElementTypeCustomField                IncidentFormLifecycleElementPayloadV3ElementType = "custom_field"
+	IncidentFormLifecycleElementPayloadV3ElementTypeDivider                    IncidentFormLifecycleElementPayloadV3ElementType = "divider"
+	IncidentFormLifecycleElementPayloadV3ElementTypeEnterPostIncidentFlow      IncidentFormLifecycleElementPayloadV3ElementType = "enter_post_incident_flow"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentAttachments        IncidentFormLifecycleElementPayloadV3ElementType = "incident_attachments"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentRole               IncidentFormLifecycleElementPayloadV3ElementType = "incident_role"
+	IncidentFormLifecycleElementPayloadV3ElementTypeIncidentType               IncidentFormLifecycleElementPayloadV3ElementType = "incident_type"
+	IncidentFormLifecycleElementPayloadV3ElementTypeInvestigationFeedback      IncidentFormLifecycleElementPayloadV3ElementType = "investigation_feedback"
+	IncidentFormLifecycleElementPayloadV3ElementTypeName                       IncidentFormLifecycleElementPayloadV3ElementType = "name"
+	IncidentFormLifecycleElementPayloadV3ElementTypeNextUpdateIn               IncidentFormLifecycleElementPayloadV3ElementType = "next_update_in"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSeverity                   IncidentFormLifecycleElementPayloadV3ElementType = "severity"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSlackChannel               IncidentFormLifecycleElementPayloadV3ElementType = "slack_channel"
+	IncidentFormLifecycleElementPayloadV3ElementTypeStatus                     IncidentFormLifecycleElementPayloadV3ElementType = "status"
+	IncidentFormLifecycleElementPayloadV3ElementTypeSummary                    IncidentFormLifecycleElementPayloadV3ElementType = "summary"
+	IncidentFormLifecycleElementPayloadV3ElementTypeText                       IncidentFormLifecycleElementPayloadV3ElementType = "text"
+	IncidentFormLifecycleElementPayloadV3ElementTypeTimestamp                  IncidentFormLifecycleElementPayloadV3ElementType = "timestamp"
+	IncidentFormLifecycleElementPayloadV3ElementTypeTriage                     IncidentFormLifecycleElementPayloadV3ElementType = "triage"
+	IncidentFormLifecycleElementPayloadV3ElementTypeUpdateMessage              IncidentFormLifecycleElementPayloadV3ElementType = "update_message"
+	IncidentFormLifecycleElementPayloadV3ElementTypeVisibility                 IncidentFormLifecycleElementPayloadV3ElementType = "visibility"
 )
 
 // Valid indicates whether the value is a known member of the IncidentFormLifecycleElementPayloadV3ElementType enum.
 func (e IncidentFormLifecycleElementPayloadV3ElementType) Valid() bool {
 	switch e {
 	case IncidentFormLifecycleElementPayloadV3ElementTypeAnnounceRetroIncident:
+		return true
+	case IncidentFormLifecycleElementPayloadV3ElementTypeCreateRetroIncidentChannel:
 		return true
 	case IncidentFormLifecycleElementPayloadV3ElementTypeCustomField:
 		return true
@@ -8708,31 +8756,34 @@ func (e IncidentFormLifecycleElementPayloadV3RequiredIf) Valid() bool {
 
 // Defines values for IncidentFormLifecycleElementV3ElementType.
 const (
-	IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident IncidentFormLifecycleElementV3ElementType = "announce_retro_incident"
-	IncidentFormLifecycleElementV3ElementTypeCustomField           IncidentFormLifecycleElementV3ElementType = "custom_field"
-	IncidentFormLifecycleElementV3ElementTypeDivider               IncidentFormLifecycleElementV3ElementType = "divider"
-	IncidentFormLifecycleElementV3ElementTypeEnterPostIncidentFlow IncidentFormLifecycleElementV3ElementType = "enter_post_incident_flow"
-	IncidentFormLifecycleElementV3ElementTypeIncidentAttachments   IncidentFormLifecycleElementV3ElementType = "incident_attachments"
-	IncidentFormLifecycleElementV3ElementTypeIncidentRole          IncidentFormLifecycleElementV3ElementType = "incident_role"
-	IncidentFormLifecycleElementV3ElementTypeIncidentType          IncidentFormLifecycleElementV3ElementType = "incident_type"
-	IncidentFormLifecycleElementV3ElementTypeInvestigationFeedback IncidentFormLifecycleElementV3ElementType = "investigation_feedback"
-	IncidentFormLifecycleElementV3ElementTypeName                  IncidentFormLifecycleElementV3ElementType = "name"
-	IncidentFormLifecycleElementV3ElementTypeNextUpdateIn          IncidentFormLifecycleElementV3ElementType = "next_update_in"
-	IncidentFormLifecycleElementV3ElementTypeSeverity              IncidentFormLifecycleElementV3ElementType = "severity"
-	IncidentFormLifecycleElementV3ElementTypeSlackChannel          IncidentFormLifecycleElementV3ElementType = "slack_channel"
-	IncidentFormLifecycleElementV3ElementTypeStatus                IncidentFormLifecycleElementV3ElementType = "status"
-	IncidentFormLifecycleElementV3ElementTypeSummary               IncidentFormLifecycleElementV3ElementType = "summary"
-	IncidentFormLifecycleElementV3ElementTypeText                  IncidentFormLifecycleElementV3ElementType = "text"
-	IncidentFormLifecycleElementV3ElementTypeTimestamp             IncidentFormLifecycleElementV3ElementType = "timestamp"
-	IncidentFormLifecycleElementV3ElementTypeTriage                IncidentFormLifecycleElementV3ElementType = "triage"
-	IncidentFormLifecycleElementV3ElementTypeUpdateMessage         IncidentFormLifecycleElementV3ElementType = "update_message"
-	IncidentFormLifecycleElementV3ElementTypeVisibility            IncidentFormLifecycleElementV3ElementType = "visibility"
+	IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident      IncidentFormLifecycleElementV3ElementType = "announce_retro_incident"
+	IncidentFormLifecycleElementV3ElementTypeCreateRetroIncidentChannel IncidentFormLifecycleElementV3ElementType = "create_retro_incident_channel"
+	IncidentFormLifecycleElementV3ElementTypeCustomField                IncidentFormLifecycleElementV3ElementType = "custom_field"
+	IncidentFormLifecycleElementV3ElementTypeDivider                    IncidentFormLifecycleElementV3ElementType = "divider"
+	IncidentFormLifecycleElementV3ElementTypeEnterPostIncidentFlow      IncidentFormLifecycleElementV3ElementType = "enter_post_incident_flow"
+	IncidentFormLifecycleElementV3ElementTypeIncidentAttachments        IncidentFormLifecycleElementV3ElementType = "incident_attachments"
+	IncidentFormLifecycleElementV3ElementTypeIncidentRole               IncidentFormLifecycleElementV3ElementType = "incident_role"
+	IncidentFormLifecycleElementV3ElementTypeIncidentType               IncidentFormLifecycleElementV3ElementType = "incident_type"
+	IncidentFormLifecycleElementV3ElementTypeInvestigationFeedback      IncidentFormLifecycleElementV3ElementType = "investigation_feedback"
+	IncidentFormLifecycleElementV3ElementTypeName                       IncidentFormLifecycleElementV3ElementType = "name"
+	IncidentFormLifecycleElementV3ElementTypeNextUpdateIn               IncidentFormLifecycleElementV3ElementType = "next_update_in"
+	IncidentFormLifecycleElementV3ElementTypeSeverity                   IncidentFormLifecycleElementV3ElementType = "severity"
+	IncidentFormLifecycleElementV3ElementTypeSlackChannel               IncidentFormLifecycleElementV3ElementType = "slack_channel"
+	IncidentFormLifecycleElementV3ElementTypeStatus                     IncidentFormLifecycleElementV3ElementType = "status"
+	IncidentFormLifecycleElementV3ElementTypeSummary                    IncidentFormLifecycleElementV3ElementType = "summary"
+	IncidentFormLifecycleElementV3ElementTypeText                       IncidentFormLifecycleElementV3ElementType = "text"
+	IncidentFormLifecycleElementV3ElementTypeTimestamp                  IncidentFormLifecycleElementV3ElementType = "timestamp"
+	IncidentFormLifecycleElementV3ElementTypeTriage                     IncidentFormLifecycleElementV3ElementType = "triage"
+	IncidentFormLifecycleElementV3ElementTypeUpdateMessage              IncidentFormLifecycleElementV3ElementType = "update_message"
+	IncidentFormLifecycleElementV3ElementTypeVisibility                 IncidentFormLifecycleElementV3ElementType = "visibility"
 )
 
 // Valid indicates whether the value is a known member of the IncidentFormLifecycleElementV3ElementType enum.
 func (e IncidentFormLifecycleElementV3ElementType) Valid() bool {
 	switch e {
 	case IncidentFormLifecycleElementV3ElementTypeAnnounceRetroIncident:
+		return true
+	case IncidentFormLifecycleElementV3ElementTypeCreateRetroIncidentChannel:
 		return true
 	case IncidentFormLifecycleElementV3ElementTypeCustomField:
 		return true
@@ -12861,6 +12912,96 @@ func (e PostmortemDocumentsV1ListParamsSortBy) Valid() bool {
 	}
 }
 
+// Defines values for AccessGrantsV2ListParamsPrincipalType.
+const (
+	AccessGrantsV2ListParamsPrincipalTypeAccessGroup    AccessGrantsV2ListParamsPrincipalType = "access_group"
+	AccessGrantsV2ListParamsPrincipalTypeAgentPrincipal AccessGrantsV2ListParamsPrincipalType = "agent_principal"
+)
+
+// Valid indicates whether the value is a known member of the AccessGrantsV2ListParamsPrincipalType enum.
+func (e AccessGrantsV2ListParamsPrincipalType) Valid() bool {
+	switch e {
+	case AccessGrantsV2ListParamsPrincipalTypeAccessGroup:
+		return true
+	case AccessGrantsV2ListParamsPrincipalTypeAgentPrincipal:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccessGrantsV2ListParamsResourceType.
+const (
+	AccessGrantsV2ListParamsResourceTypeCodeRepository      AccessGrantsV2ListParamsResourceType = "code_repository"
+	AccessGrantsV2ListParamsResourceTypeConnector           AccessGrantsV2ListParamsResourceType = "connector"
+	AccessGrantsV2ListParamsResourceTypeConnectorTool       AccessGrantsV2ListParamsResourceType = "connector_tool"
+	AccessGrantsV2ListParamsResourceTypeDocumentSet         AccessGrantsV2ListParamsResourceType = "document_set"
+	AccessGrantsV2ListParamsResourceTypeGithubOrganisation  AccessGrantsV2ListParamsResourceType = "github_organisation"
+	AccessGrantsV2ListParamsResourceTypeGitlabGroup         AccessGrantsV2ListParamsResourceType = "gitlab_group"
+	AccessGrantsV2ListParamsResourceTypeOrganization        AccessGrantsV2ListParamsResourceType = "organization"
+	AccessGrantsV2ListParamsResourceTypeTelemetryDataSource AccessGrantsV2ListParamsResourceType = "telemetry_data_source"
+)
+
+// Valid indicates whether the value is a known member of the AccessGrantsV2ListParamsResourceType enum.
+func (e AccessGrantsV2ListParamsResourceType) Valid() bool {
+	switch e {
+	case AccessGrantsV2ListParamsResourceTypeCodeRepository:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeConnector:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeConnectorTool:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeDocumentSet:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeGithubOrganisation:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeGitlabGroup:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeOrganization:
+		return true
+	case AccessGrantsV2ListParamsResourceTypeTelemetryDataSource:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccessResourcesV2ShowParamsType.
+const (
+	AccessResourcesV2ShowParamsTypeCodeRepository      AccessResourcesV2ShowParamsType = "code_repository"
+	AccessResourcesV2ShowParamsTypeConnector           AccessResourcesV2ShowParamsType = "connector"
+	AccessResourcesV2ShowParamsTypeConnectorTool       AccessResourcesV2ShowParamsType = "connector_tool"
+	AccessResourcesV2ShowParamsTypeDocumentSet         AccessResourcesV2ShowParamsType = "document_set"
+	AccessResourcesV2ShowParamsTypeGithubOrganisation  AccessResourcesV2ShowParamsType = "github_organisation"
+	AccessResourcesV2ShowParamsTypeGitlabGroup         AccessResourcesV2ShowParamsType = "gitlab_group"
+	AccessResourcesV2ShowParamsTypeOrganization        AccessResourcesV2ShowParamsType = "organization"
+	AccessResourcesV2ShowParamsTypeTelemetryDataSource AccessResourcesV2ShowParamsType = "telemetry_data_source"
+)
+
+// Valid indicates whether the value is a known member of the AccessResourcesV2ShowParamsType enum.
+func (e AccessResourcesV2ShowParamsType) Valid() bool {
+	switch e {
+	case AccessResourcesV2ShowParamsTypeCodeRepository:
+		return true
+	case AccessResourcesV2ShowParamsTypeConnector:
+		return true
+	case AccessResourcesV2ShowParamsTypeConnectorTool:
+		return true
+	case AccessResourcesV2ShowParamsTypeDocumentSet:
+		return true
+	case AccessResourcesV2ShowParamsTypeGithubOrganisation:
+		return true
+	case AccessResourcesV2ShowParamsTypeGitlabGroup:
+		return true
+	case AccessResourcesV2ShowParamsTypeOrganization:
+		return true
+	case AccessResourcesV2ShowParamsTypeTelemetryDataSource:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ActionsV2ListParamsIncidentMode.
 const (
 	ActionsV2ListParamsIncidentModeRetrospective ActionsV2ListParamsIncidentMode = "retrospective"
@@ -12890,6 +13031,7 @@ func (e ActionsV2ListParamsIncidentMode) Valid() bool {
 
 // Defines values for AgentsV2ShowParamsKind.
 const (
+	AgentsV2ShowParamsKindAlertTriage    AgentsV2ShowParamsKind = "alert_triage"
 	AgentsV2ShowParamsKindCodeReview     AgentsV2ShowParamsKind = "code_review"
 	AgentsV2ShowParamsKindInvestigations AgentsV2ShowParamsKind = "investigations"
 	AgentsV2ShowParamsKindRollout        AgentsV2ShowParamsKind = "rollout"
@@ -12899,6 +13041,8 @@ const (
 // Valid indicates whether the value is a known member of the AgentsV2ShowParamsKind enum.
 func (e AgentsV2ShowParamsKind) Valid() bool {
 	switch e {
+	case AgentsV2ShowParamsKindAlertTriage:
+		return true
 	case AgentsV2ShowParamsKindCodeReview:
 		return true
 	case AgentsV2ShowParamsKindInvestigations:
@@ -12914,6 +13058,7 @@ func (e AgentsV2ShowParamsKind) Valid() bool {
 
 // Defines values for AgentsV2UpdateAccessParamsKind.
 const (
+	AgentsV2UpdateAccessParamsKindAlertTriage    AgentsV2UpdateAccessParamsKind = "alert_triage"
 	AgentsV2UpdateAccessParamsKindCodeReview     AgentsV2UpdateAccessParamsKind = "code_review"
 	AgentsV2UpdateAccessParamsKindInvestigations AgentsV2UpdateAccessParamsKind = "investigations"
 	AgentsV2UpdateAccessParamsKindRollout        AgentsV2UpdateAccessParamsKind = "rollout"
@@ -12923,6 +13068,8 @@ const (
 // Valid indicates whether the value is a known member of the AgentsV2UpdateAccessParamsKind enum.
 func (e AgentsV2UpdateAccessParamsKind) Valid() bool {
 	switch e {
+	case AgentsV2UpdateAccessParamsKindAlertTriage:
+		return true
 	case AgentsV2UpdateAccessParamsKindCodeReview:
 		return true
 	case AgentsV2UpdateAccessParamsKindInvestigations:
@@ -13429,7 +13576,7 @@ type APIKeysValidatePayloadV1RoleNames string
 // APIKeysValidatePayloadV1TeamRoleNames Example: catalog_editor
 type APIKeysValidatePayloadV1TeamRoleNames string
 
-// AccessGrantPrincipalV2 Who an access grant gives privileges to.
+// AccessGrantPrincipalV2 Who an access grant gives privileges to: an access group, or an agent principal.
 //
 // Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 type AccessGrantPrincipalV2 struct {
@@ -13438,49 +13585,55 @@ type AccessGrantPrincipalV2 struct {
 	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
 	Id string `json:"id"`
 
-	// Type The kind of principal. Only access groups can hold grants today.
+	// Type The kind of principal. Only access groups can hold grants through this API today.
 	//
 	// Example: access_group
 	Type AccessGrantPrincipalV2Type `json:"type"`
 }
 
-// AccessGrantPrincipalV2Type The kind of principal. Only access groups can hold grants today.
+// AccessGrantPrincipalV2Type The kind of principal. Only access groups can hold grants through this API today.
 //
 // Example: access_group
 type AccessGrantPrincipalV2Type string
 
-// AccessGrantResourceV2 What an access grant's privileges apply to. Only organization, the whole
-// organization, is supported today. It has no ID, because the organization comes from your
-// API key.
+// AccessGrantResourceV2 What an access grant's privileges apply to: the whole organization, or one
+// resource in it. This API accepts only organization today. The organization has no ID: it
+// comes from your API key.
 //
-// Example: {"type":"organization"}
+// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
 type AccessGrantResourceV2 struct {
-	// Type The kind of resource. organization means the whole organization.
+	// Id The resource's ID. Required for every type except organization, which must have none.
+	//
+	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
+	Id *string `json:"id,omitempty"`
+
+	// Type The kind of resource. organization means the whole organization. connector is a telemetry data source that is a connector.
 	//
 	// Example: organization
 	Type AccessGrantResourceV2Type `json:"type"`
 }
 
-// AccessGrantResourceV2Type The kind of resource. organization means the whole organization.
+// AccessGrantResourceV2Type The kind of resource. organization means the whole organization. connector is a telemetry data source that is a connector.
 //
 // Example: organization
 type AccessGrantResourceV2Type string
 
-// AccessGrantV2 An access grant gives a principal a list of privileges on a resource. Today the
-// principal is always an access group and the resource is always the whole organization
-// ({"type": "organization"}), so each access group has at most one grant.
+// AccessGrantV2 An access grant gives a principal a list of privileges on a resource. Today this
+// API accepts grants for access groups on the whole organization ({"type": "organization"}),
+// so each access group has at most one grant. The other principal and resource types are for
+// grants on single resources, which this API does not accept today.
 //
 // The privileges are stored and returned exactly as you send them, and order and duplicates
 // don't matter. Old names and deprecated privileges are accepted.
 //
-// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}
+// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 type AccessGrantV2 struct {
 	// Id Unique identifier for this access grant. It does not change when the grant's privileges change.
 	//
 	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
 	Id string `json:"id"`
 
-	// Principal Who an access grant gives privileges to.
+	// Principal Who an access grant gives privileges to: an access group, or an agent principal.
 	//
 	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 	Principal AccessGrantPrincipalV2 `json:"principal"`
@@ -13490,17 +13643,17 @@ type AccessGrantV2 struct {
 	// Example: ["custom_fields.manage","incident_config.manage"]
 	Privileges []string `json:"privileges"`
 
-	// Resource What an access grant's privileges apply to. Only organization, the whole
-	// organization, is supported today. It has no ID, because the organization comes from your
-	// API key.
+	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// resource in it. This API accepts only organization today. The organization has no ID: it
+	// comes from your API key.
 	//
-	// Example: {"type":"organization"}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
 	Resource AccessGrantResourceV2 `json:"resource"`
 }
 
-// AccessGrantsCreatePayloadV2 Example: {"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}
+// AccessGrantsCreatePayloadV2 Example: {"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 type AccessGrantsCreatePayloadV2 struct {
-	// Principal Who an access grant gives privileges to.
+	// Principal Who an access grant gives privileges to: an access group, or an agent principal.
 	//
 	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 	Principal AccessGrantPrincipalV2 `json:"principal"`
@@ -13510,46 +13663,48 @@ type AccessGrantsCreatePayloadV2 struct {
 	// Example: ["custom_fields.manage","incident_config.manage"]
 	Privileges []string `json:"privileges"`
 
-	// Resource What an access grant's privileges apply to. Only organization, the whole
-	// organization, is supported today. It has no ID, because the organization comes from your
-	// API key.
+	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// resource in it. This API accepts only organization today. The organization has no ID: it
+	// comes from your API key.
 	//
-	// Example: {"type":"organization"}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
 	Resource AccessGrantResourceV2 `json:"resource"`
 }
 
-// AccessGrantsCreateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}}
+// AccessGrantsCreateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsCreateResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today the
-	// principal is always an access group and the resource is always the whole organization
-	// ({"type": "organization"}), so each access group has at most one grant.
+	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
+	// so each access group has at most one grant. The other principal and resource types are for
+	// grants on single resources, which this API does not accept today.
 	//
 	// The privileges are stored and returned exactly as you send them, and order and duplicates
 	// don't matter. Old names and deprecated privileges are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
-// AccessGrantsListResultV2 Example: {"access_grants":[{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
+// AccessGrantsListResultV2 Example: {"access_grants":[{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
 type AccessGrantsListResultV2 struct {
-	// AccessGrants Example: [{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}]
+	// AccessGrants Example: [{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
 	AccessGrants []AccessGrantV2 `json:"access_grants"`
 
 	// PaginationMeta Example: {"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}
 	PaginationMeta *PaginationMetaResultV2 `json:"pagination_meta,omitempty"`
 }
 
-// AccessGrantsShowResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}}
+// AccessGrantsShowResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsShowResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today the
-	// principal is always an access group and the resource is always the whole organization
-	// ({"type": "organization"}), so each access group has at most one grant.
+	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
+	// so each access group has at most one grant. The other principal and resource types are for
+	// grants on single resources, which this API does not accept today.
 	//
 	// The privileges are stored and returned exactly as you send them, and order and duplicates
 	// don't matter. Old names and deprecated privileges are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
@@ -13561,16 +13716,17 @@ type AccessGrantsUpdatePayloadV2 struct {
 	Privileges []string `json:"privileges"`
 }
 
-// AccessGrantsUpdateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}}
+// AccessGrantsUpdateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsUpdateResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today the
-	// principal is always an access group and the resource is always the whole organization
-	// ({"type": "organization"}), so each access group has at most one grant.
+	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
+	// so each access group has at most one grant. The other principal and resource types are for
+	// grants on single resources, which this API does not accept today.
 	//
 	// The privileges are stored and returned exactly as you send them, and order and duplicates
 	// don't matter. Old names and deprecated privileges are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
@@ -13749,6 +13905,40 @@ type AccessPrivilegeV2 struct {
 type AccessPrivilegesListResultV2 struct {
 	// AccessPrivileges Example: [{"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}]
 	AccessPrivileges []AccessPrivilegeV2 `json:"access_privileges"`
+}
+
+// AccessResourceV2 One resource an access grant can name: the whole organization, or a resource in
+// it, such as a telemetry data source or a code repository.
+//
+// Example: {"name":"Production Grafana","parent":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+type AccessResourceV2 struct {
+	// Name The resource's name
+	//
+	// Example: Production Grafana
+	Name string `json:"name"`
+
+	// Parent What an access grant's privileges apply to: the whole organization, or one
+	// resource in it. This API accepts only organization today. The organization has no ID: it
+	// comes from your API key.
+	//
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
+	Parent *AccessGrantResourceV2 `json:"parent,omitempty"`
+
+	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// resource in it. This API accepts only organization today. The organization has no ID: it
+	// comes from your API key.
+	//
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
+	Resource AccessGrantResourceV2 `json:"resource"`
+}
+
+// AccessResourcesShowResultV2 Example: {"access_resource":{"name":"Production Grafana","parent":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
+type AccessResourcesShowResultV2 struct {
+	// AccessResource One resource an access grant can name: the whole organization, or a resource in
+	// it, such as a telemetry data source or a code repository.
+	//
+	// Example: {"name":"Production Grafana","parent":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+	AccessResource AccessResourceV2 `json:"access_resource"`
 }
 
 // ActionV1 Example: {"assignee":{"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Lisa Karlin Curtis","role":"viewer","slack_user_id":"U02AYNF2XJM"},"completed_at":"2021-08-17T13:28:57.801578Z","created_at":"2021-08-17T13:28:57.801578Z","description":"Call the fire brigade","external_issue_reference":{"issue_name":"INC-123","issue_permalink":"https://linear.app/incident-io/issue/INC-1609/find-copywriter-to-write-up","provider":"asana"},"follow_up":true,"id":"01FCNDV6P870EA6S7TK1DSYDG0","incident_id":"01FCNDV6P870EA6S7TK1DSYDG0","status":"outstanding","updated_at":"2021-08-17T13:28:57.801578Z"}
@@ -38454,9 +38644,24 @@ type AccessGrantsV2ListParams struct {
 	// After An access grant's ID. This endpoint will return a list of access grants after this ID in relation to the API response order.
 	After *string `form:"after,omitempty" json:"after,omitempty"`
 
+	// PrincipalType Only return grants for this kind of principal
+	PrincipalType *AccessGrantsV2ListParamsPrincipalType `form:"principal_type,omitempty" json:"principal_type,omitempty"`
+
 	// PrincipalId Only return grants for this principal, such as an access group's ID
 	PrincipalId *string `form:"principal_id,omitempty" json:"principal_id,omitempty"`
+
+	// ResourceType Only return grants on this kind of resource. connector is a telemetry data source that is a connector.
+	ResourceType *AccessGrantsV2ListParamsResourceType `form:"resource_type,omitempty" json:"resource_type,omitempty"`
+
+	// ResourceId Only return grants on the resource with this ID. Send resource_type with it.
+	ResourceId *string `form:"resource_id,omitempty" json:"resource_id,omitempty"`
 }
+
+// AccessGrantsV2ListParamsPrincipalType defines parameters for AccessGrantsV2List.
+type AccessGrantsV2ListParamsPrincipalType string
+
+// AccessGrantsV2ListParamsResourceType defines parameters for AccessGrantsV2List.
+type AccessGrantsV2ListParamsResourceType string
 
 // AccessGroupsV2ListParams defines parameters for AccessGroupsV2List.
 type AccessGroupsV2ListParams struct {
@@ -38475,6 +38680,18 @@ type AccessPrivilegesV2ListParams struct {
 	// IncludeDeprecated Whether to include deprecated privileges
 	IncludeDeprecated *bool `form:"include_deprecated,omitempty" json:"include_deprecated,omitempty"`
 }
+
+// AccessResourcesV2ShowParams defines parameters for AccessResourcesV2Show.
+type AccessResourcesV2ShowParams struct {
+	// Type The kind of resource. organization means the whole organization.
+	Type AccessResourcesV2ShowParamsType `form:"type" json:"type"`
+
+	// Id The resource's ID. Required for every type except organization, which must have none.
+	Id *string `form:"id,omitempty" json:"id,omitempty"`
+}
+
+// AccessResourcesV2ShowParamsType defines parameters for AccessResourcesV2Show.
+type AccessResourcesV2ShowParamsType string
 
 // ActionsV2ListParams defines parameters for ActionsV2List.
 type ActionsV2ListParams struct {
@@ -41119,7 +41336,8 @@ type ClientInterface interface {
 
 	// AccessGrantsV2List List Access Grants V2
 	//
-	// List the access grants in this organisation.
+	// List the access grants in this organisation: every grant that holds privileges
+	// for an access group or an agent principal, on the organization or on one resource.
 	//
 	// Corresponds with GET /v2/access_grants (the `AccessGrantsV2List` operationId).
 	AccessGrantsV2List(ctx context.Context, params *AccessGrantsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41159,7 +41377,7 @@ type ClientInterface interface {
 
 	// AccessGrantsV2Show Show Access Grants V2
 	//
-	// Show a single access grant.
+	// Show a single access grant, on the organization or on one resource.
 	//
 	// Corresponds with GET /v2/access_grants/{id} (the `AccessGrantsV2Show` operationId).
 	AccessGrantsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41245,6 +41463,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
 	AccessPrivilegesV2List(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AccessResourcesV2Show Show Access Resources V2
+	//
+	// Show one resource that an access grant can name, by its type and ID.
+	//
+	// A resource in another organization, or one that has been archived, is not found. A
+	// telemetry data source that is a connector has the type connector, and only that type finds
+	// it.
+	//
+	// Corresponds with GET /v2/access_resources (the `AccessResourcesV2Show` operationId).
+	AccessResourcesV2Show(ctx context.Context, params *AccessResourcesV2ShowParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ActionsV2List List Actions V2
 	//
@@ -49710,7 +49939,8 @@ func (c *Client) StatusPagesV1ListResponseIncidents(ctx context.Context, id stri
 
 // AccessGrantsV2List List Access Grants V2
 //
-// List the access grants in this organisation.
+// List the access grants in this organisation: every grant that holds privileges
+// for an access group or an agent principal, on the organization or on one resource.
 //
 // Corresponds with GET /v2/access_grants (the `AccessGrantsV2List` operationId).
 func (c *Client) AccessGrantsV2List(ctx context.Context, params *AccessGrantsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49790,7 +50020,7 @@ func (c *Client) AccessGrantsV2Destroy(ctx context.Context, id string, reqEditor
 
 // AccessGrantsV2Show Show Access Grants V2
 //
-// Show a single access grant.
+// Show a single access grant, on the organization or on one resource.
 //
 // Corresponds with GET /v2/access_grants/{id} (the `AccessGrantsV2Show` operationId).
 func (c *Client) AccessGrantsV2Show(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49977,6 +50207,27 @@ func (c *Client) AccessGroupsV2Update(ctx context.Context, id string, body Acces
 // Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
 func (c *Client) AccessPrivilegesV2List(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAccessPrivilegesV2ListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AccessResourcesV2Show Show Access Resources V2
+//
+// Show one resource that an access grant can name, by its type and ID.
+//
+// A resource in another organization, or one that has been archived, is not found. A
+// telemetry data source that is a connector has the type connector, and only that type finds
+// it.
+//
+// Corresponds with GET /v2/access_resources (the `AccessResourcesV2Show` operationId).
+func (c *Client) AccessResourcesV2Show(ctx context.Context, params *AccessResourcesV2ShowParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccessResourcesV2ShowRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -64811,9 +65062,45 @@ func NewAccessGrantsV2ListRequest(server string, params *AccessGrantsV2ListParam
 
 		}
 
+		if params.PrincipalType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "principal_type", *params.PrincipalType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.PrincipalId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "principal_id", *params.PrincipalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource_type", *params.ResourceType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resource_id", *params.ResourceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -65256,6 +65543,68 @@ func NewAccessPrivilegesV2ListRequest(server string, params *AccessPrivilegesV2L
 		if params.IncludeDeprecated != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_deprecated", *params.IncludeDeprecated, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewAccessResourcesV2ShowRequest constructs an http.Request for the AccessResourcesV2Show method
+func NewAccessResourcesV2ShowRequest(server string, params *AccessResourcesV2ShowParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v2/access_resources")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Id != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -83803,7 +84152,8 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2ListWithResponse List Access Grants V2
 	//
-	// List the access grants in this organisation.
+	// List the access grants in this organisation: every grant that holds privileges
+	// for an access group or an agent principal, on the organization or on one resource.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -83847,7 +84197,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2ShowWithResponse Show Access Grants V2
 	//
-	// Show a single access grant.
+	// Show a single access grant, on the organization or on one resource.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -83943,6 +84293,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
 	AccessPrivilegesV2ListWithResponse(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*AccessPrivilegesV2ListResponse, error)
+
+	// AccessResourcesV2ShowWithResponse Show Access Resources V2
+	//
+	// Show one resource that an access grant can name, by its type and ID.
+	//
+	// A resource in another organization, or one that has been archived, is not found. A
+	// telemetry data source that is a connector has the type connector, and only that type finds
+	// it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v2/access_resources (the `AccessResourcesV2Show` operationId).
+	AccessResourcesV2ShowWithResponse(ctx context.Context, params *AccessResourcesV2ShowParams, reqEditors ...RequestEditorFn) (*AccessResourcesV2ShowResponse, error)
 
 	// ActionsV2ListWithResponse List Actions V2
 	//
@@ -102615,6 +102978,145 @@ func (r AccessPrivilegesV2ListResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r AccessPrivilegesV2ListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AccessResourcesV2ShowResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AccessResourcesShowResultV2
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON402 the response for an HTTP 402 `application/json` response
+	JSON402 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *ErrorResponse
+	// JSON405 the response for an HTTP 405 `application/json` response
+	JSON405 *ErrorResponse
+	// JSON406 the response for an HTTP 406 `application/json` response
+	JSON406 *ErrorResponse
+	// JSON408 the response for an HTTP 408 `application/json` response
+	JSON408 *ErrorResponse
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *ErrorResponse
+	// JSON412 the response for an HTTP 412 `application/json` response
+	JSON412 *ErrorResponse
+	// JSON413 the response for an HTTP 413 `application/json` response
+	JSON413 *ErrorResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON200() *AccessResourcesShowResultV2 {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON402 returns the response for an HTTP 402 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON402() *ErrorResponse {
+	return r.JSON402
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON404() *ErrorResponse {
+	return r.JSON404
+}
+
+// GetJSON405 returns the response for an HTTP 405 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON405() *ErrorResponse {
+	return r.JSON405
+}
+
+// GetJSON406 returns the response for an HTTP 406 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON406() *ErrorResponse {
+	return r.JSON406
+}
+
+// GetJSON408 returns the response for an HTTP 408 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON408() *ErrorResponse {
+	return r.JSON408
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON409() *ErrorResponse {
+	return r.JSON409
+}
+
+// GetJSON412 returns the response for an HTTP 412 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON412() *ErrorResponse {
+	return r.JSON412
+}
+
+// GetJSON413 returns the response for an HTTP 413 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON413() *ErrorResponse {
+	return r.JSON413
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON422() *ErrorResponse {
+	return r.JSON422
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r AccessResourcesV2ShowResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r AccessResourcesV2ShowResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AccessResourcesV2ShowResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AccessResourcesV2ShowResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AccessResourcesV2ShowResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -154504,7 +155006,8 @@ func (c *ClientWithResponses) StatusPagesV1ListResponseIncidentsWithResponse(ctx
 
 // AccessGrantsV2ListWithResponse List Access Grants V2
 //
-// List the access grants in this organisation.
+// List the access grants in this organisation: every grant that holds privileges
+// for an access group or an agent principal, on the organization or on one resource.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -154572,7 +155075,7 @@ func (c *ClientWithResponses) AccessGrantsV2DestroyWithResponse(ctx context.Cont
 
 // AccessGrantsV2ShowWithResponse Show Access Grants V2
 //
-// Show a single access grant.
+// Show a single access grant, on the organization or on one resource.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -154733,6 +155236,25 @@ func (c *ClientWithResponses) AccessPrivilegesV2ListWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseAccessPrivilegesV2ListResponse(rsp)
+}
+
+// AccessResourcesV2ShowWithResponse Show Access Resources V2
+//
+// Show one resource that an access grant can name, by its type and ID.
+//
+// A resource in another organization, or one that has been archived, is not found. A
+// telemetry data source that is a connector has the type connector, and only that type finds
+// it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v2/access_resources (the `AccessResourcesV2Show` operationId).
+func (c *ClientWithResponses) AccessResourcesV2ShowWithResponse(ctx context.Context, params *AccessResourcesV2ShowParams, reqEditors ...RequestEditorFn) (*AccessResourcesV2ShowResponse, error) {
+	rsp, err := c.AccessResourcesV2Show(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAccessResourcesV2ShowResponse(rsp)
 }
 
 // ActionsV2ListWithResponse List Actions V2
@@ -175164,6 +175686,130 @@ func ParseAccessPrivilegesV2ListResponse(rsp *http.Response) (*AccessPrivilegesV
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest AccessPrivilegesListResultV2
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 402:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON402 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 405:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON405 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 406:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON406 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 408:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON408 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 412:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON412 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAccessResourcesV2ShowResponse parses an HTTP response from a AccessResourcesV2ShowWithResponse call
+func ParseAccessResourcesV2ShowResponse(rsp *http.Response) (*AccessResourcesV2ShowResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AccessResourcesV2ShowResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AccessResourcesShowResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
