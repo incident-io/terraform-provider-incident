@@ -126,7 +126,8 @@ func (f *fakeAccessGrantsAPI) destroy(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if grant.Resource.Type == client.AccessGrantResourceV2TypeOrganization && f.baseGroups[grant.Principal.Id] {
-		writeValidationError(w, "id", "A base group always keeps some privileges, so its grant can't be removed.")
+		// The field and message core's accessgrants.Destroy returns.
+		writeValidationError(w, "principal", "Base groups always keep their privileges: update them instead of removing them")
 		return
 	}
 	delete(f.grants, grant.Id)
