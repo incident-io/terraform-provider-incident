@@ -1,5 +1,12 @@
 ## Unreleased
 
+- Add the `incident_access_group` resource, which manages custom access groups, and the `incident_access_group` data source, which looks up any group, including the `owner`, `admin` and `standard` base groups. Both have a `principal` attribute to use as the `principal` of an `incident_access_grant`. See the docs for the [resource](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/access_group) and the [data source](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/access_group). (#707, #754)
+- Add the `incident_access_privileges` data source, which lists the privileges an access grant can give. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/access_privileges). (#707)
+- Add the `incident_access_grant` resource, which gives an access group or agent principal privileges on the whole organization or on one resource in it, such as a connector or a code repository. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/access_grant). (#707, #752)
+- Accept `code_viewer` in `role_names` on `incident_api_key`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/api_key). (#752)
+- Accept `create_retro_incident_channel` as an `element_type` on the `incident_incident_form` resource and data source. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/incident_incident_form). (#752)
+- Add the `incident_agent_access` resource, which sets an agent's default access by its `kind`. Destroying it stops Terraform managing that access and leaves it in place. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/agent_access). (#743)
+
 ## v7.16.0
 
 - Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)
@@ -14,6 +21,7 @@
 
 - Fix `incident_alert_route`, `incident_alert_grouping_preference` and `incident_team_grouping_preference` turning AI grouping off on every apply when the config leaves `ai_enabled` out, which undid AI grouping turned on in the dashboard. Leaving it out now keeps the current value. A new route or preference still has AI grouping off. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/alert_route). (#745)
 - Add `failure_notification_config` to the `incident_workflow` resource and data source. It sets which Slack channels and email addresses are told when a run fails, and whether admins and owners are emailed. Leave it out to use your organization's defaults. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#742)
+- Add `agent_access` to the `incident_workflow` resource and data source, which gives a workflow's agent steps their own access as a set of grants, on top of the Workflows agent's access. Leave it out to keep the workflow's current access: existing configs plan no change. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/workflow). (#741)
 
 ## v7.14.0
 

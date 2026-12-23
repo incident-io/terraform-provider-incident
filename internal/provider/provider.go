@@ -39,6 +39,9 @@ type IncidentProviderData struct {
 	// mark_imported_resources_as_managed attribute, defaulting to true when it
 	// isn't set.
 	MarkImportedAsManaged bool
+	// AccessPrivileges lists the privileges an access grant can give, once a run, for
+	// incident_access_grant to check names against at plan time.
+	AccessPrivileges *accessPrivilegeCatalog
 }
 
 func New(version string) func() provider.Provider {
@@ -147,6 +150,7 @@ func (p *IncidentProvider) Configure(ctx context.Context, req provider.Configure
 		Client:                c,
 		TerraformVersion:      req.TerraformVersion,
 		MarkImportedAsManaged: markImportedAsManaged,
+		AccessPrivileges:      &accessPrivilegeCatalog{},
 	}
 	resp.DataSourceData = providerData
 	resp.ResourceData = providerData
@@ -155,6 +159,9 @@ func (p *IncidentProvider) Configure(ctx context.Context, req provider.Configure
 
 func (p *IncidentProvider) Resources(ctx context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
+		NewIncidentAccessGrantResource,
+		NewIncidentAccessGroupResource,
+		NewIncidentAgentAccessResource,
 		NewIncidentAlertAttributeResource,
 		NewIncidentAlertRouteResource,
 		NewIncidentAlertRulesResource,
@@ -213,6 +220,8 @@ func (p *IncidentProvider) ListResources(ctx context.Context) []func() list.List
 
 func (p *IncidentProvider) DataSources(ctx context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
+		NewIncidentAccessGroupDataSource,
+		NewIncidentAccessPrivilegesDataSource,
 		NewIncidentAlertAttributeDataSource,
 		NewIncidentAlertRouteDataSource,
 		NewIncidentAlertSourceDataSource,
