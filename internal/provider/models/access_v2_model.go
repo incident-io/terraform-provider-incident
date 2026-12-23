@@ -1,7 +1,11 @@
 package models
 
 import (
+	"fmt"
+
 	"github.com/hashicorp/terraform-plugin-framework/attr"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/samber/lo"
 
@@ -78,8 +82,8 @@ func (AccessGroupDataSourceModel) FromAPI(group client.AccessGroupV2) AccessGrou
 }
 
 // AccessGrantModel is the Terraform model for an access grant: the privileges a principal
-// (today, always an access group) holds on a resource (today, always the whole
-// organization).
+// (an access group or an agent principal) holds on a resource (the whole organization, or
+// one resource in it).
 type AccessGrantModel struct {
 	ID                types.String               `tfsdk:"id"`
 	UnlockInDashboard types.Bool                 `tfsdk:"unlock_in_dashboard"`
@@ -93,8 +97,11 @@ type AccessGrantPrincipalModel struct {
 	ID   types.String `tfsdk:"id"`
 }
 
+// AccessGrantResourceModel names what a grant applies to. The organization has no ID, as
+// the API takes it from the API key; every other type needs one.
 type AccessGrantResourceModel struct {
 	Type types.String `tfsdk:"type"`
+	ID   types.String `tfsdk:"id"`
 }
 
 // FromAPI converts an API access grant into the Terraform model. The API returns
@@ -110,6 +117,7 @@ func (AccessGrantModel) FromAPI(grant client.AccessGrantV2, unlockInDashboard ty
 		},
 		Resource: &AccessGrantResourceModel{
 			Type: types.StringValue(string(grant.Resource.Type)),
+			ID:   types.StringPointerValue(grant.Resource.Id),
 		},
 		Privileges: accessStringSet(grant.Privileges),
 	}
@@ -124,8 +132,29 @@ func (m AccessGrantModel) ToCreatePayload() client.AccessGrantsCreatePayloadV2 {
 		},
 		Resource: client.AccessGrantResourceV2{
 			Type: client.AccessGrantResourceV2Type(m.Resource.Type.ValueString()),
+			Id:   m.Resource.ID.ValueStringPointer(),
 		},
 		Privileges: m.PrivilegesSlice(),
+	}
+}
+
+// ValidateAccessGrantResource checks a grant's resource has an ID exactly when it needs
+// one: never for the organization, always for anything else. A type or ID that isn't known
+// yet is checked at apply instead.
+func ValidateAccessGrantResource(resource *AccessGrantResourceModel, at path.Path, diags *diag.Diagnostics) {
+	if resource == nil || resource.Type.IsNull() || resource.Type.IsUnknown() || resource.ID.IsUnknown() {
+		return
+	}
+
+	resourceType := resource.Type.ValueString()
+	isOrganization := resourceType == string(client.AccessGrantResourceV2TypeOrganization)
+	switch {
+	case isOrganization && !resource.ID.IsNull():
+		diags.AddAttributeError(at.AtName("id"), "Organization grant names an ID",
+			"Leave out id for a grant on the organization: the API takes the organization from your API key.")
+	case !isOrganization && (resource.ID.IsNull() || resource.ID.ValueString() == ""):
+		diags.AddAttributeError(at.AtName("id"), "Grant has no resource ID",
+			fmt.Sprintf("A grant on a %s needs the id of the resource it applies to.", resourceType))
 	}
 }
 

@@ -7,6 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
@@ -22,9 +23,10 @@ import (
 )
 
 var (
-	_ resource.Resource                = &IncidentAccessGrantResource{}
-	_ resource.ResourceWithConfigure   = &IncidentAccessGrantResource{}
-	_ resource.ResourceWithImportState = &IncidentAccessGrantResource{}
+	_ resource.Resource                   = &IncidentAccessGrantResource{}
+	_ resource.ResourceWithConfigure      = &IncidentAccessGrantResource{}
+	_ resource.ResourceWithImportState    = &IncidentAccessGrantResource{}
+	_ resource.ResourceWithValidateConfig = &IncidentAccessGrantResource{}
 )
 
 type IncidentAccessGrantResource struct {
@@ -41,14 +43,16 @@ func (r *IncidentAccessGrantResource) Metadata(_ context.Context, req resource.M
 
 func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: fmt.Sprintf("%s\n\n%s", apischema.TagDocstring("Access Grants V2"),
-			"An access group holds one grant on the organization, so manage at most one "+
-				"`incident_access_grant` for each group. Creating a grant for a group sets that group's "+
-				"privileges, and adopts the grant the group already has.\n\n"+
-				"You can manage the grants of the `admin` and `standard` base groups, but not of "+
-				"`owner`. A base group always keeps some privileges, so destroying the grant of a base "+
-				"group leaves its privileges as they are and only stops Terraform managing them.\n\n"+
-				"Use the `incident_access_privileges` data source to see which privilege names you can grant."),
+		// The API's own descriptions of grants still say it accepts only access groups on
+		// the organization, so this describes the resource in the provider's words.
+		MarkdownDescription: "An access grant gives a principal privileges on a resource: the whole " +
+			"organization, or one resource in it, such as a telemetry data source or a code repository.\n\n" +
+			"A principal holds at most one grant on each resource. Creating a grant that already exists " +
+			"adopts it and sets its privileges.\n\n" +
+			"You can manage the organization grants of the `admin` and `standard` base groups, but not of " +
+			"`owner`. A base group always keeps some privileges, so destroying the organization grant of a " +
+			"base group leaves its privileges as they are and only stops Terraform managing them.\n\n" +
+			"Use the `incident_access_privileges` data source to see which privilege names you can grant.",
 		Attributes: map[string]schema.Attribute{
 			"unlock_in_dashboard": unlockInDashboardAttribute(),
 			"id": schema.StringAttribute{
@@ -67,7 +71,7 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 				Attributes: map[string]schema.Attribute{
 					"type": schema.StringAttribute{
 						Required:            true,
-						MarkdownDescription: EnumValuesDescription("AccessGrantPrincipalV2", "type"),
+						MarkdownDescription: DescribeEnumValues("The kind of principal.", "AccessGrantPrincipalV2", "type"),
 						Validators: []validator.String{
 							stringvalidator.OneOf(enumValues("AccessGrantPrincipalV2", "type")...),
 						},
@@ -92,6 +96,10 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 							stringvalidator.OneOf(enumValues("AccessGrantResourceV2", "type")...),
 						},
 					},
+					"id": schema.StringAttribute{
+						Optional:            true,
+						MarkdownDescription: apischema.Docstring("AccessGrantResourceV2", "id"),
+					},
 				},
 			},
 			"privileges": schema.SetAttribute{
@@ -107,6 +115,14 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 			},
 		},
 	}
+}
+
+func (r *IncidentAccessGrantResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
+	var grantResource *models.AccessGrantResourceModel
+	if req.Config.GetAttribute(ctx, path.Root("resource"), &grantResource).HasError() {
+		return
+	}
+	models.ValidateAccessGrantResource(grantResource, path.Root("resource"), &resp.Diagnostics)
 }
 
 func (r *IncidentAccessGrantResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
@@ -200,10 +216,12 @@ func (r *IncidentAccessGrantResource) Delete(ctx context.Context, req resource.D
 		return
 	}
 
-	// A base group must keep its privileges, so the API refuses to destroy its grant. Hand
-	// the grant back to the dashboard instead, which is what removing it from Terraform
-	// means for a grant that cannot stop existing.
-	if data.Principal != nil && data.Principal.Type.ValueString() == string(client.AccessGrantPrincipalV2TypeAccessGroup) {
+	// A base group must keep its privileges, so the API refuses to destroy its organization
+	// grant. Hand the grant back to the dashboard instead, which is what removing it from
+	// Terraform means for a grant that cannot stop existing. Its grants on single resources
+	// can be destroyed like any other.
+	if data.Principal != nil && data.Principal.Type.ValueString() == string(client.AccessGrantPrincipalV2TypeAccessGroup) &&
+		data.Resource != nil && data.Resource.Type.ValueString() == string(client.AccessGrantResourceV2TypeOrganization) {
 		isBase, err := r.principalIsBaseGroup(ctx, data.Principal.ID.ValueString())
 		if err != nil {
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read the access group this grant belongs to, got error: %s", err))

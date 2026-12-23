@@ -3,19 +3,19 @@
 page_title: "incident_access_grant Resource - terraform-provider-incident"
 subcategory: ""
 description: |-
-  Manage access grants: the privileges each access group gives its members across the whole account.
-  An access group holds one grant on the organization, so manage at most one incident_access_grant for each group. Creating a grant for a group sets that group's privileges, and adopts the grant the group already has.
-  You can manage the grants of the admin and standard base groups, but not of owner. A base group always keeps some privileges, so destroying the grant of a base group leaves its privileges as they are and only stops Terraform managing them.
+  An access grant gives a principal privileges on a resource: the whole organization, or one resource in it, such as a telemetry data source or a code repository.
+  A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
+  You can manage the organization grants of the admin and standard base groups, but not of owner. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
   Use the incident_access_privileges data source to see which privilege names you can grant.
 ---
 
 # incident_access_grant (Resource)
 
-Manage access grants: the privileges each access group gives its members across the whole account.
+An access grant gives a principal privileges on a resource: the whole organization, or one resource in it, such as a telemetry data source or a code repository.
 
-An access group holds one grant on the organization, so manage at most one `incident_access_grant` for each group. Creating a grant for a group sets that group's privileges, and adopts the grant the group already has.
+A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
 
-You can manage the grants of the `admin` and `standard` base groups, but not of `owner`. A base group always keeps some privileges, so destroying the grant of a base group leaves its privileges as they are and only stops Terraform managing them.
+You can manage the organization grants of the `admin` and `standard` base groups, but not of `owner`. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
 
 Use the `incident_access_privileges` data source to see which privilege names you can grant.
 
@@ -26,7 +26,8 @@ resource "incident_access_group" "responders" {
   name = "Incident responders"
 }
 
-# An access grant gives privileges to an access group across the whole organization.
+# A grant on the organization gives privileges across the whole organization. It takes no
+# resource id: the organization comes from your API key.
 resource "incident_access_grant" "responders" {
   principal = {
     type = "access_group"
@@ -40,8 +41,25 @@ resource "incident_access_grant" "responders" {
   ]
 }
 
+# A grant on one resource needs that resource's id. Use connector, not
+# telemetry_data_source, for a telemetry data source that is a connector. A connector
+# takes the privileges of a telemetry data source.
+resource "incident_access_grant" "responders_grafana" {
+  principal = {
+    type = "access_group"
+    id   = incident_access_group.responders.id
+  }
+  resource = {
+    type = "connector"
+    id   = "01HXYZ0000000000000000GRAF"
+  }
+  privileges = [
+    "telemetry.view",
+  ]
+}
+
 # You can also manage what the admin and standard base groups can do. Destroying one of
-# these grants leaves the group's privileges as they are.
+# these organization grants leaves the group's privileges as they are.
 data "incident_access_group" "standard" {
   slug = "standard"
 }
@@ -84,7 +102,7 @@ resource "incident_access_grant" "standard" {
 Required:
 
 - `id` (String) The principal's ID
-- `type` (String) The kind of principal. Only access groups can hold grants today. Possible values are: `access_group`.
+- `type` (String) The kind of principal. Possible values are: `access_group`, `agent_principal`.
 
 
 <a id="nestedatt--resource"></a>
@@ -92,7 +110,11 @@ Required:
 
 Required:
 
-- `type` (String) The kind of resource. organization means the whole organization. Possible values are: `organization`.
+- `type` (String) The kind of resource. organization means the whole organization. connector is a telemetry data source that is a connector. Possible values are: `organization`, `telemetry_data_source`, `connector`, `connector_tool`, `code_repository`, `github_organisation`, `gitlab_group`, `document_set`.
+
+Optional:
+
+- `id` (String) The resource's ID. Required for every type except organization, which must have none.
 
 ## Import
 
