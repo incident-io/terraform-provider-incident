@@ -24,7 +24,7 @@ type accessPrivilegeCatalog struct {
 // after that.
 func (c *accessPrivilegeCatalog) load(ctx context.Context, apiClient *client.ClientWithResponses) (map[string]struct{}, error) {
 	c.once.Do(func() {
-		result, err := apiClient.AccessPrivilegesV2ListWithResponse(ctx, &client.AccessPrivilegesV2ListParams{
+		result, err := apiClient.AccessPermissionsV2ListWithResponse(ctx, &client.AccessPermissionsV2ListParams{
 			IncludeDeprecated: lo.ToPtr(true),
 		})
 		if err != nil {
@@ -37,7 +37,7 @@ func (c *accessPrivilegeCatalog) load(ctx context.Context, apiClient *client.Cli
 		}
 
 		c.names = map[string]struct{}{}
-		for _, privilege := range result.JSON200.AccessPrivileges {
+		for _, privilege := range result.JSON200.AccessPermissions {
 			c.names[privilege.Name] = struct{}{}
 			for _, alias := range privilege.Aliases {
 				c.names[alias] = struct{}{}

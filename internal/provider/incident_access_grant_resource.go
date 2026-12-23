@@ -107,7 +107,7 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 			"privileges": schema.SetAttribute{
 				Required:    true,
 				ElementType: types.StringType,
-				MarkdownDescription: apischema.Docstring("AccessGrantV2", "privileges") +
+				MarkdownDescription: apischema.Docstring("AccessGrantV2", "permissions") +
 					" A grant must give at least one privilege.",
 				Validators: []validator.Set{
 					// A grant with no privileges doesn't exist as far as the API is concerned:

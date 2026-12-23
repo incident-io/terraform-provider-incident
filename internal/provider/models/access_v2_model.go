@@ -139,7 +139,7 @@ func (AccessGrantModel) FromAPI(grant client.AccessGrantV2, unlockInDashboard ty
 			Type: types.StringValue(string(grant.Resource.Type)),
 			ID:   types.StringPointerValue(grant.Resource.Id),
 		},
-		Privileges: accessStringSet(grant.Privileges),
+		Privileges: accessStringSet(grant.Permissions),
 	}
 }
 
@@ -154,7 +154,7 @@ func (m AccessGrantModel) ToCreatePayload() client.AccessGrantsCreatePayloadV2 {
 			Type: client.AccessGrantResourceV2Type(m.Resource.Type.ValueString()),
 			Id:   m.Resource.ID.ValueStringPointer(),
 		},
-		Privileges: m.PrivilegesSlice(),
+		Permissions: m.PrivilegesSlice(),
 	}
 }
 
@@ -182,7 +182,7 @@ func ValidateAccessGrantResource(resource *AccessGrantResourceModel, at path.Pat
 // change: a different principal or resource is a different grant.
 func (m AccessGrantModel) ToUpdatePayload() client.AccessGrantsUpdatePayloadV2 {
 	return client.AccessGrantsUpdatePayloadV2{
-		Privileges: m.PrivilegesSlice(),
+		Permissions: m.PrivilegesSlice(),
 	}
 }
 
@@ -223,7 +223,7 @@ type AccessPrivilegeModel struct {
 }
 
 // FromAPI converts an API privilege into the data source model.
-func (AccessPrivilegeModel) FromAPI(privilege client.AccessPrivilegeV2) AccessPrivilegeModel {
+func (AccessPrivilegeModel) FromAPI(privilege client.AccessPermissionV2) AccessPrivilegeModel {
 	return AccessPrivilegeModel{
 		Name:          types.StringValue(privilege.Name),
 		Label:         types.StringValue(privilege.Label),

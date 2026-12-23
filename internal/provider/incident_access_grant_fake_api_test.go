@@ -46,7 +46,7 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 	}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /v2/access_privileges", fake.listPrivileges)
+	mux.HandleFunc("GET /v2/access_permissions", fake.listPrivileges)
 	mux.HandleFunc("POST /v2/access_groups", fake.createGroup)
 	mux.HandleFunc("GET /v2/access_groups/{id}", fake.showGroup)
 	mux.HandleFunc("PUT /v2/access_groups/{id}", fake.updateGroup)
@@ -67,7 +67,7 @@ func (f *fakeAccessGrantsAPI) listPrivileges(w http.ResponseWriter, _ *http.Requ
 	defer f.mu.Unlock()
 	f.privilegeLists++
 
-	writeJSON(f.t, w, client.AccessPrivilegesListResultV2{AccessPrivileges: []client.AccessPrivilegeV2{
+	writeJSON(f.t, w, client.AccessPermissionsListResultV2{AccessPermissions: []client.AccessPermissionV2{
 		{Name: "incidents.view", Label: "View incidents", Aliases: []string{"incidents.read"}},
 		{Name: "schedules.create", Label: "Create schedules", Aliases: []string{}},
 		{Name: "telemetry.view", Label: "View telemetry", Aliases: []string{}},
@@ -148,10 +148,10 @@ func (f *fakeAccessGrantsAPI) create(w http.ResponseWriter, r *http.Request) {
 	defer f.mu.Unlock()
 
 	grant := client.AccessGrantV2{
-		Id:         fmt.Sprintf("01GRANT%d", len(f.grants)+1),
-		Principal:  payload.Principal,
-		Resource:   payload.Resource,
-		Privileges: payload.Privileges,
+		Id:          fmt.Sprintf("01GRANT%d", len(f.grants)+1),
+		Principal:   payload.Principal,
+		Resource:    payload.Resource,
+		Permissions: payload.Permissions,
 	}
 	f.grants[grant.Id] = grant
 	writeJSON(f.t, w, client.AccessGrantsCreateResultV2{AccessGrant: grant})
@@ -183,7 +183,7 @@ func (f *fakeAccessGrantsAPI) update(w http.ResponseWriter, r *http.Request) {
 		writeNotFound(w, "access grant")
 		return
 	}
-	grant.Privileges = payload.Privileges
+	grant.Permissions = payload.Permissions
 	f.grants[grant.Id] = grant
 	writeJSON(f.t, w, client.AccessGrantsUpdateResultV2{AccessGrant: grant})
 }

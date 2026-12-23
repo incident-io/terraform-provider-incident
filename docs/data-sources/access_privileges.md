@@ -3,17 +3,17 @@
 page_title: "incident_access_privileges Data Source - terraform-provider-incident"
 subcategory: ""
 description: |-
-  List the privileges that access can grant.
-  Use this to check a privilege name before you grant it, and to find out when a name is
-  deprecated or is an alias of another privilege.
+  List the permissions that access can grant.
+  Use this to check a permission name before you grant it, and to find out when a name is
+  deprecated or is an alias of another permission.
 ---
 
 # incident_access_privileges (Data Source)
 
-List the privileges that access can grant.
+List the permissions that access can grant.
 
-Use this to check a privilege name before you grant it, and to find out when a name is
-deprecated or is an alias of another privilege.
+Use this to check a permission name before you grant it, and to find out when a name is
+deprecated or is an alias of another permission.
 
 ## Example Usage
 
@@ -47,12 +47,12 @@ data "incident_access_privileges" "including_deprecated" {
 
 Read-Only:
 
-- `aliases` (List of String) Earlier names of this privilege. Granting an alias grants this privilege.
-- `children` (List of String) Names of the privileges this privilege grants as well as its own
-- `deprecated` (Boolean) Whether new grants should use another privilege instead. A deprecated privilege still works.
-- `description` (String) What the privilege allows, where the label needs more context
-- `grants_nothing` (Boolean) Whether the privilege is retired: it grants no permissions and has no children. A grant that holds it gives no access.
-- `label` (String) Human readable label of the privilege
-- `name` (String) Unique name of the privilege. Use this name to grant it.
-- `parents` (List of String) Names of the privileges whose children include this privilege
-- `replaced_by` (List of String) Names of the privileges to use instead of a deprecated one
+- `aliases` (List of String) Earlier names of this permission. Granting an alias grants this permission.
+- `children` (List of String) Names of the permissions this permission grants as well as its own
+- `deprecated` (Boolean) Whether new grants should use another permission instead. A deprecated permission still works.
+- `description` (String) What the permission allows, where the label needs more context
+- `grants_nothing` (Boolean) Whether the permission is retired: it lets its holder do nothing and has no children. A grant that holds it gives no access.
+- `label` (String) Human readable label of the permission
+- `name` (String) Unique name of the permission. Use this name to grant it.
+- `parents` (List of String) Names of the permissions whose children include this permission
+- `replaced_by` (List of String) Names of the permissions to use instead of a deprecated one

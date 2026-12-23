@@ -77,7 +77,7 @@ resource "incident_access_grant" "standard" {
 ### Required
 
 - `principal` (Attributes) Who this grant gives privileges to. Changing it replaces the grant. (see [below for nested schema](#nestedatt--principal))
-- `privileges` (Set of String) Names of the privileges this grant gives, stored and returned as sent. Unknown names return 422. A grant must give at least one privilege.
+- `privileges` (Set of String) Names of the permissions this grant gives, stored and returned as sent. Unknown names return 422. A grant must give at least one privilege.
 - `resource` (Attributes) What this grant gives privileges on. Changing it replaces the grant. (see [below for nested schema](#nestedatt--resource))
 
 ### Optional
@@ -86,7 +86,7 @@ resource "incident_access_grant" "standard" {
 
 ### Read-Only
 
-- `id` (String) Unique identifier for this access grant. It does not change when the grant's privileges change.
+- `id` (String) Unique identifier for this access grant. It does not change when the grant's permissions change.
 
 <a id="nestedatt--principal"></a>
 ### Nested Schema for `principal`
