@@ -40,6 +40,8 @@ func TestAccIncidentAccessGroupResource(t *testing.T) {
 					resource.TestCheckResourceAttr("incident_access_group.test", "slug", slug),
 					resource.TestCheckResourceAttr("incident_access_group.test", "description", "Platform engineers"),
 					resource.TestCheckResourceAttr("incident_access_group.test", "type", "custom"),
+					resource.TestCheckResourceAttr("incident_access_group.test", "principal.type", "access_group"),
+					resource.TestCheckResourceAttr("incident_access_grant.test", "principal.type", "access_group"),
 					resource.TestCheckResourceAttrPair(
 						"incident_access_grant.test", "principal.id",
 						"incident_access_group.test", "id",
@@ -126,10 +128,7 @@ resource "incident_access_group" "test" {
 }
 
 resource "incident_access_grant" "test" {
-  principal = {
-    type = "access_group"
-    id   = incident_access_group.test.id
-  }
+  principal = incident_access_group.test.principal
   resource = {
     type = "organization"
   }

@@ -10,13 +10,15 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
+	"github.com/samber/lo"
 
 	"github.com/incident-io/terraform-provider-incident/v7/internal/client"
 )
 
-// fakeAccessGrantsAPI is an in-memory stand-in for the public access grants API. Like the
-// real one it:
+// fakeAccessGrantsAPI is an in-memory stand-in for the public access groups and grants
+// API. Like the real one it:
 //
 //   - lists privileges with their aliases
 //   - refuses, with a 422 and no change, to destroy a base group's organization grant
@@ -25,6 +27,7 @@ type fakeAccessGrantsAPI struct {
 	t *testing.T
 
 	mu             sync.Mutex
+	groups         map[string]client.AccessGroupV2
 	grants         map[string]client.AccessGrantV2
 	baseGroups     map[string]bool
 	claims         map[string]map[string]string
@@ -36,6 +39,7 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 
 	fake := &fakeAccessGrantsAPI{
 		t:          t,
+		groups:     map[string]client.AccessGroupV2{},
 		grants:     map[string]client.AccessGrantV2{},
 		baseGroups: map[string]bool{"01STANDARD": true},
 		claims:     map[string]map[string]string{},
@@ -43,6 +47,10 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /v2/access_privileges", fake.listPrivileges)
+	mux.HandleFunc("POST /v2/access_groups", fake.createGroup)
+	mux.HandleFunc("GET /v2/access_groups/{id}", fake.showGroup)
+	mux.HandleFunc("PUT /v2/access_groups/{id}", fake.updateGroup)
+	mux.HandleFunc("DELETE /v2/access_groups/{id}", fake.destroyGroup)
 	mux.HandleFunc("POST /v2/access_grants", fake.create)
 	mux.HandleFunc("GET /v2/access_grants/{id}", fake.show)
 	mux.HandleFunc("PUT /v2/access_grants/{id}", fake.update)
@@ -64,6 +72,70 @@ func (f *fakeAccessGrantsAPI) listPrivileges(w http.ResponseWriter, _ *http.Requ
 		{Name: "schedules.create", Label: "Create schedules", Aliases: []string{}},
 		{Name: "telemetry.view", Label: "View telemetry", Aliases: []string{}},
 	}})
+}
+
+func (f *fakeAccessGrantsAPI) createGroup(w http.ResponseWriter, r *http.Request) {
+	var payload client.AccessGroupsCreatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	group := client.AccessGroupV2{
+		Id:          fmt.Sprintf("01GROUP%d", len(f.groups)+1),
+		Name:        payload.Name,
+		Description: payload.Description,
+		Slug:        lo.FromPtrOr(payload.Slug, fmt.Sprintf("group-%d", len(f.groups)+1)),
+		Type:        client.AccessGroupV2TypeCustom,
+	}
+	f.groups[group.Id] = group
+	writeJSONStatus(f.t, w, http.StatusCreated, client.AccessGroupsCreateResultV2{AccessGroup: group})
+}
+
+func (f *fakeAccessGrantsAPI) showGroup(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	group, ok := f.groups[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "access group")
+		return
+	}
+	writeJSON(f.t, w, client.AccessGroupsShowResultV2{AccessGroup: group})
+}
+
+func (f *fakeAccessGrantsAPI) updateGroup(w http.ResponseWriter, r *http.Request) {
+	var payload client.AccessGroupsUpdatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	group, ok := f.groups[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "access group")
+		return
+	}
+	group.Name = payload.Name
+	group.Description = payload.Description
+	f.groups[group.Id] = group
+	writeJSON(f.t, w, client.AccessGroupsUpdateResultV2{AccessGroup: group})
+}
+
+func (f *fakeAccessGrantsAPI) destroyGroup(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	if _, ok := f.groups[r.PathValue("id")]; !ok {
+		writeNotFound(w, "access group")
+		return
+	}
+	delete(f.groups, r.PathValue("id"))
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func (f *fakeAccessGrantsAPI) create(w http.ResponseWriter, r *http.Request) {
@@ -272,6 +344,68 @@ func TestIncidentAccessGrantResourceLeavesBaseGroupGrant(t *testing.T) {
 				return fmt.Errorf("grant was not handed back to the dashboard: annotations %v", annotations)
 			}
 			return nil
+		},
+	})
+}
+
+func accessGroupPrincipalFakeConfig(name string) string {
+	return fmt.Sprintf(`
+resource "incident_access_group" "test" {
+  name = %q
+}
+
+resource "incident_access_grant" "test" {
+  principal  = incident_access_group.test.principal
+  resource   = { type = "organization" }
+  privileges = ["incidents.view"]
+}
+
+data "incident_access_group" "test" {
+  id = incident_access_group.test.id
+}
+`, name)
+}
+
+// TestIncidentAccessGroupPrincipal checks a grant can take its principal straight from
+// an access group, and that renaming the group leaves the grant alone.
+func TestIncidentAccessGroupPrincipal(t *testing.T) {
+	_, url := startFakeAccessGrantsAPI(t)
+	t.Setenv("INCIDENT_ENDPOINT", url)
+	t.Setenv("INCIDENT_API_KEY", "test-key")
+
+	resource.Test(t, resource.TestCase{
+		IsUnitTest:               true,
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: accessGroupPrincipalFakeConfig("Platform"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_access_group.test", "principal.type", "access_group"),
+					resource.TestCheckResourceAttrPair(
+						"incident_access_group.test", "principal.id",
+						"incident_access_group.test", "id",
+					),
+					resource.TestCheckResourceAttr("incident_access_grant.test", "principal.type", "access_group"),
+					resource.TestCheckResourceAttrPair(
+						"incident_access_grant.test", "principal.id",
+						"incident_access_group.test", "id",
+					),
+					resource.TestCheckResourceAttr("data.incident_access_group.test", "principal.type", "access_group"),
+					resource.TestCheckResourceAttrPair(
+						"data.incident_access_group.test", "principal.id",
+						"incident_access_group.test", "id",
+					),
+				),
+			},
+			{
+				Config: accessGroupPrincipalFakeConfig("Platform engineers"),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("incident_access_group.test", plancheck.ResourceActionUpdate),
+						plancheck.ExpectResourceAction("incident_access_grant.test", plancheck.ResourceActionNoop),
+					},
+				},
+			},
 		},
 	})
 }

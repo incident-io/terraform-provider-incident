@@ -39,4 +39,13 @@ data "incident_access_group" "platform" {
 
 - `description` (String) Optional description of who belongs in this group
 - `name` (String) Human-readable name, unique within the organisation
+- `principal` (Attributes) The principal that names this group in an `incident_access_grant`. Set a grant's `principal` to it, as in `principal = data.incident_access_group.example.principal`. (see [below for nested schema](#nestedatt--principal))
 - `type` (String) base for the groups every organisation has, which cannot be changed or deleted, or custom for groups you create. Possible values are: `base`, `custom`.
+
+<a id="nestedatt--principal"></a>
+### Nested Schema for `principal`
+
+Read-Only:
+
+- `id` (String) The ID of this access group.
+- `type` (String) Always `access_group`.

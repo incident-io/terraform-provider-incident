@@ -7,10 +7,7 @@ resource "incident_access_group" "platform" {
 
 # Give the group privileges with an access grant.
 resource "incident_access_grant" "platform" {
-  principal = {
-    type = "access_group"
-    id   = incident_access_group.platform.id
-  }
+  principal = incident_access_group.platform.principal
   resource = {
     type = "organization"
   }
