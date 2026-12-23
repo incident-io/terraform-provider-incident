@@ -18,6 +18,9 @@ type providerConfig struct {
 	client                *client.ClientWithResponses
 	terraformVersion      string
 	markImportedAsManaged bool
+	// accessPrivileges is shared by every resource the provider configures, so it lists
+	// the privileges at most once a run. Nil for a resource built directly in a test.
+	accessPrivileges *accessPrivilegeCatalog
 }
 
 // configure reads the provider data, which is nil until the provider itself is configured —
@@ -40,6 +43,7 @@ func (c *providerConfig) configure(providerData any, diags *diag.Diagnostics) {
 	c.client = data.Client
 	c.terraformVersion = data.TerraformVersion
 	c.markImportedAsManaged = data.MarkImportedAsManaged
+	c.accessPrivileges = data.AccessPrivileges
 }
 
 // resourceConfigurer implements Configure for a resource. Embed it in the resource struct.

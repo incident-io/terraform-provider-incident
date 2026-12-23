@@ -1,0 +1,277 @@
+package provider
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"regexp"
+	"sync"
+	"testing"
+
+	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/terraform"
+
+	"github.com/incident-io/terraform-provider-incident/v7/internal/client"
+)
+
+// fakeAccessGrantsAPI is an in-memory stand-in for the public access grants API. Like the
+// real one it:
+//
+//   - lists privileges with their aliases
+//   - refuses, with a 422 and no change, to destroy a base group's organization grant
+//   - records every managed-resource claim, so a test can see a grant handed back
+type fakeAccessGrantsAPI struct {
+	t *testing.T
+
+	mu             sync.Mutex
+	grants         map[string]client.AccessGrantV2
+	baseGroups     map[string]bool
+	claims         map[string]map[string]string
+	privilegeLists int
+}
+
+func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
+	t.Helper()
+
+	fake := &fakeAccessGrantsAPI{
+		t:          t,
+		grants:     map[string]client.AccessGrantV2{},
+		baseGroups: map[string]bool{"01STANDARD": true},
+		claims:     map[string]map[string]string{},
+	}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /v2/access_privileges", fake.listPrivileges)
+	mux.HandleFunc("POST /v2/access_grants", fake.create)
+	mux.HandleFunc("GET /v2/access_grants/{id}", fake.show)
+	mux.HandleFunc("PUT /v2/access_grants/{id}", fake.update)
+	mux.HandleFunc("DELETE /v2/access_grants/{id}", fake.destroy)
+	mux.HandleFunc("POST /v2/managed_resources", fake.claim)
+	server := httptest.NewServer(mux)
+	t.Cleanup(server.Close)
+
+	return fake, server.URL
+}
+
+func (f *fakeAccessGrantsAPI) listPrivileges(w http.ResponseWriter, _ *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.privilegeLists++
+
+	writeJSON(f.t, w, client.AccessPrivilegesListResultV2{AccessPrivileges: []client.AccessPrivilegeV2{
+		{Name: "incidents.view", Label: "View incidents", Aliases: []string{"incidents.read"}},
+		{Name: "schedules.create", Label: "Create schedules", Aliases: []string{}},
+		{Name: "telemetry.view", Label: "View telemetry", Aliases: []string{}},
+	}})
+}
+
+func (f *fakeAccessGrantsAPI) create(w http.ResponseWriter, r *http.Request) {
+	var payload client.AccessGrantsCreatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	grant := client.AccessGrantV2{
+		Id:         fmt.Sprintf("01GRANT%d", len(f.grants)+1),
+		Principal:  payload.Principal,
+		Resource:   payload.Resource,
+		Privileges: payload.Privileges,
+	}
+	f.grants[grant.Id] = grant
+	writeJSON(f.t, w, client.AccessGrantsCreateResultV2{AccessGrant: grant})
+}
+
+func (f *fakeAccessGrantsAPI) show(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	grant, ok := f.grants[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "access grant")
+		return
+	}
+	writeJSON(f.t, w, client.AccessGrantsShowResultV2{AccessGrant: grant})
+}
+
+func (f *fakeAccessGrantsAPI) update(w http.ResponseWriter, r *http.Request) {
+	var payload client.AccessGrantsUpdatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	grant, ok := f.grants[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "access grant")
+		return
+	}
+	grant.Privileges = payload.Privileges
+	f.grants[grant.Id] = grant
+	writeJSON(f.t, w, client.AccessGrantsUpdateResultV2{AccessGrant: grant})
+}
+
+func (f *fakeAccessGrantsAPI) destroy(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	grant, ok := f.grants[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "access grant")
+		return
+	}
+	if grant.Resource.Type == client.AccessGrantResourceV2TypeOrganization && f.baseGroups[grant.Principal.Id] {
+		// The field and message core's accessgrants.Destroy returns.
+		writeValidationError(w, "principal", "Base groups always keep their privileges: update them instead of removing them")
+		return
+	}
+	delete(f.grants, grant.Id)
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (f *fakeAccessGrantsAPI) claim(w http.ResponseWriter, r *http.Request) {
+	var payload client.ManagedResourcesCreateManagedResourcePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	f.claims[payload.ResourceId] = payload.Annotations
+	writeJSON(f.t, w, client.ManagedResourcesCreateManagedResourceResultV2{ManagedResource: client.ManagedResourceV2{
+		ResourceId:   payload.ResourceId,
+		ResourceType: client.ManagedResourceV2ResourceType(payload.ResourceType),
+		Annotations:  payload.Annotations,
+	}})
+}
+
+func accessGrantFakeConfig(principalID string, privileges string) string {
+	return fmt.Sprintf(`
+resource "incident_access_grant" "test" {
+  principal  = { type = "access_group", id = %q }
+  resource   = { type = "organization" }
+  privileges = %s
+}
+`, principalID, privileges)
+}
+
+// TestIncidentAccessGrantResourceChecksPrivileges checks the plan fails on a privilege
+// that is neither a name nor an alias, and accepts an alias.
+func TestIncidentAccessGrantResourceChecksPrivileges(t *testing.T) {
+	_, url := startFakeAccessGrantsAPI(t)
+	t.Setenv("INCIDENT_ENDPOINT", url)
+	t.Setenv("INCIDENT_API_KEY", "test-key")
+
+	twoGrants := `
+resource "incident_access_grant" "a" {
+  principal  = { type = "access_group", id = "01GROUPA" }
+  resource   = { type = "organization" }
+  privileges = ["incidents.read", "schedules.create"]
+}
+
+resource "incident_access_grant" "b" {
+  principal  = { type = "access_group", id = "01GROUPB" }
+  resource   = { type = "telemetry_data_source", id = "01SOURCE" }
+  privileges = ["telemetry.view"]
+}
+`
+
+	resource.Test(t, resource.TestCase{
+		IsUnitTest:               true,
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config:      accessGrantFakeConfig("01GROUPA", `["incidents.veiw"]`),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`"incidents.veiw" is not the name or alias of an access privilege`),
+			},
+			{
+				Config:             twoGrants,
+				PlanOnly:           true,
+				ExpectNonEmptyPlan: true,
+			},
+		},
+	})
+}
+
+// TestAccessPrivilegeCatalogListsOnce checks every grant in a run shares one listing,
+// even when they ask at the same moment.
+func TestAccessPrivilegeCatalogListsOnce(t *testing.T) {
+	fake, url := startFakeAccessGrantsAPI(t)
+	apiClient, err := client.NewClientWithResponses(url)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	catalog := &accessPrivilegeCatalog{}
+	var wg sync.WaitGroup
+	for range 5 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			names, err := catalog.load(context.Background(), apiClient)
+			if err != nil {
+				t.Error(err)
+				return
+			}
+			if _, ok := names["incidents.read"]; !ok {
+				t.Error("catalog is missing the alias incidents.read")
+			}
+		}()
+	}
+	wg.Wait()
+
+	fake.mu.Lock()
+	defer fake.mu.Unlock()
+	if fake.privilegeLists != 1 {
+		t.Errorf("listed privileges %d times, want 1", fake.privilegeLists)
+	}
+}
+
+// TestIncidentAccessGrantResourceLeavesBaseGroupGrant checks destroying a base group's
+// organization grant, which the API refuses with a 422, succeeds by handing the grant
+// back to the dashboard and leaving it in place.
+func TestIncidentAccessGrantResourceLeavesBaseGroupGrant(t *testing.T) {
+	fake, url := startFakeAccessGrantsAPI(t)
+	t.Setenv("INCIDENT_ENDPOINT", url)
+	t.Setenv("INCIDENT_API_KEY", "test-key")
+
+	resource.Test(t, resource.TestCase{
+		IsUnitTest:               true,
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: accessGrantFakeConfig("01STANDARD", `["incidents.view"]`),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("incident_access_grant.test", "id", "01GRANT1"),
+					func(*terraform.State) error {
+						fake.mu.Lock()
+						defer fake.mu.Unlock()
+						if len(fake.claims["01GRANT1"]) == 0 {
+							return fmt.Errorf("grant was not claimed for Terraform")
+						}
+						return nil
+					},
+				),
+			},
+		},
+		CheckDestroy: func(*terraform.State) error {
+			fake.mu.Lock()
+			defer fake.mu.Unlock()
+
+			if _, ok := fake.grants["01GRANT1"]; !ok {
+				return fmt.Errorf("base group grant was removed")
+			}
+			if annotations, ok := fake.claims["01GRANT1"]; !ok || len(annotations) != 0 {
+				return fmt.Errorf("grant was not handed back to the dashboard: annotations %v", annotations)
+			}
+			return nil
+		},
+	})
+}
