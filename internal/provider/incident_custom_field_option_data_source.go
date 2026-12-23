@@ -69,22 +69,10 @@ func (i *IncidentCustomFieldOptionDataSource) Read(ctx context.Context, req data
 		return
 	}
 
-	result, err := i.client.CustomFieldOptionsV1ListWithResponse(ctx, &client.CustomFieldOptionsV1ListParams{
-		CustomFieldId: data.CustomFieldID.ValueString(),
-	})
+	customFieldOption, err := i.findByValue(ctx, data.CustomFieldID.ValueString(), data.Value.ValueString())
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to read custom field options, got error: %s", err))
 		return
-	}
-
-	customFieldOptions := result.JSON200.CustomFieldOptions
-	customFieldOptions = lo.Filter(customFieldOptions, func(ct client.CustomFieldOptionV1, _ int) bool {
-		return ct.Value == data.Value.ValueString()
-	})
-
-	var customFieldOption *client.CustomFieldOptionV1
-	if len(customFieldOptions) > 0 {
-		customFieldOption = lo.ToPtr(customFieldOptions[0])
 	}
 
 	if customFieldOption == nil {
@@ -95,4 +83,41 @@ func (i *IncidentCustomFieldOptionDataSource) Read(ctx context.Context, req data
 	modelResp := new(IncidentCustomFieldOptionResource).buildModel(*customFieldOption)
 
 	resp.Diagnostics.Append(resp.State.Set(ctx, &modelResp)...)
+}
+
+// customFieldOptionListPageSize is the largest page the list endpoint accepts.
+const customFieldOptionListPageSize = 250
+
+// findByValue pages the custom field's options until one matches value exactly, and
+// returns nil if none does. The list endpoint has no value filter.
+func (i *IncidentCustomFieldOptionDataSource) findByValue(ctx context.Context, customFieldID, value string) (*client.CustomFieldOptionV1, error) {
+	var after *string
+
+	for {
+		result, err := i.client.CustomFieldOptionsV1ListWithResponse(ctx, &client.CustomFieldOptionsV1ListParams{
+			CustomFieldId: customFieldID,
+			PageSize:      lo.ToPtr(int64(customFieldOptionListPageSize)),
+			After:         after,
+		})
+		if err != nil {
+			return nil, err
+		}
+		if result.JSON200 == nil {
+			return nil, fmt.Errorf("unexpected response listing custom field options: %s", result.Status())
+		}
+
+		option, found := lo.Find(result.JSON200.CustomFieldOptions, func(option client.CustomFieldOptionV1) bool {
+			return option.Value == value
+		})
+		if found {
+			return &option, nil
+		}
+
+		// The endpoint returns an after cursor only while another page may exist, so an
+		// absent one ends the walk.
+		after = result.JSON200.PaginationMeta.After
+		if after == nil {
+			return nil, nil
+		}
+	}
 }

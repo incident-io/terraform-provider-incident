@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fix the `incident_custom_field_option` data source failing with "Custom field option not found" when the custom field has more than 25 options and the one you name isn't among the first 25. (#756)
+
 ## v7.16.0
 
 - Add a [Migrating from alert routes to alert rules](https://registry.terraform.io/providers/incident-io/incident/latest/docs/guides/migrating-from-alert-routes) guide: import your rules from the dashboard's export, move each `incident_team_grouping_preference` to `incident_alert_grouping_preference`, and take each `incident_alert_route` out of Terraform without destroying it. (#748)
