@@ -3,14 +3,14 @@
 page_title: "incident_access_group Resource - terraform-provider-incident"
 subcategory: ""
 description: |-
-  Manage access groups: named groups of users that access grants give privileges to. Membership is managed in the dashboard or through SCIM.
+  Manage access groups: named groups of users that access grants give permissions to. Membership is managed in the dashboard or through SCIM.
   This resource manages custom access groups. Who belongs to a group is not managed here: add people in the dashboard, or map the group to a group in your identity provider with SCIM. Give a group privileges with incident_access_grant.
   Every organization also has the base groups owner, admin and standard, which cannot be renamed or deleted. Look those up with the incident_access_group data source instead of managing them here.
 ---
 
 # incident_access_group (Resource)
 
-Manage access groups: named groups of users that access grants give privileges to. Membership is managed in the dashboard or through SCIM.
+Manage access groups: named groups of users that access grants give permissions to. Membership is managed in the dashboard or through SCIM.
 
 This resource manages custom access groups. Who belongs to a group is not managed here: add people in the dashboard, or map the group to a group in your identity provider with SCIM. Give a group privileges with `incident_access_grant`.
 

@@ -13576,7 +13576,7 @@ type APIKeysValidatePayloadV1RoleNames string
 // APIKeysValidatePayloadV1TeamRoleNames Example: catalog_editor
 type APIKeysValidatePayloadV1TeamRoleNames string
 
-// AccessGrantPrincipalV2 Who an access grant gives privileges to: an access group, or an agent principal.
+// AccessGrantPrincipalV2 Who an access grant gives permissions to: an access group, or an agent principal.
 //
 // Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 type AccessGrantPrincipalV2 struct {
@@ -13596,7 +13596,7 @@ type AccessGrantPrincipalV2 struct {
 // Example: access_group
 type AccessGrantPrincipalV2Type string
 
-// AccessGrantResourceV2 What an access grant's privileges apply to: the whole organization, or one
+// AccessGrantResourceV2 What an access grant's permissions apply to: the whole organization, or one
 // resource in it. This API accepts only organization today. The organization has no ID: it
 // comes from your API key.
 //
@@ -13618,32 +13618,32 @@ type AccessGrantResourceV2 struct {
 // Example: organization
 type AccessGrantResourceV2Type string
 
-// AccessGrantV2 An access grant gives a principal a list of privileges on a resource. Today this
+// AccessGrantV2 An access grant gives a principal a list of permissions on a resource. Today this
 // API accepts grants for access groups on the whole organization ({"type": "organization"}),
 // so each access group has at most one grant. The other principal and resource types are for
 // grants on single resources, which this API does not accept today.
 //
-// The privileges are stored and returned exactly as you send them, and order and duplicates
-// don't matter. Old names and deprecated privileges are accepted.
+// The permissions are stored and returned exactly as you send them, and order and duplicates
+// don't matter. Old names and deprecated permissions are accepted.
 //
-// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 type AccessGrantV2 struct {
-	// Id Unique identifier for this access grant. It does not change when the grant's privileges change.
+	// Id Unique identifier for this access grant. It does not change when the grant's permissions change.
 	//
 	// Example: 01FCNDV6P870EA6S7TK1DSYDG0
 	Id string `json:"id"`
 
-	// Principal Who an access grant gives privileges to: an access group, or an agent principal.
+	// Permissions Names of the permissions this grant gives, stored and returned as sent. Unknown names return 422.
+	//
+	// Example: ["custom_fields.manage","incident_config.manage"]
+	Permissions []string `json:"permissions"`
+
+	// Principal Who an access grant gives permissions to: an access group, or an agent principal.
 	//
 	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 	Principal AccessGrantPrincipalV2 `json:"principal"`
 
-	// Privileges Names of the privileges this grant gives, stored and returned as sent. Unknown names return 422.
-	//
-	// Example: ["custom_fields.manage","incident_config.manage"]
-	Privileges []string `json:"privileges"`
-
-	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// Resource What an access grant's permissions apply to: the whole organization, or one
 	// resource in it. This API accepts only organization today. The organization has no ID: it
 	// comes from your API key.
 	//
@@ -13651,19 +13651,19 @@ type AccessGrantV2 struct {
 	Resource AccessGrantResourceV2 `json:"resource"`
 }
 
-// AccessGrantsCreatePayloadV2 Example: {"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+// AccessGrantsCreatePayloadV2 Example: {"permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 type AccessGrantsCreatePayloadV2 struct {
-	// Principal Who an access grant gives privileges to: an access group, or an agent principal.
+	// Permissions Names of the permissions this grant gives, stored and returned as sent. Unknown names return 422.
+	//
+	// Example: ["custom_fields.manage","incident_config.manage"]
+	Permissions []string `json:"permissions"`
+
+	// Principal Who an access grant gives permissions to: an access group, or an agent principal.
 	//
 	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"}
 	Principal AccessGrantPrincipalV2 `json:"principal"`
 
-	// Privileges Names of the privileges this grant gives, stored and returned as sent. Unknown names return 422.
-	//
-	// Example: ["custom_fields.manage","incident_config.manage"]
-	Privileges []string `json:"privileges"`
-
-	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// Resource What an access grant's permissions apply to: the whole organization, or one
 	// resource in it. This API accepts only organization today. The organization has no ID: it
 	// comes from your API key.
 	//
@@ -13671,70 +13671,70 @@ type AccessGrantsCreatePayloadV2 struct {
 	Resource AccessGrantResourceV2 `json:"resource"`
 }
 
-// AccessGrantsCreateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
+// AccessGrantsCreateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsCreateResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// AccessGrant An access grant gives a principal a list of permissions on a resource. Today this
 	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
 	// so each access group has at most one grant. The other principal and resource types are for
 	// grants on single resources, which this API does not accept today.
 	//
-	// The privileges are stored and returned exactly as you send them, and order and duplicates
-	// don't matter. Old names and deprecated privileges are accepted.
+	// The permissions are stored and returned exactly as you send them, and order and duplicates
+	// don't matter. Old names and deprecated permissions are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
-// AccessGrantsListResultV2 Example: {"access_grants":[{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
+// AccessGrantsListResultV2 Example: {"access_grants":[{"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}],"pagination_meta":{"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}}
 type AccessGrantsListResultV2 struct {
-	// AccessGrants Example: [{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
+	// AccessGrants Example: [{"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}]
 	AccessGrants []AccessGrantV2 `json:"access_grants"`
 
 	// PaginationMeta Example: {"after":"01FCNDV6P870EA6S7TK1DSYDG0","page_size":25}
 	PaginationMeta *PaginationMetaResultV2 `json:"pagination_meta,omitempty"`
 }
 
-// AccessGrantsShowResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
+// AccessGrantsShowResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsShowResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// AccessGrant An access grant gives a principal a list of permissions on a resource. Today this
 	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
 	// so each access group has at most one grant. The other principal and resource types are for
 	// grants on single resources, which this API does not accept today.
 	//
-	// The privileges are stored and returned exactly as you send them, and order and duplicates
-	// don't matter. Old names and deprecated privileges are accepted.
+	// The permissions are stored and returned exactly as you send them, and order and duplicates
+	// don't matter. Old names and deprecated permissions are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
-// AccessGrantsUpdatePayloadV2 Example: {"privileges":["custom_fields.manage","incident_config.manage"]}
+// AccessGrantsUpdatePayloadV2 Example: {"permissions":["custom_fields.manage","incident_config.manage"]}
 type AccessGrantsUpdatePayloadV2 struct {
-	// Privileges Names of the privileges this grant gives, stored and returned as sent. Unknown names return 422.
+	// Permissions Names of the permissions this grant gives, stored and returned as sent. Unknown names return 422.
 	//
 	// Example: ["custom_fields.manage","incident_config.manage"]
-	Privileges []string `json:"privileges"`
+	Permissions []string `json:"permissions"`
 }
 
-// AccessGrantsUpdateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
+// AccessGrantsUpdateResultV2 Example: {"access_grant":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}}
 type AccessGrantsUpdateResultV2 struct {
-	// AccessGrant An access grant gives a principal a list of privileges on a resource. Today this
+	// AccessGrant An access grant gives a principal a list of permissions on a resource. Today this
 	// API accepts grants for access groups on the whole organization ({"type": "organization"}),
 	// so each access group has at most one grant. The other principal and resource types are for
 	// grants on single resources, which this API does not accept today.
 	//
-	// The privileges are stored and returned exactly as you send them, and order and duplicates
-	// don't matter. Old names and deprecated privileges are accepted.
+	// The permissions are stored and returned exactly as you send them, and order and duplicates
+	// don't matter. Old names and deprecated permissions are accepted.
 	//
-	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"privileges":["custom_fields.manage","incident_config.manage"],"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
+	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","permissions":["custom_fields.manage","incident_config.manage"],"principal":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"access_group"},"resource":{"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}}
 	AccessGrant AccessGrantV2 `json:"access_grant"`
 }
 
 // AccessGroupV2 An access group is a named group of users. Access grants give a group its
-// privileges, and every member of the group gets them.
+// permissions, and every member of the group gets them.
 //
 // Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 // through SCIM, not through this API.
 //
 // Example: {"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}
@@ -13791,10 +13791,10 @@ type AccessGroupsCreatePayloadV2 struct {
 // AccessGroupsCreateResultV2 Example: {"access_group":{"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}}
 type AccessGroupsCreateResultV2 struct {
 	// AccessGroup An access group is a named group of users. Access grants give a group its
-	// privileges, and every member of the group gets them.
+	// permissions, and every member of the group gets them.
 	//
 	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 	// through SCIM, not through this API.
 	//
 	// Example: {"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}
@@ -13813,10 +13813,10 @@ type AccessGroupsListResultV2 struct {
 // AccessGroupsShowResultV2 Example: {"access_group":{"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}}
 type AccessGroupsShowResultV2 struct {
 	// AccessGroup An access group is a named group of users. Access grants give a group its
-	// privileges, and every member of the group gets them.
+	// permissions, and every member of the group gets them.
 	//
 	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 	// through SCIM, not through this API.
 	//
 	// Example: {"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}
@@ -13839,72 +13839,72 @@ type AccessGroupsUpdatePayloadV2 struct {
 // AccessGroupsUpdateResultV2 Example: {"access_group":{"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}}
 type AccessGroupsUpdateResultV2 struct {
 	// AccessGroup An access group is a named group of users. Access grants give a group its
-	// privileges, and every member of the group gets them.
+	// permissions, and every member of the group gets them.
 	//
 	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 	// through SCIM, not through this API.
 	//
 	// Example: {"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}
 	AccessGroup AccessGroupV2 `json:"access_group"`
 }
 
-// AccessPrivilegeV2 A privilege is a named set of permissions that access can grant.
+// AccessPermissionV2 A permission is a named set of things its holder can do. Access grants give permissions.
 //
-// A privilege with children grants every privilege in its children. Additional child privileges may be added for new features.
+// A permission with children grants every permission in its children. Additional child permissions may be added for new features.
 //
 // Example: {"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}
-type AccessPrivilegeV2 struct {
-	// Aliases Earlier names of this privilege. Granting an alias grants this privilege.
+type AccessPermissionV2 struct {
+	// Aliases Earlier names of this permission. Granting an alias grants this permission.
 	//
 	// Example: []
 	Aliases []string `json:"aliases"`
 
-	// Children Names of the privileges this privilege grants as well as its own
+	// Children Names of the permissions this permission grants as well as its own
 	//
 	// Example: ["custom_fields.manage","incident_config.manage","integrations.manage"]
 	Children []string `json:"children"`
 
-	// Deprecated Whether new grants should use another privilege instead. A deprecated privilege still works.
+	// Deprecated Whether new grants should use another permission instead. A deprecated permission still works.
 	//
 	// Example: false
 	Deprecated bool `json:"deprecated"`
 
-	// Description What the privilege allows, where the label needs more context
+	// Description What the permission allows, where the label needs more context
 	//
 	// Example: Every settings area, including areas added later.
 	Description *string `json:"description,omitempty"`
 
-	// GrantsNothing Whether the privilege is retired: it grants no permissions and has no children. A grant that holds it gives no access.
+	// GrantsNothing Whether the permission is retired: it lets its holder do nothing and has no children. A grant that holds it gives no access.
 	//
 	// Example: false
 	GrantsNothing bool `json:"grants_nothing"`
 
-	// Label Human readable label of the privilege
+	// Label Human readable label of the permission
 	//
 	// Example: Manage all settings
 	Label string `json:"label"`
 
-	// Name Unique name of the privilege. Use this name to grant it.
+	// Name Unique name of the permission. Use this name to grant it.
 	//
 	// Example: organisation_settings.manage
 	Name string `json:"name"`
 
-	// Parents Names of the privileges whose children include this privilege
+	// Parents Names of the permissions whose children include this permission
 	//
 	// Example: []
 	Parents []string `json:"parents"`
 
-	// ReplacedBy Names of the privileges to use instead of a deprecated one
+	// ReplacedBy Names of the permissions to use instead of a deprecated one
 	//
 	// Example: []
 	ReplacedBy []string `json:"replaced_by"`
 }
 
-// AccessPrivilegesListResultV2 Example: {"access_privileges":[{"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}]}
-type AccessPrivilegesListResultV2 struct {
-	// AccessPrivileges Example: [{"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}]
-	AccessPrivileges []AccessPrivilegeV2 `json:"access_privileges"`
+// AccessPermissionsListResultV2 Example: {"access_permissions":[{"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}]}
+type AccessPermissionsListResultV2 struct {
+	// AccessPermissions Example: [{"aliases":[],"children":["custom_fields.manage","incident_config.manage","integrations.manage"],"deprecated":false,"description":"Every settings area, including areas added later.","grants_nothing":false,"label":"Manage all settings","name":"organisation_settings.manage","parents":[],"replaced_by":[]}]
+	AccessPermissions []AccessPermissionV2 `json:"access_permissions"`
 }
 
 // AccessResourceV2 One resource an access grant can name: the whole organization, or a resource in
@@ -13917,14 +13917,14 @@ type AccessResourceV2 struct {
 	// Example: Production Grafana
 	Name string `json:"name"`
 
-	// Parent What an access grant's privileges apply to: the whole organization, or one
+	// Parent What an access grant's permissions apply to: the whole organization, or one
 	// resource in it. This API accepts only organization today. The organization has no ID: it
 	// comes from your API key.
 	//
 	// Example: {"id":"01FCNDV6P870EA6S7TK1DSYDG0","type":"organization"}
 	Parent *AccessGrantResourceV2 `json:"parent,omitempty"`
 
-	// Resource What an access grant's privileges apply to: the whole organization, or one
+	// Resource What an access grant's permissions apply to: the whole organization, or one
 	// resource in it. This API accepts only organization today. The organization has no ID: it
 	// comes from your API key.
 	//
@@ -37086,10 +37086,10 @@ type UserV3 struct {
 // UserWithRolesV2 Example: {"base_role":{"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"},"custom_roles":[{"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}],"email":"lisa@incident.io","id":"01FCNDV6P870EA6S7TK1DSYDG0","is_active":true,"name":"Lisa Karlin Curtis","role":"owner","seats":{"on_call":"full_access","response":"viewer_only"},"slack_user_id":"U02AYNF2XJM"}
 type UserWithRolesV2 struct {
 	// BaseRole An access group is a named group of users. Access grants give a group its
-	// privileges, and every member of the group gets them.
+	// permissions, and every member of the group gets them.
 	//
 	// Every organisation has base groups (Owner, Admin and Standard), which can be listed and
-	// granted privileges but not changed or deleted. Membership is managed in the dashboard or
+	// granted permissions but not changed or deleted. Membership is managed in the dashboard or
 	// through SCIM, not through this API.
 	//
 	// Example: {"description":"Engineers who run the platform and its tooling","id":"01FCNDV6P870EA6S7TK1DSYDG0","name":"Platform team","slug":"platform-team","type":"custom"}
@@ -38675,9 +38675,9 @@ type AccessGroupsV2ListParams struct {
 	Slug *string `form:"slug,omitempty" json:"slug,omitempty"`
 }
 
-// AccessPrivilegesV2ListParams defines parameters for AccessPrivilegesV2List.
-type AccessPrivilegesV2ListParams struct {
-	// IncludeDeprecated Whether to include deprecated privileges
+// AccessPermissionsV2ListParams defines parameters for AccessPermissionsV2List.
+type AccessPermissionsV2ListParams struct {
+	// IncludeDeprecated Whether to include deprecated permissions
 	IncludeDeprecated *bool `form:"include_deprecated,omitempty" json:"include_deprecated,omitempty"`
 }
 
@@ -41336,7 +41336,7 @@ type ClientInterface interface {
 
 	// AccessGrantsV2List List Access Grants V2
 	//
-	// List the access grants in this organisation: every grant that holds privileges
+	// List the access grants in this organisation: every grant that holds permissions
 	// for an access group or an agent principal, on the organization or on one resource.
 	//
 	// Corresponds with GET /v2/access_grants (the `AccessGrantsV2List` operationId).
@@ -41347,7 +41347,7 @@ type ClientInterface interface {
 	// Create an access group's organization grant.
 	//
 	// A group has at most one organization grant, and every base group (Admin, Standard) has one
-	// from the start. If the group already has a grant, this replaces its privileges with the ones you
+	// from the start. If the group already has a grant, this replaces its permissions with the ones you
 	// send and returns it, so a new configuration can take over an existing grant.
 	//
 	// Takes any type of body and a specified content type.
@@ -41360,7 +41360,7 @@ type ClientInterface interface {
 	// Create an access group's organization grant.
 	//
 	// A group has at most one organization grant, and every base group (Admin, Standard) has one
-	// from the start. If the group already has a grant, this replaces its privileges with the ones you
+	// from the start. If the group already has a grant, this replaces its permissions with the ones you
 	// send and returns it, so a new configuration can take over an existing grant.
 	//
 	// Takes a body of the `application/json` content type.
@@ -41370,7 +41370,7 @@ type ClientInterface interface {
 
 	// AccessGrantsV2Destroy Destroy Access Grants V2
 	//
-	// Delete a custom group's access grant, taking all its privileges away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
+	// Delete a custom group's access grant, taking all its permissions away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
 	//
 	// Corresponds with DELETE /v2/access_grants/{id} (the `AccessGrantsV2Destroy` operationId).
 	AccessGrantsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41384,7 +41384,7 @@ type ClientInterface interface {
 
 	// AccessGrantsV2UpdateWithBody Update Access Grants V2
 	//
-	// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+	// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41393,7 +41393,7 @@ type ClientInterface interface {
 
 	// AccessGrantsV2Update Update Access Grants V2
 	//
-	// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+	// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -41409,7 +41409,7 @@ type ClientInterface interface {
 
 	// AccessGroupsV2CreateWithBody Create Access Groups V2
 	//
-	// Create an access group. It has no privileges until you create an access grant for it.
+	// Create an access group. It has no permissions until you create an access grant for it.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41418,7 +41418,7 @@ type ClientInterface interface {
 
 	// AccessGroupsV2Create Create Access Groups V2
 	//
-	// Create an access group. It has no privileges until you create an access grant for it.
+	// Create an access group. It has no permissions until you create an access grant for it.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -41427,7 +41427,7 @@ type ClientInterface interface {
 
 	// AccessGroupsV2Destroy Destroy Access Groups V2
 	//
-	// Delete an access group. Its members lose the privileges its access grants gave them. Base groups cannot be deleted.
+	// Delete an access group. Its members lose the permissions its access grants gave them. Base groups cannot be deleted.
 	//
 	// Corresponds with DELETE /v2/access_groups/{id} (the `AccessGroupsV2Destroy` operationId).
 	AccessGroupsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -41457,12 +41457,12 @@ type ClientInterface interface {
 	// Corresponds with PUT /v2/access_groups/{id} (the `AccessGroupsV2Update` operationId).
 	AccessGroupsV2Update(ctx context.Context, id string, body AccessGroupsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AccessPrivilegesV2List List Access Privileges V2
+	// AccessPermissionsV2List List Access Permissions V2
 	//
-	// List the privileges that access can grant. Deprecated privileges are left out unless include_deprecated is true.
+	// List the permissions that access can grant. Deprecated permissions are left out unless include_deprecated is true.
 	//
-	// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
-	AccessPrivilegesV2List(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /v2/access_permissions (the `AccessPermissionsV2List` operationId).
+	AccessPermissionsV2List(ctx context.Context, params *AccessPermissionsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AccessResourcesV2Show Show Access Resources V2
 	//
@@ -49939,7 +49939,7 @@ func (c *Client) StatusPagesV1ListResponseIncidents(ctx context.Context, id stri
 
 // AccessGrantsV2List List Access Grants V2
 //
-// List the access grants in this organisation: every grant that holds privileges
+// List the access grants in this organisation: every grant that holds permissions
 // for an access group or an agent principal, on the organization or on one resource.
 //
 // Corresponds with GET /v2/access_grants (the `AccessGrantsV2List` operationId).
@@ -49960,7 +49960,7 @@ func (c *Client) AccessGrantsV2List(ctx context.Context, params *AccessGrantsV2L
 // Create an access group's organization grant.
 //
 // A group has at most one organization grant, and every base group (Admin, Standard) has one
-// from the start. If the group already has a grant, this replaces its privileges with the ones you
+// from the start. If the group already has a grant, this replaces its permissions with the ones you
 // send and returns it, so a new configuration can take over an existing grant.
 //
 // Takes any type of body and a specified content type.
@@ -49983,7 +49983,7 @@ func (c *Client) AccessGrantsV2CreateWithBody(ctx context.Context, contentType s
 // Create an access group's organization grant.
 //
 // A group has at most one organization grant, and every base group (Admin, Standard) has one
-// from the start. If the group already has a grant, this replaces its privileges with the ones you
+// from the start. If the group already has a grant, this replaces its permissions with the ones you
 // send and returns it, so a new configuration can take over an existing grant.
 //
 // Takes a body of the `application/json` content type.
@@ -50003,7 +50003,7 @@ func (c *Client) AccessGrantsV2Create(ctx context.Context, body AccessGrantsV2Cr
 
 // AccessGrantsV2Destroy Destroy Access Grants V2
 //
-// Delete a custom group's access grant, taking all its privileges away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
+// Delete a custom group's access grant, taking all its permissions away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
 //
 // Corresponds with DELETE /v2/access_grants/{id} (the `AccessGrantsV2Destroy` operationId).
 func (c *Client) AccessGrantsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50037,7 +50037,7 @@ func (c *Client) AccessGrantsV2Show(ctx context.Context, id string, reqEditors .
 
 // AccessGrantsV2UpdateWithBody Update Access Grants V2
 //
-// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -50056,7 +50056,7 @@ func (c *Client) AccessGrantsV2UpdateWithBody(ctx context.Context, id string, co
 
 // AccessGrantsV2Update Update Access Grants V2
 //
-// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -50092,7 +50092,7 @@ func (c *Client) AccessGroupsV2List(ctx context.Context, params *AccessGroupsV2L
 
 // AccessGroupsV2CreateWithBody Create Access Groups V2
 //
-// Create an access group. It has no privileges until you create an access grant for it.
+// Create an access group. It has no permissions until you create an access grant for it.
 //
 // Takes any type of body and a specified content type.
 //
@@ -50111,7 +50111,7 @@ func (c *Client) AccessGroupsV2CreateWithBody(ctx context.Context, contentType s
 
 // AccessGroupsV2Create Create Access Groups V2
 //
-// Create an access group. It has no privileges until you create an access grant for it.
+// Create an access group. It has no permissions until you create an access grant for it.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -50130,7 +50130,7 @@ func (c *Client) AccessGroupsV2Create(ctx context.Context, body AccessGroupsV2Cr
 
 // AccessGroupsV2Destroy Destroy Access Groups V2
 //
-// Delete an access group. Its members lose the privileges its access grants gave them. Base groups cannot be deleted.
+// Delete an access group. Its members lose the permissions its access grants gave them. Base groups cannot be deleted.
 //
 // Corresponds with DELETE /v2/access_groups/{id} (the `AccessGroupsV2Destroy` operationId).
 func (c *Client) AccessGroupsV2Destroy(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50200,13 +50200,13 @@ func (c *Client) AccessGroupsV2Update(ctx context.Context, id string, body Acces
 	return c.Client.Do(req)
 }
 
-// AccessPrivilegesV2List List Access Privileges V2
+// AccessPermissionsV2List List Access Permissions V2
 //
-// List the privileges that access can grant. Deprecated privileges are left out unless include_deprecated is true.
+// List the permissions that access can grant. Deprecated permissions are left out unless include_deprecated is true.
 //
-// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
-func (c *Client) AccessPrivilegesV2List(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAccessPrivilegesV2ListRequest(c.Server, params)
+// Corresponds with GET /v2/access_permissions (the `AccessPermissionsV2List` operationId).
+func (c *Client) AccessPermissionsV2List(ctx context.Context, params *AccessPermissionsV2ListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccessPermissionsV2ListRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -65512,8 +65512,8 @@ func NewAccessGroupsV2UpdateRequestWithBody(server string, id string, contentTyp
 	return req, nil
 }
 
-// NewAccessPrivilegesV2ListRequest constructs an http.Request for the AccessPrivilegesV2List method
-func NewAccessPrivilegesV2ListRequest(server string, params *AccessPrivilegesV2ListParams) (*http.Request, error) {
+// NewAccessPermissionsV2ListRequest constructs an http.Request for the AccessPermissionsV2List method
+func NewAccessPermissionsV2ListRequest(server string, params *AccessPermissionsV2ListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -65521,7 +65521,7 @@ func NewAccessPrivilegesV2ListRequest(server string, params *AccessPrivilegesV2L
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v2/access_privileges")
+	operationPath := fmt.Sprintf("/v2/access_permissions")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -84152,7 +84152,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2ListWithResponse List Access Grants V2
 	//
-	// List the access grants in this organisation: every grant that holds privileges
+	// List the access grants in this organisation: every grant that holds permissions
 	// for an access group or an agent principal, on the organization or on one resource.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -84165,7 +84165,7 @@ type ClientWithResponsesInterface interface {
 	// Create an access group's organization grant.
 	//
 	// A group has at most one organization grant, and every base group (Admin, Standard) has one
-	// from the start. If the group already has a grant, this replaces its privileges with the ones you
+	// from the start. If the group already has a grant, this replaces its permissions with the ones you
 	// send and returns it, so a new configuration can take over an existing grant.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -84178,7 +84178,7 @@ type ClientWithResponsesInterface interface {
 	// Create an access group's organization grant.
 	//
 	// A group has at most one organization grant, and every base group (Admin, Standard) has one
-	// from the start. If the group already has a grant, this replaces its privileges with the ones you
+	// from the start. If the group already has a grant, this replaces its permissions with the ones you
 	// send and returns it, so a new configuration can take over an existing grant.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -84188,7 +84188,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2DestroyWithResponse Destroy Access Grants V2
 	//
-	// Delete a custom group's access grant, taking all its privileges away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
+	// Delete a custom group's access grant, taking all its permissions away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -84206,7 +84206,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2UpdateWithBodyWithResponse Update Access Grants V2
 	//
-	// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+	// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -84215,7 +84215,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGrantsV2UpdateWithResponse Update Access Grants V2
 	//
-	// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+	// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -84233,7 +84233,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGroupsV2CreateWithBodyWithResponse Create Access Groups V2
 	//
-	// Create an access group. It has no privileges until you create an access grant for it.
+	// Create an access group. It has no permissions until you create an access grant for it.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -84242,7 +84242,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGroupsV2CreateWithResponse Create Access Groups V2
 	//
-	// Create an access group. It has no privileges until you create an access grant for it.
+	// Create an access group. It has no permissions until you create an access grant for it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -84251,7 +84251,7 @@ type ClientWithResponsesInterface interface {
 
 	// AccessGroupsV2DestroyWithResponse Destroy Access Groups V2
 	//
-	// Delete an access group. Its members lose the privileges its access grants gave them. Base groups cannot be deleted.
+	// Delete an access group. Its members lose the permissions its access grants gave them. Base groups cannot be deleted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -84285,14 +84285,14 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v2/access_groups/{id} (the `AccessGroupsV2Update` operationId).
 	AccessGroupsV2UpdateWithResponse(ctx context.Context, id string, body AccessGroupsV2UpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AccessGroupsV2UpdateResponse, error)
 
-	// AccessPrivilegesV2ListWithResponse List Access Privileges V2
+	// AccessPermissionsV2ListWithResponse List Access Permissions V2
 	//
-	// List the privileges that access can grant. Deprecated privileges are left out unless include_deprecated is true.
+	// List the permissions that access can grant. Deprecated permissions are left out unless include_deprecated is true.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
-	AccessPrivilegesV2ListWithResponse(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*AccessPrivilegesV2ListResponse, error)
+	// Corresponds with GET /v2/access_permissions (the `AccessPermissionsV2List` operationId).
+	AccessPermissionsV2ListWithResponse(ctx context.Context, params *AccessPermissionsV2ListParams, reqEditors ...RequestEditorFn) (*AccessPermissionsV2ListResponse, error)
 
 	// AccessResourcesV2ShowWithResponse Show Access Resources V2
 	//
@@ -102845,11 +102845,11 @@ func (r AccessGroupsV2UpdateResponse) ContentType() string {
 	return ""
 }
 
-type AccessPrivilegesV2ListResponse struct {
+type AccessPermissionsV2ListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AccessPrivilegesListResultV2
+	JSON200 *AccessPermissionsListResultV2
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *ErrorResponse
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -102881,87 +102881,87 @@ type AccessPrivilegesV2ListResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON200() *AccessPrivilegesListResultV2 {
+func (r AccessPermissionsV2ListResponse) GetJSON200() *AccessPermissionsListResultV2 {
 	return r.JSON200
 }
 
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON400() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON400() *ErrorResponse {
 	return r.JSON400
 }
 
 // GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON401() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON401() *ErrorResponse {
 	return r.JSON401
 }
 
 // GetJSON402 returns the response for an HTTP 402 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON402() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON402() *ErrorResponse {
 	return r.JSON402
 }
 
 // GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON403() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON403() *ErrorResponse {
 	return r.JSON403
 }
 
 // GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON404() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON404() *ErrorResponse {
 	return r.JSON404
 }
 
 // GetJSON405 returns the response for an HTTP 405 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON405() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON405() *ErrorResponse {
 	return r.JSON405
 }
 
 // GetJSON406 returns the response for an HTTP 406 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON406() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON406() *ErrorResponse {
 	return r.JSON406
 }
 
 // GetJSON408 returns the response for an HTTP 408 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON408() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON408() *ErrorResponse {
 	return r.JSON408
 }
 
 // GetJSON409 returns the response for an HTTP 409 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON409() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON409() *ErrorResponse {
 	return r.JSON409
 }
 
 // GetJSON412 returns the response for an HTTP 412 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON412() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON412() *ErrorResponse {
 	return r.JSON412
 }
 
 // GetJSON413 returns the response for an HTTP 413 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON413() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON413() *ErrorResponse {
 	return r.JSON413
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON422() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON422() *ErrorResponse {
 	return r.JSON422
 }
 
 // GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON429() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON429() *ErrorResponse {
 	return r.JSON429
 }
 
 // GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r AccessPrivilegesV2ListResponse) GetJSON500() *ErrorResponse {
+func (r AccessPermissionsV2ListResponse) GetJSON500() *ErrorResponse {
 	return r.JSON500
 }
 
 // GetBody returns the raw response body bytes
-func (r AccessPrivilegesV2ListResponse) GetBody() []byte {
+func (r AccessPermissionsV2ListResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r AccessPrivilegesV2ListResponse) Status() string {
+func (r AccessPermissionsV2ListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -102969,7 +102969,7 @@ func (r AccessPrivilegesV2ListResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r AccessPrivilegesV2ListResponse) StatusCode() int {
+func (r AccessPermissionsV2ListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -102977,7 +102977,7 @@ func (r AccessPrivilegesV2ListResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AccessPrivilegesV2ListResponse) ContentType() string {
+func (r AccessPermissionsV2ListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -155006,7 +155006,7 @@ func (c *ClientWithResponses) StatusPagesV1ListResponseIncidentsWithResponse(ctx
 
 // AccessGrantsV2ListWithResponse List Access Grants V2
 //
-// List the access grants in this organisation: every grant that holds privileges
+// List the access grants in this organisation: every grant that holds permissions
 // for an access group or an agent principal, on the organization or on one resource.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -155025,7 +155025,7 @@ func (c *ClientWithResponses) AccessGrantsV2ListWithResponse(ctx context.Context
 // Create an access group's organization grant.
 //
 // A group has at most one organization grant, and every base group (Admin, Standard) has one
-// from the start. If the group already has a grant, this replaces its privileges with the ones you
+// from the start. If the group already has a grant, this replaces its permissions with the ones you
 // send and returns it, so a new configuration can take over an existing grant.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -155044,7 +155044,7 @@ func (c *ClientWithResponses) AccessGrantsV2CreateWithBodyWithResponse(ctx conte
 // Create an access group's organization grant.
 //
 // A group has at most one organization grant, and every base group (Admin, Standard) has one
-// from the start. If the group already has a grant, this replaces its privileges with the ones you
+// from the start. If the group already has a grant, this replaces its permissions with the ones you
 // send and returns it, so a new configuration can take over an existing grant.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
@@ -155060,7 +155060,7 @@ func (c *ClientWithResponses) AccessGrantsV2CreateWithResponse(ctx context.Conte
 
 // AccessGrantsV2DestroyWithResponse Destroy Access Grants V2
 //
-// Delete a custom group's access grant, taking all its privileges away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
+// Delete a custom group's access grant, taking all its permissions away from the group's members. Base groups' grants (Owner, Admin and Standard) cannot be deleted: update them instead.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -155090,7 +155090,7 @@ func (c *ClientWithResponses) AccessGrantsV2ShowWithResponse(ctx context.Context
 
 // AccessGrantsV2UpdateWithBodyWithResponse Update Access Grants V2
 //
-// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155105,7 +155105,7 @@ func (c *ClientWithResponses) AccessGrantsV2UpdateWithBodyWithResponse(ctx conte
 
 // AccessGrantsV2UpdateWithResponse Update Access Grants V2
 //
-// Replace an access grant's privileges. The Owner group's grant cannot be changed.
+// Replace an access grant's permissions. The Owner group's grant cannot be changed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155135,7 +155135,7 @@ func (c *ClientWithResponses) AccessGroupsV2ListWithResponse(ctx context.Context
 
 // AccessGroupsV2CreateWithBodyWithResponse Create Access Groups V2
 //
-// Create an access group. It has no privileges until you create an access grant for it.
+// Create an access group. It has no permissions until you create an access grant for it.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155150,7 +155150,7 @@ func (c *ClientWithResponses) AccessGroupsV2CreateWithBodyWithResponse(ctx conte
 
 // AccessGroupsV2CreateWithResponse Create Access Groups V2
 //
-// Create an access group. It has no privileges until you create an access grant for it.
+// Create an access group. It has no permissions until you create an access grant for it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155165,7 +155165,7 @@ func (c *ClientWithResponses) AccessGroupsV2CreateWithResponse(ctx context.Conte
 
 // AccessGroupsV2DestroyWithResponse Destroy Access Groups V2
 //
-// Delete an access group. Its members lose the privileges its access grants gave them. Base groups cannot be deleted.
+// Delete an access group. Its members lose the permissions its access grants gave them. Base groups cannot be deleted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -155223,19 +155223,19 @@ func (c *ClientWithResponses) AccessGroupsV2UpdateWithResponse(ctx context.Conte
 	return ParseAccessGroupsV2UpdateResponse(rsp)
 }
 
-// AccessPrivilegesV2ListWithResponse List Access Privileges V2
+// AccessPermissionsV2ListWithResponse List Access Permissions V2
 //
-// List the privileges that access can grant. Deprecated privileges are left out unless include_deprecated is true.
+// List the permissions that access can grant. Deprecated permissions are left out unless include_deprecated is true.
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /v2/access_privileges (the `AccessPrivilegesV2List` operationId).
-func (c *ClientWithResponses) AccessPrivilegesV2ListWithResponse(ctx context.Context, params *AccessPrivilegesV2ListParams, reqEditors ...RequestEditorFn) (*AccessPrivilegesV2ListResponse, error) {
-	rsp, err := c.AccessPrivilegesV2List(ctx, params, reqEditors...)
+// Corresponds with GET /v2/access_permissions (the `AccessPermissionsV2List` operationId).
+func (c *ClientWithResponses) AccessPermissionsV2ListWithResponse(ctx context.Context, params *AccessPermissionsV2ListParams, reqEditors ...RequestEditorFn) (*AccessPermissionsV2ListResponse, error) {
+	rsp, err := c.AccessPermissionsV2List(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseAccessPrivilegesV2ListResponse(rsp)
+	return ParseAccessPermissionsV2ListResponse(rsp)
 }
 
 // AccessResourcesV2ShowWithResponse Show Access Resources V2
@@ -175670,22 +175670,22 @@ func ParseAccessGroupsV2UpdateResponse(rsp *http.Response) (*AccessGroupsV2Updat
 	return response, nil
 }
 
-// ParseAccessPrivilegesV2ListResponse parses an HTTP response from a AccessPrivilegesV2ListWithResponse call
-func ParseAccessPrivilegesV2ListResponse(rsp *http.Response) (*AccessPrivilegesV2ListResponse, error) {
+// ParseAccessPermissionsV2ListResponse parses an HTTP response from a AccessPermissionsV2ListWithResponse call
+func ParseAccessPermissionsV2ListResponse(rsp *http.Response) (*AccessPermissionsV2ListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &AccessPrivilegesV2ListResponse{
+	response := &AccessPermissionsV2ListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AccessPrivilegesListResultV2
+		var dest AccessPermissionsListResultV2
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

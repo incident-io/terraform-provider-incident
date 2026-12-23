@@ -3,13 +3,13 @@
 page_title: "incident_access_group Data Source - terraform-provider-incident"
 subcategory: ""
 description: |-
-  Manage access groups: named groups of users that access grants give privileges to. Membership is managed in the dashboard or through SCIM.
+  Manage access groups: named groups of users that access grants give permissions to. Membership is managed in the dashboard or through SCIM.
   Use this data source to look up an access group by id or by slug. Set exactly one of the two. This is how you refer to the base groups every organization has, whose slugs are owner, admin and standard, or to a group created in the dashboard.
 ---
 
 # incident_access_group (Data Source)
 
-Manage access groups: named groups of users that access grants give privileges to. Membership is managed in the dashboard or through SCIM.
+Manage access groups: named groups of users that access grants give permissions to. Membership is managed in the dashboard or through SCIM.
 
 Use this data source to look up an access group by `id` or by `slug`. Set exactly one of the two. This is how you refer to the base groups every organization has, whose slugs are `owner`, `admin` and `standard`, or to a group created in the dashboard.
 

@@ -33,7 +33,7 @@ func (d *IncidentAccessPrivilegesDataSource) Metadata(_ context.Context, req dat
 
 func (d *IncidentAccessPrivilegesDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: apischema.TagDocstring("Access Privileges V2"),
+		MarkdownDescription: apischema.TagDocstring("Access Permissions V2"),
 		Attributes: map[string]schema.Attribute{
 			"include_deprecated": schema.BoolAttribute{
 				MarkdownDescription: "Whether to include deprecated privileges. Defaults to `false`.",
@@ -45,43 +45,43 @@ func (d *IncidentAccessPrivilegesDataSource) Schema(_ context.Context, _ datasou
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
 						"name": schema.StringAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "name"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "name"),
 							Computed:            true,
 						},
 						"label": schema.StringAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "label"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "label"),
 							Computed:            true,
 						},
 						"description": schema.StringAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "description"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "description"),
 							Computed:            true,
 						},
 						"parents": schema.ListAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "parents"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "parents"),
 							Computed:            true,
 							ElementType:         types.StringType,
 						},
 						"children": schema.ListAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "children"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "children"),
 							Computed:            true,
 							ElementType:         types.StringType,
 						},
 						"aliases": schema.ListAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "aliases"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "aliases"),
 							Computed:            true,
 							ElementType:         types.StringType,
 						},
 						"deprecated": schema.BoolAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "deprecated"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "deprecated"),
 							Computed:            true,
 						},
 						"replaced_by": schema.ListAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "replaced_by"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "replaced_by"),
 							Computed:            true,
 							ElementType:         types.StringType,
 						},
 						"grants_nothing": schema.BoolAttribute{
-							MarkdownDescription: apischema.Docstring("AccessPrivilegeV2", "grants_nothing"),
+							MarkdownDescription: apischema.Docstring("AccessPermissionV2", "grants_nothing"),
 							Computed:            true,
 						},
 					},
@@ -98,12 +98,12 @@ func (d *IncidentAccessPrivilegesDataSource) Read(ctx context.Context, req datas
 		return
 	}
 
-	params := &client.AccessPrivilegesV2ListParams{}
+	params := &client.AccessPermissionsV2ListParams{}
 	if !data.IncludeDeprecated.IsNull() && !data.IncludeDeprecated.IsUnknown() {
 		params.IncludeDeprecated = lo.ToPtr(data.IncludeDeprecated.ValueBool())
 	}
 
-	result, err := d.client.AccessPrivilegesV2ListWithResponse(ctx, params)
+	result, err := d.client.AccessPermissionsV2ListWithResponse(ctx, params)
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to list access privileges, got error: %s", err))
 		return
@@ -113,7 +113,7 @@ func (d *IncidentAccessPrivilegesDataSource) Read(ctx context.Context, req datas
 		return
 	}
 
-	data.Privileges = lo.Map(result.JSON200.AccessPrivileges, func(privilege client.AccessPrivilegeV2, _ int) models.AccessPrivilegeModel {
+	data.Privileges = lo.Map(result.JSON200.AccessPermissions, func(privilege client.AccessPermissionV2, _ int) models.AccessPrivilegeModel {
 		return models.AccessPrivilegeModel{}.FromAPI(privilege)
 	})
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)

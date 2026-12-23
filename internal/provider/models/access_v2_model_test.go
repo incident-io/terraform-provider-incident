@@ -51,10 +51,10 @@ func TestAccessGroupModelPrincipal(t *testing.T) {
 
 func TestAccessGrantModelRoundTrip(t *testing.T) {
 	grant := client.AccessGrantV2{
-		Id:         "01GRANT",
-		Principal:  client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAccessGroup, Id: "01GROUP"},
-		Resource:   client.AccessGrantResourceV2{Type: client.AccessGrantResourceV2TypeOrganization},
-		Privileges: []string{"schedules.create", "rbac_roles.manage"},
+		Id:          "01GRANT",
+		Principal:   client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAccessGroup, Id: "01GROUP"},
+		Resource:    client.AccessGrantResourceV2{Type: client.AccessGrantResourceV2TypeOrganization},
+		Permissions: []string{"schedules.create", "rbac_roles.manage"},
 	}
 
 	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
@@ -67,7 +67,7 @@ func TestAccessGrantModelRoundTrip(t *testing.T) {
 	payload := model.ToCreatePayload()
 	assert.Equal(t, grant.Principal, payload.Principal)
 	assert.Equal(t, grant.Resource, payload.Resource)
-	assert.ElementsMatch(t, grant.Privileges, payload.Privileges)
+	assert.ElementsMatch(t, grant.Permissions, payload.Permissions)
 }
 
 func TestAccessGrantModelPrivilegesSliceIsNeverNil(t *testing.T) {
@@ -83,7 +83,7 @@ func TestAccessGrantModelRoundTripOnResource(t *testing.T) {
 			Type: client.AccessGrantResourceV2TypeConnector,
 			Id:   lo.ToPtr("01SOURCE"),
 		},
-		Privileges: []string{"telemetry.query"},
+		Permissions: []string{"telemetry.query"},
 	}
 
 	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
@@ -97,10 +97,10 @@ func TestAccessGrantModelOrganizationHasNoResourceID(t *testing.T) {
 	// The API returns no ID for the organization, and must be sent none: a null ID reads
 	// back as null and is left out of the payload.
 	grant := client.AccessGrantV2{
-		Id:         "01GRANT",
-		Principal:  client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAccessGroup, Id: "01GROUP"},
-		Resource:   client.AccessGrantResourceV2{Type: client.AccessGrantResourceV2TypeOrganization},
-		Privileges: []string{"schedules.create"},
+		Id:          "01GRANT",
+		Principal:   client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAccessGroup, Id: "01GROUP"},
+		Resource:    client.AccessGrantResourceV2{Type: client.AccessGrantResourceV2TypeOrganization},
+		Permissions: []string{"schedules.create"},
 	}
 
 	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
