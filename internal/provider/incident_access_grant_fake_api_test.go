@@ -67,7 +67,10 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 	mux.HandleFunc("PUT /v2/access_grants/{id}", fake.update)
 	mux.HandleFunc("DELETE /v2/access_grants/{id}", fake.destroy)
 	mux.HandleFunc("POST /v2/managed_resources", fake.claim)
+	mux.HandleFunc("POST /v2/agent_principals", fake.createAgentPrincipal)
 	mux.HandleFunc("GET /v2/agent_principals/{id}", fake.showAgentPrincipal)
+	mux.HandleFunc("PUT /v2/agent_principals/{id}", fake.updateAgentPrincipal)
+	mux.HandleFunc("DELETE /v2/agent_principals/{id}", fake.destroyAgentPrincipal)
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
 
@@ -245,6 +248,58 @@ func (f *fakeAccessGrantsAPI) showAgentPrincipal(w http.ResponseWriter, r *http.
 		return
 	}
 	writeJSON(f.t, w, client.AgentPrincipalsShowResultV2{AgentPrincipal: principal})
+}
+
+func (f *fakeAccessGrantsAPI) createAgentPrincipal(w http.ResponseWriter, r *http.Request) {
+	var payload client.AgentPrincipalsCreatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	id := fmt.Sprintf("01AGENTPRINCIPAL%d", len(f.agentPrincipals)+1)
+	principal := client.AgentPrincipalV2{
+		Id:        id,
+		Name:      lo.ToPtr(payload.Name),
+		Kind:      lo.ToPtr(client.AgentPrincipalV2Kind(payload.Kind)),
+		Source:    client.AgentPrincipalV2SourceApi,
+		Principal: client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAgentPrincipal, Id: id},
+	}
+	f.agentPrincipals[id] = principal
+	writeJSONStatus(f.t, w, http.StatusCreated, client.AgentPrincipalsCreateResultV2{AgentPrincipal: principal})
+}
+
+func (f *fakeAccessGrantsAPI) updateAgentPrincipal(w http.ResponseWriter, r *http.Request) {
+	var payload client.AgentPrincipalsUpdatePayloadV2
+	if !decodeJSON(w, r, &payload) {
+		return
+	}
+
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	principal, ok := f.agentPrincipals[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "agent principal")
+		return
+	}
+	principal.Name = lo.ToPtr(payload.Name)
+	f.agentPrincipals[principal.Id] = principal
+	writeJSON(f.t, w, client.AgentPrincipalsUpdateResultV2{AgentPrincipal: principal})
+}
+
+func (f *fakeAccessGrantsAPI) destroyAgentPrincipal(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	if _, ok := f.agentPrincipals[r.PathValue("id")]; !ok {
+		writeNotFound(w, "agent principal")
+		return
+	}
+	delete(f.agentPrincipals, r.PathValue("id"))
+	w.WriteHeader(http.StatusNoContent)
 }
 
 func accessGrantFakeConfig(principalID string, privileges string) string {

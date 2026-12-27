@@ -5,6 +5,7 @@
 - Add the `incident_access_grant` resource, which gives an access group or agent principal privileges on the whole organization or on one resource in it, such as a connector or a code repository. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/access_grant). (#707, #752)
 - Accept `code_viewer`, `access_groups_manage`, `access_grants_manage` and `agent_principals_manage` in `role_names` on `incident_api_key`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/api_key). (#752, #757)
 - Accept `create_retro_incident_channel` as an `element_type` on the `incident_incident_form` resource and data source. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/incident_incident_form). (#752)
+- Add the `incident_agent_principal` resource, which manages an agent principal: access of its own for a kind of agent, on top of that agent's default access. Give it privileges with `incident_access_grant`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/resources/agent_principal). (#758)
 - Add the `incident_agent_principal` data source, which looks up an agent principal by ID, including one made in the dashboard. Its `principal` attribute names it as the `principal` of an `incident_access_grant`. See the [docs](https://registry.terraform.io/providers/incident-io/incident/latest/docs/data-sources/agent_principal). (#757)
 
 ## v7.16.0
