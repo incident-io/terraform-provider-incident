@@ -6,6 +6,7 @@ description: |-
   An access grant gives a principal privileges on a resource: the whole organization, or one resource in it, such as a telemetry data source or a code repository.
   A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
   You can manage the organization grants of the admin and standard base groups, but not of owner. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
+  A principal is an access group or an agent principal. To add to an agent's default access, grant to its default agent principal: copy its ID from the dashboard and look it up with the incident_agent_principal data source. To give one workflow access of its own, create an incident_agent_principal and attach it to the workflow.
   Use the incident_access_privileges data source to see which privilege names you can grant.
 ---
 
@@ -16,6 +17,8 @@ An access grant gives a principal privileges on a resource: the whole organizati
 A principal holds at most one grant on each resource. Creating a grant that already exists adopts it and sets its privileges.
 
 You can manage the organization grants of the `admin` and `standard` base groups, but not of `owner`. A base group always keeps some privileges, so destroying the organization grant of a base group leaves its privileges as they are and only stops Terraform managing them.
+
+A principal is an access group or an agent principal. To add to an agent's default access, grant to its default agent principal: copy its ID from the dashboard and look it up with the `incident_agent_principal` data source. To give one workflow access of its own, create an `incident_agent_principal` and attach it to the workflow.
 
 Use the `incident_access_privileges` data source to see which privilege names you can grant.
 
@@ -67,6 +70,22 @@ resource "incident_access_grant" "standard" {
   privileges = [
     "incidents.manage",
     "schedule_overrides.manage",
+  ]
+}
+
+# An agent principal holds access for an agent. To add to an agent's default access, look
+# up its default agent principal by the ID shown in the dashboard.
+data "incident_agent_principal" "workflows_default" {
+  id = "01HXYZ0000000000000000AGNT"
+}
+
+resource "incident_access_grant" "workflows_default" {
+  principal = data.incident_agent_principal.workflows_default.principal
+  resource = {
+    type = "organization"
+  }
+  privileges = [
+    "code.view",
   ]
 }
 ```

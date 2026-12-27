@@ -43,3 +43,38 @@ func GrantPrincipal(principal client.AccessGrantPrincipalV2) types.Object {
 		"id":   types.StringValue(principal.Id),
 	})
 }
+
+// AgentPrincipalResourceModel is the Terraform model for an agent principal made through the
+// API: one that holds access of its own for a kind of agent, on top of that agent's default.
+type AgentPrincipalResourceModel struct {
+	ID                types.String `tfsdk:"id"`
+	UnlockInDashboard types.Bool   `tfsdk:"unlock_in_dashboard"`
+	Name              types.String `tfsdk:"name"`
+	Kind              types.String `tfsdk:"kind"`
+	Principal         types.Object `tfsdk:"principal"`
+}
+
+// FromAPI converts an API agent principal into the resource model. UnlockInDashboard is
+// configuration rather than something the API reports, so the caller carries it over.
+func (AgentPrincipalResourceModel) FromAPI(principal client.AgentPrincipalV2, unlockInDashboard types.Bool) AgentPrincipalResourceModel {
+	return AgentPrincipalResourceModel{
+		ID:                types.StringValue(principal.Id),
+		UnlockInDashboard: unlockInDashboard,
+		Name:              types.StringPointerValue(principal.Name),
+		Kind:              agentPrincipalKind(principal.Kind),
+		Principal:         GrantPrincipal(principal.Principal),
+	}
+}
+
+func (m AgentPrincipalResourceModel) ToCreatePayload() client.AgentPrincipalsCreatePayloadV2 {
+	return client.AgentPrincipalsCreatePayloadV2{
+		Name: m.Name.ValueString(),
+		Kind: client.AgentPrincipalsCreatePayloadV2Kind(m.Kind.ValueString()),
+	}
+}
+
+func (m AgentPrincipalResourceModel) ToUpdatePayload() client.AgentPrincipalsUpdatePayloadV2 {
+	return client.AgentPrincipalsUpdatePayloadV2{
+		Name: m.Name.ValueString(),
+	}
+}

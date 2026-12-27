@@ -45,3 +45,19 @@ resource "incident_access_grant" "standard" {
     "schedule_overrides.manage",
   ]
 }
+
+# An agent principal holds access for an agent. To add to an agent's default access, look
+# up its default agent principal by the ID shown in the dashboard.
+data "incident_agent_principal" "workflows_default" {
+  id = "01HXYZ0000000000000000AGNT"
+}
+
+resource "incident_access_grant" "workflows_default" {
+  principal = data.incident_agent_principal.workflows_default.principal
+  resource = {
+    type = "organization"
+  }
+  privileges = [
+    "code.view",
+  ]
+}

@@ -54,6 +54,10 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 			"You can manage the organization grants of the `admin` and `standard` base groups, but not of " +
 			"`owner`. A base group always keeps some privileges, so destroying the organization grant of a " +
 			"base group leaves its privileges as they are and only stops Terraform managing them.\n\n" +
+			"A principal is an access group or an agent principal. To add to an agent's default access, " +
+			"grant to its default agent principal: copy its ID from the dashboard and look it up with the " +
+			"`incident_agent_principal` data source. To give one workflow access of its own, create an " +
+			"`incident_agent_principal` and attach it to the workflow.\n\n" +
 			"Use the `incident_access_privileges` data source to see which privilege names you can grant.",
 		Attributes: map[string]schema.Attribute{
 			"unlock_in_dashboard": unlockInDashboardAttribute(),
