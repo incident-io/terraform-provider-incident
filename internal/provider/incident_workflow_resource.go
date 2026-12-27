@@ -10,12 +10,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
-	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/samber/lo"
 
@@ -64,7 +62,7 @@ type IncidentWorkflowResourceModel struct {
 	AutoRunMode               types.String                               `tfsdk:"auto_run_mode"`
 	FormFields                []IncidentWorkflowFormField                `tfsdk:"form_fields"`
 	FailureNotificationConfig *IncidentWorkflowFailureNotificationConfig `tfsdk:"failure_notification_config"`
-	AgentAccess               types.Object                               `tfsdk:"agent_access"`
+	AgentPrincipalID          types.String                               `tfsdk:"agent_principal_id"`
 }
 
 // IncidentWorkflowFormField represents a form field presented to the user when
@@ -220,7 +218,7 @@ We'd generally recommend building workflows in our [web dashboard](https://app.i
 				},
 			},
 			"failure_notification_config": failureNotificationConfigAttribute(),
-			"agent_access":                agentAccessAttribute(),
+			"agent_principal_id":          agentPrincipalIDAttribute(),
 			"form_fields": schema.ListNestedAttribute{
 				MarkdownDescription: apischema.Docstring("WorkflowV2", "form_fields") +
 					"\n\nThe order of the list is the order the fields appear in the form. " +
@@ -331,16 +329,14 @@ func (r *IncidentWorkflowResource) Create(ctx context.Context, req resource.Crea
 		payload.IncludePrivateEscalations = lo.ToPtr(data.IncludePrivateEscalations.ValueBool())
 	}
 
-	// Read from config: the plan carries the prior state when agent_access is left out,
-	// and leaving it out must send nothing so the workflow keeps its current access.
-	var cfgAgentAccess types.Object
-	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_access"), &cfgAgentAccess)...)
-	agentAccess, diags := models.WorkflowAgentAccessToPayload(ctx, cfgAgentAccess)
-	resp.Diagnostics.Append(diags...)
+	// Read from config: the plan carries the prior state when agent_principal_id is left
+	// out, and leaving it out must send nothing so the workflow keeps its agent principal.
+	var cfgAgentPrincipalID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_principal_id"), &cfgAgentPrincipalID)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	payload.AgentAccess = agentAccess
+	payload.AgentPrincipalId = cfgAgentPrincipalID.ValueStringPointer()
 
 	if data.Delay != nil {
 		payload.Delay = &client.WorkflowDelayV2{
@@ -437,16 +433,14 @@ func (r *IncidentWorkflowResource) Update(ctx context.Context, req resource.Upda
 		payload.IncludePrivateEscalations = lo.ToPtr(data.IncludePrivateEscalations.ValueBool())
 	}
 
-	// Read from config: the plan carries the prior state when agent_access is left out,
-	// and leaving it out must send nothing so the workflow keeps its current access.
-	var cfgAgentAccess types.Object
-	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_access"), &cfgAgentAccess)...)
-	agentAccess, diags := models.WorkflowAgentAccessToPayload(ctx, cfgAgentAccess)
-	resp.Diagnostics.Append(diags...)
+	// Read from config: the plan carries the prior state when agent_principal_id is left
+	// out, and leaving it out must send nothing so the workflow keeps its agent principal.
+	var cfgAgentPrincipalID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_principal_id"), &cfgAgentPrincipalID)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	payload.AgentAccess = agentAccess
+	payload.AgentPrincipalId = cfgAgentPrincipalID.ValueStringPointer()
 
 	if data.Delay != nil {
 		payload.Delay = &client.WorkflowDelayV2{
@@ -535,88 +529,23 @@ func toOwningTeamIDs(set types.Set) *[]string {
 func (r *IncidentWorkflowResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	r.validateFormFieldKeys(ctx, req, resp)
 	r.validatePrivateIncidentScope(ctx, req, resp)
-	r.validateAgentAccess(ctx, req, resp)
 }
 
-// validateAgentAccess checks each grant names its resource the way the API expects: the
-// organization without an ID, since the API key gives it, and anything else with one.
-func (r *IncidentWorkflowResource) validateAgentAccess(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
-	var configured types.Object
-	if diags := req.Config.GetAttribute(ctx, path.Root("agent_access"), &configured); diags.HasError() {
-		return
-	}
-	if configured.IsNull() || configured.IsUnknown() {
-		return
-	}
-	var agentAccess models.WorkflowAgentAccess
-	// Unknown grants can't be checked until apply, when Terraform validates again.
-	if diags := configured.As(ctx, &agentAccess, basetypes.ObjectAsOptions{}); diags.HasError() {
-		return
-	}
-
-	for _, grant := range agentAccess.Grants {
-		resourceType, resourceID := grant.Resource.Type, grant.Resource.ID
-		if resourceType.IsUnknown() || resourceID.IsUnknown() {
-			continue
-		}
-		isOrganization := resourceType.ValueString() == models.AgentGrantResourceOrganization
-		switch {
-		case isOrganization && !resourceID.IsNull():
-			resp.Diagnostics.AddAttributeError(path.Root("agent_access"),
-				"Organization grant names an ID",
-				"Leave out id for a grant on the organization: the API takes the organization from your API key.")
-		case !isOrganization && (resourceID.IsNull() || resourceID.ValueString() == ""):
-			resp.Diagnostics.AddAttributeError(path.Root("agent_access"),
-				"Grant has no resource ID",
-				fmt.Sprintf("A grant on a %s needs the id of the resource it applies to.", resourceType.ValueString()))
-		}
-	}
-}
-
-// agentAccessAttribute is Optional and Computed, so a config that leaves it out doesn't
-// manage the workflow's agent access, and existing configs plan no change.
-func agentAccessAttribute() schema.SingleNestedAttribute {
-	return schema.SingleNestedAttribute{
-		MarkdownDescription: apischema.Docstring("WorkflowV2", "agent_access") +
-			"\n\nLeave it out to leave the workflow's agent access as it is, and not manage it in Terraform. " +
-			"The agent steps hold these grants as well as the Workflows agent's access, so list only " +
-			"what they need on top of it. " +
-			"Set `grants = []` to move the workflow back to only the Workflows agent's access. " +
-			"To manage it, the API key needs `access_grants.view` as well as `access_grants.update`: " +
-			"the API leaves `agent_access` out for a key without `access_grants.view`.",
+// agentPrincipalIDAttribute is Optional and Computed, so a config that leaves it out doesn't
+// manage the workflow's agent principal, and an agent principal attached in the dashboard
+// stays attached.
+func agentPrincipalIDAttribute() schema.StringAttribute {
+	return schema.StringAttribute{
+		MarkdownDescription: "The ID of the agent principal attached to the workflow, such as " +
+			"`incident_agent_principal.example.id`. The workflow's agent steps hold its access on top of " +
+			"the Workflows agent's. The agent principal must be of kind `workflows`, and the workflow must " +
+			"have an agent step.\n\n" +
+			"Leave it out to keep the workflow's current agent principal, and not manage it in Terraform. " +
+			"Set it to `\"\"` to detach it, so the agent steps hold only the Workflows agent's access.",
 		Optional: true,
 		Computed: true,
-		PlanModifiers: []planmodifier.Object{
-			objectplanmodifier.UseStateForUnknown(),
-		},
-		Attributes: map[string]schema.Attribute{
-			"grants": schema.SetNestedAttribute{
-				MarkdownDescription: apischema.Docstring("WorkflowAgentAccessV2", "grants"),
-				Required:            true,
-				NestedObject: schema.NestedAttributeObject{
-					Attributes: map[string]schema.Attribute{
-						"resource": schema.SingleNestedAttribute{
-							MarkdownDescription: apischema.Docstring("WorkflowAgentGrantV2", "resource"),
-							Required:            true,
-							Attributes: map[string]schema.Attribute{
-								"type": schema.StringAttribute{
-									MarkdownDescription: EnumValuesDescription("WorkflowAgentGrantResourceV2", "type"),
-									Required:            true,
-								},
-								"id": schema.StringAttribute{
-									MarkdownDescription: apischema.Docstring("WorkflowAgentGrantResourceV2", "id"),
-									Optional:            true,
-								},
-							},
-						},
-						"privileges": schema.SetAttribute{
-							MarkdownDescription: apischema.Docstring("WorkflowAgentGrantV2", "privileges"),
-							Required:            true,
-							ElementType:         types.StringType,
-						},
-					},
-				},
-			},
+		PlanModifiers: []planmodifier.String{
+			stringplanmodifier.UseStateForUnknown(),
 		},
 	}
 }

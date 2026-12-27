@@ -1629,22 +1629,12 @@ resource "incident_workflow" "example" {
 `, struct{ Block string }{Block: block})
 }
 
-// TestAccIncidentWorkflowResourceAgentAccess checks that leaving agent_access out leaves the
-// workflow's agent access alone, that grants give the workflow its own access, and that an
-// empty grants set moves it back to only the Workflows agent's access. Saving grants needs
-// the access_grants.update scope, so it is gated like the other access grant tests.
-func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
+// TestAccIncidentWorkflowResourceAgentPrincipal checks that agent_principal_id attaches an
+// agent principal to a workflow with an agent step, that leaving it out keeps it attached,
+// and that "" detaches it. Creating an agent principal needs the agent_principals scopes,
+// so it is gated like the other access tests.
+func TestAccIncidentWorkflowResourceAgentPrincipal(t *testing.T) {
 	skipUnlessAccessGroups(t)
-
-	ownAccess := `
-  agent_access = {
-    grants = [
-      {
-        resource   = { type = "organization" }
-        privileges = ["documents.view", "chatbots.use", "incidents.view"]
-      }
-    ]
-  }`
 
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
@@ -1652,72 +1642,53 @@ func TestAccIncidentWorkflowResourceAgentAccess(t *testing.T) {
 		Steps: []resource.TestStep{
 			// Left out: the workflow uses only the Workflows agent's access.
 			{
-				Config: testAccIncidentWorkflowConfigAgentAccess(""),
-				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_access.grants.#"),
-				),
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(""),
+				Check:  resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_principal_id"),
 			},
-			// Grants give the workflow its own access, in any order.
 			{
-				Config: testAccIncidentWorkflowConfigAgentAccess(ownAccess),
-				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "1"),
-					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.0.resource.type", "organization"),
-					resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_access.grants.0.resource.id"),
-					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.0.privileges.#", "3"),
+				Config: testAccIncidentWorkflowConfigAgentPrincipal("agent_principal_id = incident_agent_principal.example.id"),
+				Check: resource.TestCheckResourceAttrPair(
+					"incident_workflow.example", "agent_principal_id",
+					"incident_agent_principal.example", "id",
 				),
 			},
 			{
-				ResourceName:      "incident_workflow.example",
-				ImportState:       true,
-				ImportStateVerify: true,
+				ResourceName:            "incident_workflow.example",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
 			},
-			// Left out again: Terraform stops managing it, and the access stays.
+			// Left out again: Terraform stops managing it, and it stays attached.
 			{
-				Config: testAccIncidentWorkflowConfigAgentAccess(""),
-				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "1"),
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(""),
+				Check: resource.TestCheckResourceAttrPair(
+					"incident_workflow.example", "agent_principal_id",
+					"incident_agent_principal.example", "id",
 				),
 			},
-			// No grants: back to only the Workflows agent's access.
+			// "": detached, back to only the Workflows agent's access.
 			{
-				Config: testAccIncidentWorkflowConfigAgentAccess(`
-  agent_access = { grants = [] }`),
-				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("incident_workflow.example", "agent_access.grants.#", "0"),
-				),
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(`agent_principal_id = ""`),
+				Check:  resource.TestCheckResourceAttr("incident_workflow.example", "agent_principal_id", ""),
 			},
 		},
 	})
 }
 
-// TestAccIncidentWorkflowResourceAgentAccessOrganizationID checks that a grant naming an
-// ID for the organization is refused at plan time.
-func TestAccIncidentWorkflowResourceAgentAccessOrganizationID(t *testing.T) {
-	resource.Test(t, resource.TestCase{
-		PreCheck:                 func() { testAccPreCheck(t) },
-		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
-		Steps: []resource.TestStep{
-			{
-				Config: testAccIncidentWorkflowConfigAgentAccess(`
-  agent_access = {
-    grants = [
-      {
-        resource   = { type = "organization", id = "01FCNDV6P870EA6S7TK1DSYDG0" }
-        privileges = ["chatbots.use", "incidents.view"]
-      }
-    ]
-  }`),
-				ExpectError: regexp.MustCompile("Organization grant names an ID"),
-			},
-		},
-	})
+func testAccIncidentWorkflowConfigAgentPrincipal(agentPrincipalID string) string {
+	return testRunTemplate("incident_workflow_agent_principal", `
+resource "incident_agent_principal" "example" {
+  name = {{ stableSuffix "Agent principal workflow" | quote }}
+  kind = "workflows"
 }
 
-func testAccIncidentWorkflowConfigAgentAccess(agentAccess string) string {
-	return testRunTemplate("incident_workflow_agent_access", `
+data "incident_rich_text" "question" {
+  markdown    = "What changed most recently?"
+  feature_set = "mrkdwn"
+}
+
 resource "incident_workflow" "example" {
-  name    = {{ stableSuffix "Agent access workflow" | quote }}
+  name    = {{ stableSuffix "Agent principal workflow" | quote }}
   trigger = "incident.updated"
   condition_groups = [
     {
@@ -1733,11 +1704,11 @@ resource "incident_workflow" "example" {
   steps = [
     {
       id   = "01HXVEA7Y0VWQBJB4F2X8WNRW6"
-      name = "incident.create_follow_ups"
+      name = "copilot.ask_question"
       param_bindings = [
         { value = { reference = "incident" } },
-        { array_value = [{ literal = "Write postmortem" }] },
-        {}
+        { value = { literal = data.incident_rich_text.question.json } },
+        { value = { literal = "false" } }
       ]
     }
   ]
@@ -1747,7 +1718,7 @@ resource "incident_workflow" "example" {
   runs_on_incidents      = "newly_created"
   runs_on_incident_modes = ["standard"]
   state                  = "draft"
-  {{ .AgentAccess }}
+  {{ .AgentPrincipalID }}
 }
-`, struct{ AgentAccess string }{AgentAccess: agentAccess})
+`, struct{ AgentPrincipalID string }{AgentPrincipalID: agentPrincipalID})
 }
