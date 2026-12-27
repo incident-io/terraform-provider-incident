@@ -23,15 +23,17 @@ import (
 //   - lists privileges with their aliases
 //   - refuses, with a 422 and no change, to destroy a base group's organization grant
 //   - records every managed-resource claim, so a test can see a grant handed back
+//   - serves agent principals, so a grant can name one
 type fakeAccessGrantsAPI struct {
 	t *testing.T
 
-	mu             sync.Mutex
-	groups         map[string]client.AccessGroupV2
-	grants         map[string]client.AccessGrantV2
-	baseGroups     map[string]bool
-	claims         map[string]map[string]string
-	privilegeLists int
+	mu              sync.Mutex
+	groups          map[string]client.AccessGroupV2
+	agentPrincipals map[string]client.AgentPrincipalV2
+	grants          map[string]client.AccessGrantV2
+	baseGroups      map[string]bool
+	claims          map[string]map[string]string
+	privilegeLists  int
 }
 
 func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
@@ -43,6 +45,15 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 		grants:     map[string]client.AccessGrantV2{},
 		baseGroups: map[string]bool{"01STANDARD": true},
 		claims:     map[string]map[string]string{},
+		agentPrincipals: map[string]client.AgentPrincipalV2{
+			// Made in the dashboard, so it has no name.
+			"01DASHBOARDAGENT": {
+				Id:        "01DASHBOARDAGENT",
+				Kind:      lo.ToPtr(client.AgentPrincipalV2KindWorkflows),
+				Source:    client.AgentPrincipalV2SourceDashboard,
+				Principal: client.AccessGrantPrincipalV2{Type: client.AccessGrantPrincipalV2TypeAgentPrincipal, Id: "01DASHBOARDAGENT"},
+			},
+		},
 	}
 
 	mux := http.NewServeMux()
@@ -56,6 +67,7 @@ func startFakeAccessGrantsAPI(t *testing.T) (*fakeAccessGrantsAPI, string) {
 	mux.HandleFunc("PUT /v2/access_grants/{id}", fake.update)
 	mux.HandleFunc("DELETE /v2/access_grants/{id}", fake.destroy)
 	mux.HandleFunc("POST /v2/managed_resources", fake.claim)
+	mux.HandleFunc("GET /v2/agent_principals/{id}", fake.showAgentPrincipal)
 	server := httptest.NewServer(mux)
 	t.Cleanup(server.Close)
 
@@ -221,6 +233,18 @@ func (f *fakeAccessGrantsAPI) claim(w http.ResponseWriter, r *http.Request) {
 		ResourceType: client.ManagedResourceV2ResourceType(payload.ResourceType),
 		Annotations:  payload.Annotations,
 	}})
+}
+
+func (f *fakeAccessGrantsAPI) showAgentPrincipal(w http.ResponseWriter, r *http.Request) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+
+	principal, ok := f.agentPrincipals[r.PathValue("id")]
+	if !ok {
+		writeNotFound(w, "agent principal")
+		return
+	}
+	writeJSON(f.t, w, client.AgentPrincipalsShowResultV2{AgentPrincipal: principal})
 }
 
 func accessGrantFakeConfig(principalID string, privileges string) string {
