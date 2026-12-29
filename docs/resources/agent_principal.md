@@ -42,10 +42,6 @@ resource "incident_access_grant" "deploys_code" {
 - `kind` (String) The kind of agent whose default access it adds to. Changing it replaces the agent principal. Possible values are: `workflows`.
 - `name` (String) The agent principal's name
 
-### Optional
-
-- `unlock_in_dashboard` (Boolean) Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-
 ### Read-Only
 
 - `id` (String) The agent principal's ID
