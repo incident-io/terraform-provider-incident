@@ -342,7 +342,7 @@ Read-Only:
 - `custom_field_id` (String) The custom field this element edits. Set only when element_type is custom_field.
 - `default_value` (Attributes) (see [below for nested schema](#nestedatt--lifecycle_elements--default_value))
 - `description` (String) Description shown beside this element, as markdown
-- `element_type` (String) What this element captures. Possible values are: `name`, `status`, `severity`, `incident_role`, `incident_type`, `summary`, `custom_field`, `timestamp`, `update_message`, `next_update_in`, `triage`, `visibility`, `divider`, `text`, `incident_attachments`, `slack_channel`, `announce_retro_incident`, `enter_post_incident_flow`, `investigation_feedback`.
+- `element_type` (String) What this element captures. Possible values are: `name`, `status`, `severity`, `incident_role`, `incident_type`, `summary`, `custom_field`, `timestamp`, `update_message`, `next_update_in`, `triage`, `visibility`, `divider`, `text`, `incident_attachments`, `slack_channel`, `announce_retro_incident`, `enter_post_incident_flow`, `create_retro_incident_channel`, `investigation_feedback`.
 - `id` (String) Unique identifier for this element. divider and text elements are matched on this, because they have no natural key.
 - `incident_role_id` (String) The incident role this element assigns. Set only when element_type is incident_role.
 - `incident_timestamp_id` (String) The incident timestamp this element sets. Set only when element_type is timestamp.

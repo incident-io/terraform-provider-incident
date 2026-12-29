@@ -404,7 +404,7 @@ func (r *escalationPathTemplateResource) Create(ctx context.Context, req resourc
 		model = r.buildModelV3(ctx, result.JSON201.EscalationPathTemplate, data, &resp.Diagnostics)
 
 	default:
-		result, err := r.client.EscalationPathTemplatesV2CreateWithResponse(ctx, client.EscalationPathTemplatesV2CreateJSONRequestBody{
+		result, err := r.client.EscalationPathTemplatesV2CreateWithResponse(ctx, client.EscalationPathTemplatesV2CreateJSONRequestBody{ //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 			Name:         data.Name.ValueString(),
 			Description:  data.Description.ValueStringPointer(),
 			Params:       payload.Params,
@@ -505,7 +505,7 @@ func (r *escalationPathTemplateResource) Update(ctx context.Context, req resourc
 		model = r.buildModelV3(ctx, result.JSON200.EscalationPathTemplate, data, &resp.Diagnostics)
 
 	default:
-		result, err := r.client.EscalationPathTemplatesV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathTemplatesV2UpdateJSONRequestBody{
+		result, err := r.client.EscalationPathTemplatesV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathTemplatesV2UpdateJSONRequestBody{ //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 			Name:         data.Name.ValueString(),
 			Description:  data.Description.ValueStringPointer(),
 			Params:       payload.Params,
@@ -554,7 +554,7 @@ func (r *escalationPathTemplateResource) Delete(ctx context.Context, req resourc
 	case escalationPathAPIV3:
 		_, err = r.client.EscalationPathTemplatesV3DestroyWithResponse(ctx, data.ID.ValueString())
 	default:
-		_, err = r.client.EscalationPathTemplatesV2DestroyWithResponse(ctx, data.ID.ValueString())
+		_, err = r.client.EscalationPathTemplatesV2DestroyWithResponse(ctx, data.ID.ValueString()) //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 	}
 	if err == nil || isNotFound(err) {
 		return

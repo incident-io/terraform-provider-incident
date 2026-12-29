@@ -1628,3 +1628,97 @@ resource "incident_workflow" "example" {
 }
 `, struct{ Block string }{Block: block})
 }
+
+// TestAccIncidentWorkflowResourceAgentPrincipal checks that agent_principal_id attaches an
+// agent principal to a workflow with an agent step, that leaving it out keeps it attached,
+// and that "" detaches it. Creating an agent principal needs the agent_principals scopes,
+// so it is gated like the other access tests.
+func TestAccIncidentWorkflowResourceAgentPrincipal(t *testing.T) {
+	skipUnlessAccessGroups(t)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			// Left out: the workflow uses only the Workflows agent's access.
+			{
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(""),
+				Check:  resource.TestCheckNoResourceAttr("incident_workflow.example", "agent_principal_id"),
+			},
+			{
+				Config: testAccIncidentWorkflowConfigAgentPrincipal("agent_principal_id = incident_agent_principal.example.id"),
+				Check: resource.TestCheckResourceAttrPair(
+					"incident_workflow.example", "agent_principal_id",
+					"incident_agent_principal.example", "id",
+				),
+			},
+			{
+				ResourceName:            "incident_workflow.example",
+				ImportState:             true,
+				ImportStateVerify:       true,
+				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+			},
+			// Left out again: Terraform stops managing it, and it stays attached.
+			{
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(""),
+				Check: resource.TestCheckResourceAttrPair(
+					"incident_workflow.example", "agent_principal_id",
+					"incident_agent_principal.example", "id",
+				),
+			},
+			// "": detached, back to only the Workflows agent's access.
+			{
+				Config: testAccIncidentWorkflowConfigAgentPrincipal(`agent_principal_id = ""`),
+				Check:  resource.TestCheckResourceAttr("incident_workflow.example", "agent_principal_id", ""),
+			},
+		},
+	})
+}
+
+func testAccIncidentWorkflowConfigAgentPrincipal(agentPrincipalID string) string {
+	return testRunTemplate("incident_workflow_agent_principal", `
+resource "incident_agent_principal" "example" {
+  name = {{ stableSuffix "Agent principal workflow" | quote }}
+  kind = "workflows"
+}
+
+data "incident_rich_text" "question" {
+  markdown    = "What changed most recently?"
+  feature_set = "mrkdwn"
+}
+
+resource "incident_workflow" "example" {
+  name    = {{ stableSuffix "Agent principal workflow" | quote }}
+  trigger = "incident.updated"
+  condition_groups = [
+    {
+      conditions = [
+        {
+          subject        = "incident.status.category"
+          operation      = "one_of"
+          param_bindings = [{ array_value = [{ literal = "open" }] }]
+        }
+      ]
+    }
+  ]
+  steps = [
+    {
+      id   = "01HXVEA7Y0VWQBJB4F2X8WNRW6"
+      name = "copilot.ask_question"
+      param_bindings = [
+        { value = { reference = "incident" } },
+        { value = { literal = data.incident_rich_text.question.json } },
+        { value = { literal = "false" } }
+      ]
+    }
+  ]
+  expressions            = []
+  once_for               = ["incident"]
+  continue_on_step_error = false
+  runs_on_incidents      = "newly_created"
+  runs_on_incident_modes = ["standard"]
+  state                  = "draft"
+  {{ .AgentPrincipalID }}
+}
+`, struct{ AgentPrincipalID string }{AgentPrincipalID: agentPrincipalID})
+}

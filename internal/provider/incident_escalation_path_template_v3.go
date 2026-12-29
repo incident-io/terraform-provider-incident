@@ -84,7 +84,7 @@ func (templateSequenceCodecV3) Leaf(ctx context.Context, node client.EscalationP
 // template now has urgency conditions, reads through V3 instead.
 func showEscalationPathTemplate(ctx context.Context, apiClient *client.ClientWithResponses, id string, version escalationPathAPIVersion, prior *escalationPathTemplateModel, diags *diag.Diagnostics) (*escalationPathTemplateModel, error) {
 	if version == escalationPathAPIV2 {
-		result, err := apiClient.EscalationPathTemplatesV2ShowWithResponse(ctx, id)
+		result, err := apiClient.EscalationPathTemplatesV2ShowWithResponse(ctx, id) //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 		switch {
 		case isConflict(err):
 			tflog.Info(ctx, fmt.Sprintf("Escalation path template %s branches on urgency, so V2 can't read it: reading it through V3.", id))

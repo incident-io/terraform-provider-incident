@@ -62,6 +62,7 @@ type IncidentWorkflowResourceModel struct {
 	AutoRunMode               types.String                               `tfsdk:"auto_run_mode"`
 	FormFields                []IncidentWorkflowFormField                `tfsdk:"form_fields"`
 	FailureNotificationConfig *IncidentWorkflowFailureNotificationConfig `tfsdk:"failure_notification_config"`
+	AgentPrincipalID          types.String                               `tfsdk:"agent_principal_id"`
 }
 
 // IncidentWorkflowFormField represents a form field presented to the user when
@@ -217,6 +218,7 @@ We'd generally recommend building workflows in our [web dashboard](https://app.i
 				},
 			},
 			"failure_notification_config": failureNotificationConfigAttribute(),
+			"agent_principal_id":          agentPrincipalIDAttribute(),
 			"form_fields": schema.ListNestedAttribute{
 				MarkdownDescription: apischema.Docstring("WorkflowV2", "form_fields") +
 					"\n\nThe order of the list is the order the fields appear in the form. " +
@@ -327,6 +329,15 @@ func (r *IncidentWorkflowResource) Create(ctx context.Context, req resource.Crea
 		payload.IncludePrivateEscalations = lo.ToPtr(data.IncludePrivateEscalations.ValueBool())
 	}
 
+	// Read from config: the plan carries the prior state when agent_principal_id is left
+	// out, and leaving it out must send nothing so the workflow keeps its agent principal.
+	var cfgAgentPrincipalID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_principal_id"), &cfgAgentPrincipalID)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	payload.AgentPrincipalId = cfgAgentPrincipalID.ValueStringPointer()
+
 	if data.Delay != nil {
 		payload.Delay = &client.WorkflowDelayV2{
 			ConditionsApplyOverDelay: data.Delay.ConditionsApplyOverDelay.ValueBool(),
@@ -422,6 +433,15 @@ func (r *IncidentWorkflowResource) Update(ctx context.Context, req resource.Upda
 		payload.IncludePrivateEscalations = lo.ToPtr(data.IncludePrivateEscalations.ValueBool())
 	}
 
+	// Read from config: the plan carries the prior state when agent_principal_id is left
+	// out, and leaving it out must send nothing so the workflow keeps its agent principal.
+	var cfgAgentPrincipalID types.String
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("agent_principal_id"), &cfgAgentPrincipalID)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	payload.AgentPrincipalId = cfgAgentPrincipalID.ValueStringPointer()
+
 	if data.Delay != nil {
 		payload.Delay = &client.WorkflowDelayV2{
 			ConditionsApplyOverDelay: data.Delay.ConditionsApplyOverDelay.ValueBool(),
@@ -509,6 +529,25 @@ func toOwningTeamIDs(set types.Set) *[]string {
 func (r *IncidentWorkflowResource) ValidateConfig(ctx context.Context, req resource.ValidateConfigRequest, resp *resource.ValidateConfigResponse) {
 	r.validateFormFieldKeys(ctx, req, resp)
 	r.validatePrivateIncidentScope(ctx, req, resp)
+}
+
+// agentPrincipalIDAttribute is Optional and Computed, so a config that leaves it out doesn't
+// manage the workflow's agent principal, and an agent principal attached in the dashboard
+// stays attached.
+func agentPrincipalIDAttribute() schema.StringAttribute {
+	return schema.StringAttribute{
+		MarkdownDescription: "The ID of the agent principal attached to the workflow, such as " +
+			"`incident_agent_principal.example.id`. The workflow's agent steps hold its access on top of " +
+			"the Workflows agent's. The agent principal must be of kind `workflows`, and the workflow must " +
+			"have an agent step.\n\n" +
+			"Leave it out to keep the workflow's current agent principal, and not manage it in Terraform. " +
+			"Set it to `\"\"` to detach it, so the agent steps hold only the Workflows agent's access.",
+		Optional: true,
+		Computed: true,
+		PlanModifiers: []planmodifier.String{
+			stringplanmodifier.UseStateForUnknown(),
+		},
+	}
 }
 
 // validatePrivateIncidentScope blocks an unrecognised private_incident_scope, or an

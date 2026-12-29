@@ -33,6 +33,7 @@ func (r *IncidentWorkflowResource) buildModel(workflow client.WorkflowV2, prior 
 		State:                     types.StringValue(string(workflow.State)),
 		AutoRunMode:               types.StringValue(string(workflow.AutoRunMode)),
 		FormFields:                buildFormFields(workflow.FormFields),
+		AgentPrincipalID:          types.StringPointerValue(workflow.AgentPrincipalId),
 	}
 	if workflow.Folder != nil {
 		model.Folder = types.StringValue(*workflow.Folder)
@@ -57,6 +58,10 @@ func (r *IncidentWorkflowResource) buildModel(workflow client.WorkflowV2, prior 
 		model.ConditionGroups.ReconcileSpelling(prior.ConditionGroups)
 		model.Expressions.ReconcileSpelling(prior.Expressions)
 		model.FormFields = reconcileFormFields(prior.FormFields, model.FormFields)
+		// The API leaves agent_principal_id out once it is detached, which is what "" asks for.
+		if workflow.AgentPrincipalId == nil && prior.AgentPrincipalID.ValueString() == "" && !prior.AgentPrincipalID.IsNull() && !prior.AgentPrincipalID.IsUnknown() {
+			model.AgentPrincipalID = prior.AgentPrincipalID
+		}
 		// unlock_in_dashboard is config the API can't answer for, so it carries over.
 		model.UnlockInDashboard = prior.UnlockInDashboard
 	}

@@ -4,14 +4,14 @@ page_title: "incident_user Data Source - terraform-provider-incident"
 subcategory: ""
 description: |-
   View users.
-  Users all have a single base role, and can be assigned multiple custom roles. They can be managed via your Slack workspace or SAML provider.
+  Users all have a single default access group, and can be assigned multiple custom access groups. They can be managed via your Slack workspace or SAML provider.
 ---
 
 # incident_user (Data Source)
 
 View users.
 
-Users all have a single base role, and can be assigned multiple custom roles. They can be managed via your Slack workspace or SAML provider.
+Users all have a single default access group, and can be assigned multiple custom access groups. They can be managed via your Slack workspace or SAML provider.
 
 
 

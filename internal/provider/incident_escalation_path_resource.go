@@ -553,7 +553,7 @@ func (r *escalationPathResource) Create(ctx context.Context, req resource.Create
 		model = r.buildModelV3(ctx, result.JSON201.EscalationPath, data, &resp.Diagnostics)
 
 	default:
-		result, err := r.client.EscalationPathsV2CreateWithResponse(ctx, client.EscalationPathsV2CreateJSONRequestBody{
+		result, err := r.client.EscalationPathsV2CreateWithResponse(ctx, client.EscalationPathsV2CreateJSONRequestBody{ //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 			Name:          data.Name.ValueString(),
 			Path:          payload.Path,
 			WorkingHours:  payload.WorkingHours,
@@ -671,7 +671,7 @@ func (r *escalationPathResource) Update(ctx context.Context, req resource.Update
 		model = r.buildModelV3(ctx, result.JSON200.EscalationPath, data, &resp.Diagnostics)
 
 	default:
-		result, err := r.client.EscalationPathsV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathsV2UpdateJSONRequestBody{
+		result, err := r.client.EscalationPathsV2UpdateWithResponse(ctx, data.ID.ValueString(), client.EscalationPathsV2UpdateJSONRequestBody{ //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 			Name:          data.Name.ValueString(),
 			Path:          payload.Path,
 			WorkingHours:  payload.WorkingHours,
@@ -720,7 +720,7 @@ func (r *escalationPathResource) Delete(ctx context.Context, req resource.Delete
 	case escalationPathAPIV3:
 		_, err = r.client.EscalationPathsV3DestroyWithResponse(ctx, data.ID.ValueString())
 	default:
-		_, err = r.client.EscalationPathsV2DestroyWithResponse(ctx, data.ID.ValueString())
+		_, err = r.client.EscalationPathsV2DestroyWithResponse(ctx, data.ID.ValueString()) //nolint:staticcheck // v2 escalation paths are deprecated; moving off them is separate work.
 	}
 	if err != nil && !isNotFound(err) {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Unable to delete escalation path, got error: %s", err))
