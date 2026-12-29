@@ -12,7 +12,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
 	"github.com/incident-io/terraform-provider-incident/v7/internal/apischema"
@@ -49,7 +48,6 @@ func (r *IncidentAgentPrincipalResource) Schema(_ context.Context, _ resource.Sc
 			"Deleting an agent principal also deletes its grants, and detaches it from any workflow it " +
 			"is attached to.",
 		Attributes: map[string]schema.Attribute{
-			"unlock_in_dashboard": unlockInDashboardAttribute(),
 			"id": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: apischema.Docstring("AgentPrincipalV2", "id"),
@@ -113,14 +111,12 @@ func (r *IncidentAgentPrincipalResource) Create(ctx context.Context, req resourc
 	}
 	principal := result.JSON201.AgentPrincipal
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, principal.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal, r.terraformVersion)
-	}
+	claimResource(ctx, r.client, principal.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal, r.terraformVersion)
 
 	tflog.Trace(ctx, fmt.Sprintf("created an agent principal with id=%s", principal.Id))
 
-	state := models.AgentPrincipalResourceModel{}.FromAPI(principal, data.UnlockInDashboard)
+	state := models.AgentPrincipalResourceModel{}.FromAPI(principal)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -142,7 +138,7 @@ func (r *IncidentAgentPrincipalResource) Read(ctx context.Context, req resource.
 		return
 	}
 
-	state := models.AgentPrincipalResourceModel{}.FromAPI(*principal, data.UnlockInDashboard)
+	state := models.AgentPrincipalResourceModel{}.FromAPI(*principal)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -164,15 +160,10 @@ func (r *IncidentAgentPrincipalResource) Update(ctx context.Context, req resourc
 	}
 	principal := result.JSON200.AgentPrincipal
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, principal.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal, r.terraformVersion)
-	} else {
-		unclaimResource(ctx, r.client, principal.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal)
-	}
+	claimResource(ctx, r.client, principal.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal, r.terraformVersion)
 
-	state := models.AgentPrincipalResourceModel{}.FromAPI(principal, data.UnlockInDashboard)
+	state := models.AgentPrincipalResourceModel{}.FromAPI(principal)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -218,7 +209,7 @@ func (r *IncidentAgentPrincipalResource) ImportState(ctx context.Context, req re
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAgentPrincipal, r.terraformVersion,
 		r.markImportedAsManaged)
 
-	state := models.AgentPrincipalResourceModel{}.FromAPI(*principal, types.BoolNull())
+	state := models.AgentPrincipalResourceModel{}.FromAPI(*principal)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 

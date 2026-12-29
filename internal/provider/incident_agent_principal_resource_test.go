@@ -72,10 +72,9 @@ func TestIncidentAgentPrincipalResource(t *testing.T) {
 				Check: resource.TestCheckResourceAttr("incident_agent_principal.test", "name", "Deploy workflows"),
 			},
 			{
-				ResourceName:            "incident_agent_principal.test",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+				ResourceName:      "incident_agent_principal.test",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 		CheckDestroy: func(*terraform.State) error {
@@ -187,10 +186,9 @@ func TestAccIncidentAgentPrincipalResource(t *testing.T) {
 				Check: resource.TestCheckResourceAttr("incident_agent_principal.test", "name", name+" renamed"),
 			},
 			{
-				ResourceName:            "incident_agent_principal.test",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+				ResourceName:      "incident_agent_principal.test",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 		},
 	})
