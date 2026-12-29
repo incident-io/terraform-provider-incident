@@ -99,10 +99,6 @@ resource "incident_access_grant" "workflows_default" {
 - `privileges` (Set of String) Names of the permissions this grant gives, stored and returned as sent. Unknown names return 422. A grant must give at least one privilege.
 - `resource` (Attributes) What this grant gives privileges on. Changing it replaces the grant. (see [below for nested schema](#nestedatt--resource))
 
-### Optional
-
-- `unlock_in_dashboard` (Boolean) Whether to leave this resource unlocked in the incident.io dashboard, so people can edit it there. Defaults to `false`: Terraform claims what it manages, and a claimed resource cannot be edited in the dashboard. Set it to `true` to leave the resource unclaimed — pair that with `lifecycle { ignore_changes = [...] }` naming the attributes people edit, or the next apply reverts them. Setting it on a resource Terraform already claimed hands that resource back, and someone disconnecting one in the dashboard shows as no change.
-
 ### Read-Only
 
 - `id` (String) Unique identifier for this access grant. It does not change when the grant's permissions change.

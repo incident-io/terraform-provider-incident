@@ -67,16 +67,14 @@ func TestAccIncidentAccessGroupResource(t *testing.T) {
 				),
 			},
 			{
-				ResourceName:            "incident_access_group.test",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+				ResourceName:      "incident_access_group.test",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 			{
-				ResourceName:            "incident_access_grant.test",
-				ImportState:             true,
-				ImportStateVerify:       true,
-				ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+				ResourceName:      "incident_access_grant.test",
+				ImportState:       true,
+				ImportStateVerify: true,
 			},
 			{
 				// A new name, no description, and different privileges. The grant keeps its

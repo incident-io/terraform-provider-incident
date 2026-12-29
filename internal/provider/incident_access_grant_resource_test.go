@@ -63,10 +63,9 @@ func TestAccIncidentAccessGrantResourceOnResource(t *testing.T) {
 						),
 					},
 					{
-						ResourceName:            "incident_access_grant.test",
-						ImportState:             true,
-						ImportStateVerify:       true,
-						ImportStateVerifyIgnore: []string{"unlock_in_dashboard"},
+						ResourceName:      "incident_access_grant.test",
+						ImportState:       true,
+						ImportStateVerify: true,
 					},
 				},
 			})

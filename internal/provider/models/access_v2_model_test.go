@@ -45,7 +45,7 @@ func TestAccessGroupModelPrincipal(t *testing.T) {
 		"id":   types.StringValue("01GROUP"),
 	}
 
-	assert.Equal(t, want, AccessGroupModel{}.FromAPI(group, types.BoolNull()).Principal.Attributes())
+	assert.Equal(t, want, AccessGroupModel{}.FromAPI(group).Principal.Attributes())
 	assert.Equal(t, want, AccessGroupDataSourceModel{}.FromAPI(group).Principal.Attributes())
 }
 
@@ -57,7 +57,7 @@ func TestAccessGrantModelRoundTrip(t *testing.T) {
 		Permissions: []string{"schedules.create", "rbac_roles.manage"},
 	}
 
-	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
+	model := AccessGrantModel{}.FromAPI(grant)
 
 	assert.Equal(t, "01GROUP", model.Principal.ID.ValueString())
 	assert.Equal(t, "organization", model.Resource.Type.ValueString())
@@ -86,7 +86,7 @@ func TestAccessGrantModelRoundTripOnResource(t *testing.T) {
 		Permissions: []string{"telemetry.query"},
 	}
 
-	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
+	model := AccessGrantModel{}.FromAPI(grant)
 
 	assert.Equal(t, "connector", model.Resource.Type.ValueString())
 	assert.Equal(t, "01SOURCE", model.Resource.ID.ValueString())
@@ -103,7 +103,7 @@ func TestAccessGrantModelOrganizationHasNoResourceID(t *testing.T) {
 		Permissions: []string{"schedules.create"},
 	}
 
-	model := AccessGrantModel{}.FromAPI(grant, types.BoolNull())
+	model := AccessGrantModel{}.FromAPI(grant)
 
 	assert.True(t, model.Resource.ID.IsNull())
 	assert.Nil(t, model.ToCreatePayload().Resource.Id)
