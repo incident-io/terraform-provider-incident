@@ -16,26 +16,23 @@ import (
 // that access grants give privileges to. Membership is not part of it, because it's
 // managed in the dashboard or by SCIM.
 type AccessGroupModel struct {
-	ID                types.String `tfsdk:"id"`
-	UnlockInDashboard types.Bool   `tfsdk:"unlock_in_dashboard"`
-	Name              types.String `tfsdk:"name"`
-	Description       types.String `tfsdk:"description"`
-	Slug              types.String `tfsdk:"slug"`
-	Type              types.String `tfsdk:"type"`
-	Principal         types.Object `tfsdk:"principal"`
+	ID          types.String `tfsdk:"id"`
+	Name        types.String `tfsdk:"name"`
+	Description types.String `tfsdk:"description"`
+	Slug        types.String `tfsdk:"slug"`
+	Type        types.String `tfsdk:"type"`
+	Principal   types.Object `tfsdk:"principal"`
 }
 
-// FromAPI converts an API access group into the Terraform model. UnlockInDashboard is
-// configuration rather than something the API reports, so the caller carries it over.
-func (AccessGroupModel) FromAPI(group client.AccessGroupV2, unlockInDashboard types.Bool) AccessGroupModel {
+// FromAPI converts an API access group into the Terraform model.
+func (AccessGroupModel) FromAPI(group client.AccessGroupV2) AccessGroupModel {
 	return AccessGroupModel{
-		ID:                types.StringValue(group.Id),
-		UnlockInDashboard: unlockInDashboard,
-		Name:              types.StringValue(group.Name),
-		Description:       types.StringPointerValue(group.Description),
-		Slug:              types.StringValue(group.Slug),
-		Type:              types.StringValue(string(group.Type)),
-		Principal:         AccessGroupPrincipal(group.Id),
+		ID:          types.StringValue(group.Id),
+		Name:        types.StringValue(group.Name),
+		Description: types.StringPointerValue(group.Description),
+		Slug:        types.StringValue(group.Slug),
+		Type:        types.StringValue(string(group.Type)),
+		Principal:   AccessGroupPrincipal(group.Id),
 	}
 }
 
@@ -105,11 +102,10 @@ func AccessGroupPrincipal(groupID string) types.Object {
 // (an access group or an agent principal) holds on a resource (the whole organization, or
 // one resource in it).
 type AccessGrantModel struct {
-	ID                types.String               `tfsdk:"id"`
-	UnlockInDashboard types.Bool                 `tfsdk:"unlock_in_dashboard"`
-	Principal         *AccessGrantPrincipalModel `tfsdk:"principal"`
-	Resource          *AccessGrantResourceModel  `tfsdk:"resource"`
-	Privileges        types.Set                  `tfsdk:"privileges"`
+	ID         types.String               `tfsdk:"id"`
+	Principal  *AccessGrantPrincipalModel `tfsdk:"principal"`
+	Resource   *AccessGrantResourceModel  `tfsdk:"resource"`
+	Privileges types.Set                  `tfsdk:"privileges"`
 }
 
 type AccessGrantPrincipalModel struct {
@@ -127,10 +123,9 @@ type AccessGrantResourceModel struct {
 // FromAPI converts an API access grant into the Terraform model. The API returns
 // privileges exactly as they were sent, including an alias sent in place of a privilege's
 // current name, so they read back as configured.
-func (AccessGrantModel) FromAPI(grant client.AccessGrantV2, unlockInDashboard types.Bool) AccessGrantModel {
+func (AccessGrantModel) FromAPI(grant client.AccessGrantV2) AccessGrantModel {
 	return AccessGrantModel{
-		ID:                types.StringValue(grant.Id),
-		UnlockInDashboard: unlockInDashboard,
+		ID: types.StringValue(grant.Id),
 		Principal: &AccessGrantPrincipalModel{
 			Type: types.StringValue(string(grant.Principal.Type)),
 			ID:   types.StringValue(grant.Principal.Id),

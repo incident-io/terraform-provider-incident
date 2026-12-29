@@ -10,7 +10,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
-	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
 	"github.com/incident-io/terraform-provider-incident/v7/internal/apischema"
@@ -46,7 +45,6 @@ func (r *IncidentAccessGroupResource) Schema(_ context.Context, _ resource.Schem
 				"cannot be renamed or deleted. Look those up with the `incident_access_group` data "+
 				"source instead of managing them here."),
 		Attributes: map[string]schema.Attribute{
-			"unlock_in_dashboard": unlockInDashboardAttribute(),
 			"id": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: apischema.Docstring("AccessGroupV2", "id"),
@@ -119,14 +117,12 @@ func (r *IncidentAccessGroupResource) Create(ctx context.Context, req resource.C
 	}
 	group := result.JSON201.AccessGroup
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, group.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup, r.terraformVersion)
-	}
+	claimResource(ctx, r.client, group.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup, r.terraformVersion)
 
 	tflog.Trace(ctx, fmt.Sprintf("created an access group with id=%s", group.Id))
 
-	state := models.AccessGroupModel{}.FromAPI(group, data.UnlockInDashboard)
+	state := models.AccessGroupModel{}.FromAPI(group)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -148,7 +144,7 @@ func (r *IncidentAccessGroupResource) Read(ctx context.Context, req resource.Rea
 		return
 	}
 
-	state := models.AccessGroupModel{}.FromAPI(*group, data.UnlockInDashboard)
+	state := models.AccessGroupModel{}.FromAPI(*group)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -170,15 +166,10 @@ func (r *IncidentAccessGroupResource) Update(ctx context.Context, req resource.U
 	}
 	group := result.JSON200.AccessGroup
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, group.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup, r.terraformVersion)
-	} else {
-		unclaimResource(ctx, r.client, group.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup)
-	}
+	claimResource(ctx, r.client, group.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup, r.terraformVersion)
 
-	state := models.AccessGroupModel{}.FromAPI(group, data.UnlockInDashboard)
+	state := models.AccessGroupModel{}.FromAPI(group)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -215,7 +206,7 @@ func (r *IncidentAccessGroupResource) ImportState(ctx context.Context, req resou
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGroup, r.terraformVersion,
 		r.markImportedAsManaged)
 
-	state := models.AccessGroupModel{}.FromAPI(*group, types.BoolNull())
+	state := models.AccessGroupModel{}.FromAPI(*group)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 

@@ -60,7 +60,6 @@ func (r *IncidentAccessGrantResource) Schema(_ context.Context, _ resource.Schem
 			"`incident_agent_principal` and attach it to the workflow.\n\n" +
 			"Use the `incident_access_privileges` data source to see which privilege names you can grant.",
 		Attributes: map[string]schema.Attribute{
-			"unlock_in_dashboard": unlockInDashboardAttribute(),
 			"id": schema.StringAttribute{
 				Computed:            true,
 				MarkdownDescription: apischema.Docstring("AccessGrantV2", "id"),
@@ -205,14 +204,12 @@ func (r *IncidentAccessGrantResource) Create(ctx context.Context, req resource.C
 	}
 	grant := result.JSON200.AccessGrant
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, grant.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant, r.terraformVersion)
-	}
+	claimResource(ctx, r.client, grant.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant, r.terraformVersion)
 
 	tflog.Trace(ctx, fmt.Sprintf("created an access grant with id=%s", grant.Id))
 
-	state := models.AccessGrantModel{}.FromAPI(grant, data.UnlockInDashboard)
+	state := models.AccessGrantModel{}.FromAPI(grant)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -236,7 +233,7 @@ func (r *IncidentAccessGrantResource) Read(ctx context.Context, req resource.Rea
 		return
 	}
 
-	state := models.AccessGrantModel{}.FromAPI(*grant, data.UnlockInDashboard)
+	state := models.AccessGrantModel{}.FromAPI(*grant)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -259,15 +256,10 @@ func (r *IncidentAccessGrantResource) Update(ctx context.Context, req resource.U
 	}
 	grant := result.JSON200.AccessGrant
 
-	if shouldClaim(data.UnlockInDashboard) {
-		claimResource(ctx, r.client, grant.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant, r.terraformVersion)
-	} else {
-		unclaimResource(ctx, r.client, grant.Id, &resp.Diagnostics,
-			client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant)
-	}
+	claimResource(ctx, r.client, grant.Id, &resp.Diagnostics,
+		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant, r.terraformVersion)
 
-	state := models.AccessGrantModel{}.FromAPI(grant, data.UnlockInDashboard)
+	state := models.AccessGrantModel{}.FromAPI(grant)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
@@ -325,7 +317,7 @@ func (r *IncidentAccessGrantResource) ImportState(ctx context.Context, req resou
 		client.ManagedResourcesCreateManagedResourcePayloadV2ResourceTypeAccessGrant, r.terraformVersion,
 		r.markImportedAsManaged)
 
-	state := models.AccessGrantModel{}.FromAPI(*grant, types.BoolNull())
+	state := models.AccessGrantModel{}.FromAPI(*grant)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &state)...)
 }
 
